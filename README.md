@@ -23,6 +23,7 @@ Import [Curvy](Curvy.lean) for all declarations below. Each theorem is in the `C
 | [ArithmeticWindows](Curvy/ArithmeticWindows.lean) · `log_lcmUpto_ratio`, `centeredPrimeWeight_two`, `centeredPrimeWeight_four`, `centeredPrimeWeight_six` | Each log increment of lcm(1,…,n) is the von Mangoldt weight at that step. The centered coefficients at 2, 4 and 6 are −√2 log 2, −log 2 and 0. |
 | `centeredPrimeWeight_prime_pow`, `centeredPrimeWeight_prime`, `centeredPrimeWeight_prime_sq` | At every positive prime power the centered weight is −2 log p / √(pᵐ). The first two values are −2 log p / √p and −2 log p / p. |
 | [LocalDilation](Curvy/LocalDilation.lean) · `shell_factors`, `prime_power_returns`, `prime_weight_eq_dilation` | On the entire p-adic valuation shells represented by pᵐ and p⁻ᵐ the reciprocal fixed-point denominators are 1 and p⁻ᵐ. The centered dilation factor equals 1/√(pᵐ) in both directions. Multiplying by −2 log p recovers the arithmetic coefficient. |
+| [PacketAveraging](Curvy/PacketAveraging.lean) · `average_idempotent`, `trace_average`, `trace_complement`, `mean_refines` | The projection onto the common mode of N labels has trace 1. Its complement has trace N−1. Refinement into equal-size fibers preserves the average of every observable from the coarser quotient. |
 | [Scattering](Curvy/Scattering.lean) · `scattering_atom_obstruction` | For a complex return amplitude a with squared norm ≤ 1, 2 Re(a) = −√2 implies 2 Re(a²) ≠ −1. |
 
 The model takes `2πk / log p` as the frequency of harmonic `k` on a unit-speed
@@ -55,9 +56,12 @@ equality. Connes supplies the analytic trace and its Haar normalization.
 [Connes, §V, Theorem 3](https://arxiv.org/pdf/math/9811068#page=22)
 
 Deninger identifies a packet of circles of period log p, and Morishita maps admissible
-members onto the adelic prime circle with time reversed. Deriving a trace on the full
-Deninger packet requires a transverse trace compatible with this map and a proof
-that the packet has effective multiplicity one.
+members onto the adelic prime circle with time reversed. Using Haar probability
+on the profinite orbit labels, the measured packet pushes forward to one
+circle with its original arclength. At p = 2, reduction modulo 7 gives two
+label classes. The ordinary label trace counts both, while averaging retains
+one common mode. The intrinsic arithmetic trace still requires a normal
+return calculation and control of the other label modes.
 [Deninger, Theorem 6.1](https://arxiv.org/pdf/1807.06400#page=39) · [Morishita, Theorem 3.6](https://arxiv.org/html/2508.15971v5#S3)
 
 ## Reproduce
@@ -67,7 +71,7 @@ Lake manifest. From the repository root, fetch the precompiled dependencies
 and build the proofs.
 
 ```sh
-lake exe cache get Mathlib.Analysis.Complex.Basic Mathlib.Data.Nat.Prime.Infinite Mathlib.NumberTheory.EulerProduct.DirichletLSeries Mathlib.NumberTheory.LSeries.ZetaZeros Mathlib.NumberTheory.Chebyshev Mathlib.Data.Nat.Prime.Int Mathlib.NumberTheory.Padics.PadicNumbers
+lake exe cache get Mathlib.Analysis.Complex.Basic Mathlib.Data.Nat.Prime.Infinite Mathlib.NumberTheory.EulerProduct.DirichletLSeries Mathlib.NumberTheory.LSeries.ZetaZeros Mathlib.NumberTheory.Chebyshev Mathlib.Data.Nat.Prime.Int Mathlib.NumberTheory.Padics.PadicNumbers Mathlib.LinearAlgebra.Matrix.Trace
 lake build
 ```
 
@@ -78,6 +82,7 @@ separate processes. Run the following from the repository root.
 ```sh
 lake env leanchecker Curvy.ArithmeticWindows
 lake env leanchecker Curvy.LocalDilation
+lake env leanchecker Curvy.PacketAveraging
 lake env leanchecker Curvy.Scattering
 printf '%s\n' 'import LeanChecker' '#eval do Lean.initSearchPath (← Lean.findSysroot); replayFromImports `Curvy' | lake env lean --stdin
 ```
