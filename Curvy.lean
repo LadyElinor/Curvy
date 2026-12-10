@@ -1,9 +1,14 @@
 module
 
+public import Curvy.CompactPrimeTests
+public import Curvy.DensityComparison
+public import Curvy.DyadicCylinder
+public import Curvy.DyadicResidues
 public import Curvy.LocalDilation
 public import Curvy.PacketAveraging
 public import Curvy.Scattering
 public import Curvy.TwoLabelComplex
+public import Curvy.ZeroMultiplicity
 public import Mathlib.Analysis.Complex.Basic
 import Mathlib.Data.Nat.Prime.Int
 import Mathlib.Data.Nat.Prime.Infinite
@@ -92,13 +97,18 @@ This set forgets multiplicity and makes no assumption on the real part within th
 def zetaHeightsUpTo (T : ℝ) : Set ℝ :=
   {t | ∃ z : ℂ, riemannZeta z = 0 ∧ 0 < z.re ∧ z.re < 1 ∧ 0 < z.im ∧ z.im ≤ T ∧ z.im = t}
 
+theorem zetaHeightsUpTo_eq_image (T : ℝ) :
+    zetaHeightsUpTo T = Complex.im '' zerosInStripUpTo riemannZeta T := by
+  ext t
+  constructor
+  · rintro ⟨z, hz, hlo, hhi, hpos, hT, rfl⟩
+    exact ⟨z, ⟨hz, hlo, hhi, hpos, hT⟩, rfl⟩
+  · rintro ⟨z, ⟨hz, hlo, hhi, hpos, hT⟩, rfl⟩
+    exact ⟨z, hz, hlo, hhi, hpos, hT, rfl⟩
+
 theorem zetaHeightsUpTo_finite (T : ℝ) : (zetaHeightsUpTo T).Finite := by
-  have hK : IsCompact (Complex.reProdIm (Set.Icc (0 : ℝ) 1) (Set.Icc 0 T)) :=
-    isCompact_Icc.reProdIm isCompact_Icc
-  refine (hK.inter_riemannZetaZeros_finite.image Complex.im).subset ?_
-  rintro t ⟨z, hz, hlo, hhi, hpos, hT, rfl⟩
-  exact ⟨z, ⟨Complex.mem_reProdIm.mpr ⟨⟨hlo.le, hhi.le⟩, ⟨hpos.le, hT⟩⟩,
-    mem_riemannZetaZeros.mpr hz⟩, rfl⟩
+  rw [zetaHeightsUpTo_eq_image]
+  exact (zetaZerosInStripUpTo_finite T).image Complex.im
 
 /-- Below every positive cutoff, infinitely many distinct first harmonics fail to
 be heights of zeros in the critical strip. -/

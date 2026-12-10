@@ -71,4 +71,46 @@ theorem prime_weight_eq_dilation (m : ℕ) (hm : 0 < m) :
   rw [centeredPrimeWeight_prime_pow (⟨p, hp.out⟩ : Nat.Primes) hm,
     (prime_power_returns (p := p) m hm).1.2, one_div, div_eq_mul_inv]
 
+
+/-- Points whose return displacement lies in the closed ball of radius p⁻ⁿ. -/
+def fixedTube (u : ℚ_[p]) (n : ℕ) : Set ℚ_[p] :=
+  {x | ‖x - u * x‖ ≤ ((p : ℝ) ^ n)⁻¹}
+
+/-- The forward multiplier pᵐ leaves the depth-n tube equal to the depth-n ball.
+The inverse multiplier shrinks it to the ball of depth n+m. -/
+theorem fixedTube_prime_power (m n : ℕ) (hm : 0 < m) :
+    fixedTube ((p : ℚ_[p]) ^ m) n = {x | ‖x‖ ≤ ((p : ℝ) ^ n)⁻¹} ∧
+    fixedTube (((p : ℚ_[p]) ^ m)⁻¹) n = {x | ‖x‖ ≤ ((p : ℝ) ^ (n + m))⁻¹} := by
+  let u : ℚ_[p] := (p : ℚ_[p]) ^ m
+  have hp' : 0 < (p : ℝ) := by exact_mod_cast hp.out.pos
+  have hden := prime_power_returns (p := p) m hm
+  have hf : ‖1 - u‖ = 1 := by simpa using congrArg Inv.inv hden.1.1
+  have hb : ‖1 - u⁻¹‖ = (p : ℝ) ^ m := by simpa using congrArg Inv.inv hden.2.1
+  change fixedTube u n = _ ∧ fixedTube u⁻¹ n = _
+  constructor
+  · ext x
+    change ‖x - u * x‖ ≤ _ ↔ _
+    rw [show x - u * x = (1 - u) * x by ring, norm_mul, hf, one_mul]
+    rfl
+  · ext x
+    change ‖x - u⁻¹ * x‖ ≤ _ ↔ ‖x‖ ≤ _
+    rw [show x - u⁻¹ * x = (1 - u⁻¹) * x by ring, norm_mul, hb, mul_comm,
+      ← le_div_iff₀ (pow_pos hp' m), pow_add, mul_inv, div_eq_mul_inv]
+
+open Filter in
+/-- A finite nonzero density relative to dyadic ball sizes forces the depth-shift
+ratio. The existence of the density for an ambient trace is an external hypothesis. -/
+theorem tubeRatio_of_density (w : ℕ → ℝ) {c : ℝ} (hc : c ≠ 0)
+    (h : Tendsto (fun n : ℕ ↦ (2 : ℝ) ^ n * w n) atTop (nhds c)) (m : ℕ) :
+    Tendsto (fun n ↦ w (n + m) / w n) atTop (nhds (((2 : ℝ) ^ m)⁻¹)) := by
+  have hshift : Tendsto (fun n : ℕ ↦ (2 : ℝ) ^ (n + m) * w (n + m)) atTop (nhds c) :=
+    h.comp (tendsto_add_atTop_nat m)
+  have hlim := (hshift.div h hc).const_mul (((2 : ℝ) ^ m)⁻¹)
+  rw [div_self hc, mul_one] at hlim
+  refine hlim.congr (fun n ↦ ?_)
+  change ((2 : ℝ) ^ m)⁻¹ * (2 ^ (n + m) * w (n + m) / (2 ^ n * w n)) = _
+  rw [pow_add, mul_assoc, mul_div_mul_left _ _ (pow_ne_zero n (by norm_num : (2 : ℝ) ≠ 0)),
+    ← mul_div_assoc, ← mul_assoc, inv_mul_cancel₀ (pow_ne_zero m (by norm_num : (2 : ℝ) ≠ 0)),
+    one_mul]
+
 end Curvy.LocalDilation

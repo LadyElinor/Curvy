@@ -38,6 +38,12 @@ Import [Curvy](Curvy.lean) for all declarations below. Each theorem is in the `C
 | [PacketAveraging](Curvy/PacketAveraging.lean) · `average_idempotent`, `trace_average`, `trace_complement`, `mean_refines` | The projection onto the common mode of N labels has trace 1. Its complement has trace N−1. Refinement into equal-size fibers preserves the average of every observable from the coarser quotient. |
 | [TwoLabelComplex](Curvy/TwoLabelComplex.lean) · `differential_on_modes`, `return_commutes_iff`, `supertrace_pow`, `untwisted_returns`, `reverse_mismatch` | In the two-term complex imposing equality on two labels, the difference line maps isomorphically onto degree one. The supertrace of the m-th return is the common multiplier to power m. The untwisted value is 1. A scalar twist matching the first centered forward weight fails the first backward test. |
 | [Scattering](Curvy/Scattering.lean) · `scattering_atom_obstruction` | For a complex return amplitude a with squared norm ≤ 1, 2 Re(a) = −√2 implies 2 Re(a²) ≠ −1. |
+| [DyadicResidues](Curvy/DyadicResidues.lean) | Pullback by doubling fixes the common mode on two residues and sends the difference mode to the common mode. Every positive iterate fixes exactly one residue modulo every power of two. |
+| [DyadicCylinder](Curvy/DyadicCylinder.lean) · `displacement_tube_mass` | Normalized additive Haar measure gives the exact mass of each displacement tube at every finite resolution. |
+| [LocalDilation](Curvy/LocalDilation.lean) · `fixedTube_prime_power`, `tubeRatio_of_density` | A forward multiplier leaves the test ball at depth N, and the inverse moves it to depth N+m. The dyadic ratio also follows for arbitrary tube masses with a finite nonzero limiting density. |
+| [CompactPrimeTests](Curvy/CompactPrimeTests.lean) · `compact_primeTestSum_stabilizes`, `hasSum_primeTest_window` | The centered prime sum for a compactly supported test stabilizes at a finite cutoff. Four interval tests isolate 2, isolate 4, give zero at 6, and give zero below log 2. |
+| [ZeroMultiplicity](Curvy/ZeroMultiplicity.lean) · `zetaZeroCount`, `double_simple_same_height` | The sum of analytic orders over actual strip zeros through T is finite and monotone, and bounds the distinct-height count. A cubic with two distinct roots at one ordinate counts three at the upper boundary. |
+| [DensityComparison](Curvy/DensityComparison.lean) · `linear_count_lt_log_count` | If N(T)/(T log T) tends to a positive constant, N eventually exceeds the absolute value of every O(T) model. The zeta specialization takes the limit as a hypothesis. |
 
 The model takes `2πk / log p` as the frequency of harmonic `k` on a unit-speed
 circle. The proofs concern this explicit formula. The zeta-height comparison
@@ -72,8 +78,8 @@ members onto the adelic prime circle with time reversed. Using Haar probability
 on the profinite orbit labels, the measured packet pushes forward to one
 circle with its original arclength. At p = 2, reduction modulo 7 gives two
 label classes. The ordinary label trace counts both, while averaging retains
-one common mode. The intrinsic arithmetic trace still requires a normal
-return calculation and control of the other label modes.
+one common mode. The dyadic cyclotomic coordinate below supplies one transverse return. The
+intrinsic arithmetic trace still requires control of the fibers of that coordinate.
 [Deninger, Theorem 6.1](https://arxiv.org/pdf/1807.06400#page=39) · [Morishita, Theorem 3.6](https://arxiv.org/html/2508.15971v5#S3)
 
 ### The two-label coefficient complex at 2
@@ -86,9 +92,60 @@ two returns. The difference mode cancels between degrees at each return.
 Put L = log 2. Applying the external shift exp(−t/2) gives L/√2 and L/2
 at +L and +2L. The same shift gives √2 L and 2L at −L and −2L.
 To obtain the symmetric centered weights, the raw backward masses would
-have to be L/2 and L/4. The open problem is to derive these masses from
-the normal return in a neighborhood of Deninger’s prime packet. The Lean
-matrix calculation verifies cancellation in the chosen two-label complex.
+have to be L/2 and L/4. The Lean matrix calculation verifies cancellation in this chosen label
+complex. A separate coordinate of the lifted flow explains the inverse factors.
+
+### The dyadic coordinate of the arithmetic return
+
+Restrict the multiplicative character of a lifted arithmetic point to the
+roots of unity of 2-power order, after reduction in its residue field.
+With compatible roots this gives a 2-adic exponent. Deninger’s localization
+extends it to a continuous coordinate $r_2$ with values in $\mathbb Q_2$.
+On the admissible locus its zero set lies precisely over 2. In the suspension,
+positive time $L=\log 2$ acts by $F_2$ on the transversal, so $r_2(F_2 P)=2r_2(P)$.
+A Galois change of lift multiplies the coordinate by a unit and preserves its balls.
+[Deninger, §§6–7, equations (56)–(66)](https://arxiv.org/html/1807.06400v4#S7)
+
+At level $N$ test the displacement of $y$ under $y\mapsto uy$ modulo $2^N$,
+using additive Haar measure with $\mu(\mathbb Z_2)=1$. For $m>0$ and a dyadic
+unit $e$, the test gives these exact values at **every** resolution.
+
+| Time | Multiplier $u$ | Displacement tube in $\mathbb Z_2$ | Raw mass $L\,2^N\mu(\mathrm{tube})$ | On positive Haar half-densities |
+| --- | --- | --- | --- | --- |
+| $+mL$ | $2^m e$ | $2^N\mathbb Z_2$ | $L$ | $L/\sqrt{2^m}$ |
+| $-mL$ | $2^{-m}e$ | $2^{N+m}\mathbb Z_2$ | $L/2^m$ | $L/\sqrt{2^m}$ |
+
+Indeed $1-2^m e$ is a unit, whereas $1-2^{-m}e=2^{-m}(2^m-e)$ has norm
+$2^m$. The positive half-density pullback multiplies a function by
+$|u|_2^{1/2}$, as follows from Haar change of variables. This derives
+$L/\sqrt 2$ and $L/2$ on the projected coordinate. In particular the
+factor $L$ is the primitive length at both returns.
+
+The two residue classes modulo 2 differ from the two **orbit labels** modulo
+7. Doubling on residues takes both to zero. Its pullback sends $(x,y)$ to
+$(x,x)$, has trace one, and is idempotent. At every level the only fixed
+residue of $2^m$ is zero because $2^m-1$ is odd. These finite traces count the
+positive return on the coordinate. The inverse acts on the localized field.
+
+**Open proof obligation.** Construct coefficients and a localized alternating
+trace for the full arithmetic packet. Prove descent under Galois and compute
+the contribution of the directions forgotten by $r_2$. Every neighborhood
+of a dyadic lift contains finite-kernel generic characters. Twisting one by
+$x\mapsto\exp(t v_3(x))$, with $v_3(3)=1$, preserves its root-of-unity values
+and changes its value on 3. Each algebraic number with nonzero valuation
+excludes at most one real $t$ to avoid introducing a kernel element.
+Arbitrarily small twists therefore still have finite kernel. This detects
+distinct points in the same fiber and leaves their alternating trace open.
+There is a sharper test in the finite-kernel class. If successive positive
+returns of a generic character converged to a dyadic point, evaluation at
+3 would imply $\chi(3)^{2^n}\to 1$. A complex number with this property
+is a root of unity of 2-power order. For large $n$ its small arguments
+double without wrapping, so convergence forces them to be zero. This puts
+an infinite-order power of 3 in the kernel. Hence a contracting disk on the
+coordinate cannot lift equivariantly in this class.
+The Lean modules verify the coordinate algebra and Haar calculation. The
+construction of the coordinate and this fiber argument are given in prose.
+[Deninger, §9, Theorem 9.2 and its proof](https://arxiv.org/html/1807.06400v4#S9)
 
 ## Reproduce
 
@@ -97,7 +154,7 @@ Lake manifest. From the repository root, fetch the precompiled dependencies
 and build the proofs.
 
 ```sh
-lake exe cache get Mathlib.Analysis.Complex.Basic Mathlib.Data.Nat.Prime.Infinite Mathlib.NumberTheory.EulerProduct.DirichletLSeries Mathlib.NumberTheory.LSeries.ZetaZeros Mathlib.NumberTheory.Chebyshev Mathlib.Data.Nat.Prime.Int Mathlib.NumberTheory.Padics.PadicNumbers Mathlib.LinearAlgebra.Matrix.Trace
+lake exe cache get Mathlib.Analysis.Complex.Basic Mathlib.Data.Nat.Prime.Infinite Mathlib.NumberTheory.EulerProduct.DirichletLSeries Mathlib.NumberTheory.LSeries.ZetaZeros Mathlib.NumberTheory.Chebyshev Mathlib.Data.Nat.Prime.Int Mathlib.NumberTheory.Padics.PadicNumbers Mathlib.LinearAlgebra.Matrix.Trace Mathlib.MeasureTheory.Measure.Haar.Basic Mathlib.NumberTheory.Padics.ProperSpace Mathlib.Analysis.Analytic.Order Mathlib.Topology.Algebra.Support
 lake build
 ```
 
@@ -107,6 +164,11 @@ separate processes. Run the following from the repository root.
 
 ```sh
 lake env leanchecker Curvy.ArithmeticWindows
+lake env leanchecker Curvy.CompactPrimeTests
+lake env leanchecker Curvy.DensityComparison
+lake env leanchecker Curvy.DyadicCylinder
+lake env leanchecker Curvy.DyadicResidues
+lake env leanchecker Curvy.ZeroMultiplicity
 lake env leanchecker Curvy.LocalDilation
 lake env leanchecker Curvy.PacketAveraging
 lake env leanchecker Curvy.Scattering
