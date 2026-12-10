@@ -3,6 +3,7 @@ module
 public import Curvy.LocalDilation
 public import Curvy.PacketAveraging
 public import Curvy.Scattering
+public import Curvy.TwoLabelComplex
 public import Mathlib.Analysis.Complex.Basic
 import Mathlib.Data.Nat.Prime.Int
 import Mathlib.Data.Nat.Prime.Infinite

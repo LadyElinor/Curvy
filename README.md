@@ -24,6 +24,7 @@ Import [Curvy](Curvy.lean) for all declarations below. Each theorem is in the `C
 | `centeredPrimeWeight_prime_pow`, `centeredPrimeWeight_prime`, `centeredPrimeWeight_prime_sq` | At every positive prime power the centered weight is −2 log p / √(pᵐ). The first two values are −2 log p / √p and −2 log p / p. |
 | [LocalDilation](Curvy/LocalDilation.lean) · `shell_factors`, `prime_power_returns`, `prime_weight_eq_dilation` | On the entire p-adic valuation shells represented by pᵐ and p⁻ᵐ the reciprocal fixed-point denominators are 1 and p⁻ᵐ. The centered dilation factor equals 1/√(pᵐ) in both directions. Multiplying by −2 log p recovers the arithmetic coefficient. |
 | [PacketAveraging](Curvy/PacketAveraging.lean) · `average_idempotent`, `trace_average`, `trace_complement`, `mean_refines` | The projection onto the common mode of N labels has trace 1. Its complement has trace N−1. Refinement into equal-size fibers preserves the average of every observable from the coarser quotient. |
+| [TwoLabelComplex](Curvy/TwoLabelComplex.lean) · `differential_on_modes`, `return_commutes_iff`, `supertrace_pow`, `untwisted_returns`, `reverse_mismatch` | In the two-term complex imposing equality on two labels, the difference line maps isomorphically onto degree one. The supertrace of the m-th return is the common multiplier to power m. The untwisted value is 1. A scalar twist matching the first centered forward weight fails the first backward test. |
 | [Scattering](Curvy/Scattering.lean) · `scattering_atom_obstruction` | For a complex return amplitude a with squared norm ≤ 1, 2 Re(a) = −√2 implies 2 Re(a²) ≠ −1. |
 
 The model takes `2πk / log p` as the frequency of harmonic `k` on a unit-speed
@@ -64,6 +65,18 @@ one common mode. The intrinsic arithmetic trace still requires a normal
 return calculation and control of the other label modes.
 [Deninger, Theorem 6.1](https://arxiv.org/pdf/1807.06400#page=39) · [Morishita, Theorem 3.6](https://arxiv.org/html/2508.15971v5#S3)
 
+### The two-label coefficient complex at 2
+
+On the quotient circle, take degree-zero sections (x,y) on the two labels and
+degree-one sections on the sign line. The differential is x−y. The label swap
+changes the sign of that line, while return at log 2 fixes both labels.
+With unit coefficients the common mode contributes log 2 on each of the first
+two returns. The difference mode cancels between degrees at each return.
+The test-function shift by exp(−t/2) gives the two target forward values,
+but gives growing backward weights. An intrinsic computation still needs
+the ambient complex and its normal return. The matrix module verifies
+the finite complex independently of the adelic shell formula.
+
 ## Reproduce
 
 Use [elan](https://lean-lang.org/install/) with the checked-in toolchain and
@@ -84,6 +97,7 @@ lake env leanchecker Curvy.ArithmeticWindows
 lake env leanchecker Curvy.LocalDilation
 lake env leanchecker Curvy.PacketAveraging
 lake env leanchecker Curvy.Scattering
+lake env leanchecker Curvy.TwoLabelComplex
 printf '%s\n' 'import LeanChecker' '#eval do Lean.initSearchPath (← Lean.findSysroot); replayFromImports `Curvy' | lake env lean --stdin
 ```
 
