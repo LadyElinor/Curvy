@@ -1,6 +1,6 @@
 module
 
-public import Curvy.ArithmeticWindows
+public import Curvy.LocalDilation
 public import Curvy.Scattering
 public import Mathlib.Analysis.Complex.Basic
 import Mathlib.Data.Nat.Prime.Int

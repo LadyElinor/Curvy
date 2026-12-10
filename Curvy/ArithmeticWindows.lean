@@ -24,6 +24,25 @@ theorem log_lcmUpto_ratio (n : ℕ) :
 noncomputable def centeredPrimeWeight (n : ℕ) : ℝ :=
   -2 * ArithmeticFunction.vonMangoldt n / Real.sqrt n
 
+/-- Arithmetic target for the m-fold traversal of a prime orbit. The
+primitive period remains in the numerator at every positive repetition. -/
+theorem centeredPrimeWeight_prime_pow (p : Nat.Primes) {m : ℕ} (hm : 0 < m) :
+    centeredPrimeWeight (p.val ^ m) =
+      -2 * Real.log (p.val : ℝ) / Real.sqrt ((p.val : ℝ) ^ m) := by
+  rw [centeredPrimeWeight, ArithmeticFunction.vonMangoldt_apply_pow hm.ne',
+    ArithmeticFunction.vonMangoldt_apply_prime p.property, Nat.cast_pow]
+
+/-- Primitive prime-orbit coefficient for an even centered test. -/
+theorem centeredPrimeWeight_prime (p : Nat.Primes) :
+    centeredPrimeWeight p.val = -2 * Real.log (p.val : ℝ) / Real.sqrt (p.val : ℝ) := by
+  simpa only [pow_one] using centeredPrimeWeight_prime_pow p Nat.one_pos
+
+/-- First repetition: the time is 2 log p and the denominator is p. -/
+theorem centeredPrimeWeight_prime_sq (p : Nat.Primes) :
+    centeredPrimeWeight (p.val ^ 2) = -2 * Real.log (p.val : ℝ) / (p.val : ℝ) := by
+  rw [centeredPrimeWeight_prime_pow p (by decide : 0 < 2),
+    Real.sqrt_sq (Nat.cast_nonneg p.val)]
+
 /-- The primitive period at 2 contributes −√2 log 2. -/
 theorem centeredPrimeWeight_two : centeredPrimeWeight 2 = -Real.sqrt 2 * Real.log 2 := by
   rw [centeredPrimeWeight, ArithmeticFunction.vonMangoldt_apply_prime Nat.prime_two]

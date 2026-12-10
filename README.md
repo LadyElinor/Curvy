@@ -21,6 +21,8 @@ Import [Curvy](Curvy.lean) for all declarations below. Each theorem is in the `C
 | `exists_harmonic_in_window`, `harmonicFrequencies_infinite_in_window`, `harmonic_window_mismatch` | Every open interval (a,b) with 0 ≤ a < b contains infinitely many distinct positive harmonics absent from the set of zeta heights. |
 | `prime_period_multiples_ne` | Distinct prime periods have no common positive integer multiple. |
 | [ArithmeticWindows](Curvy/ArithmeticWindows.lean) · `log_lcmUpto_ratio`, `centeredPrimeWeight_two`, `centeredPrimeWeight_four`, `centeredPrimeWeight_six` | Each log increment of lcm(1,…,n) is the von Mangoldt weight at that step. The centered coefficients at 2, 4 and 6 are −√2 log 2, −log 2 and 0. |
+| `centeredPrimeWeight_prime_pow`, `centeredPrimeWeight_prime`, `centeredPrimeWeight_prime_sq` | At every positive prime power the centered weight is −2 log p / √(pᵐ). The first two values are −2 log p / √p and −2 log p / p. |
+| [LocalDilation](Curvy/LocalDilation.lean) · `shell_factors`, `prime_power_returns`, `prime_weight_eq_dilation` | On the entire p-adic valuation shells represented by pᵐ and p⁻ᵐ the reciprocal fixed-point denominators are 1 and p⁻ᵐ. The centered dilation factor equals 1/√(pᵐ) in both directions. Multiplying by −2 log p recovers the arithmetic coefficient. |
 | [Scattering](Curvy/Scattering.lean) · `scattering_atom_obstruction` | For a complex return amplitude a with squared norm ≤ 1, 2 Re(a) = −√2 implies 2 Re(a²) ≠ −1. |
 
 The model takes `2πk / log p` as the frequency of harmonic `k` on a unit-speed
@@ -37,9 +39,26 @@ Take two directed loops of lengths L = log 2 and M = log 3 with a fixed unitary 
 Write a = U₁₁, b = U₁₂ and c = U₂₁. In the ordinary trace paired against even real tests,
 the orbit coefficients at L, 2L and L+M are 2L Re(a), 2L Re(a²) and 2(L+M) Re(bc).
 They follow from the linear and quadratic terms of −log det(I − U diag(x,y)).
-This is the spectral calculation outside Lean; the last table row verifies the resulting coefficient obstruction.
+This is the spectral calculation outside Lean; the scattering theorem verifies the resulting coefficient obstruction.
 The single loop at 2 cannot give the target weights at both L and 2L.
 The prime-side arithmetic identities are independent of the choice of graph.
+
+## A prime orbit and its first repetition
+
+In the adelic local trace, multiplicative Haar measure gives each valuation shell
+mass log p. The unitary normalization of dilation and its fixed-point denominator
+give the factor √|u|ₚ / |1−u|ₚ. The resulting centered geometric mass is log p / √p
+at each of ±log p and log p / p at each of ±2 log p. An even test combines the two
+orientations, and the prime terms enter with a minus sign when solving for the zero sum.
+The Lean results above verify the calculation on the complete p-adic field and the arithmetic
+equality. Connes supplies the analytic trace and its Haar normalization.
+[Connes, §V, Theorem 3](https://arxiv.org/pdf/math/9811068#page=22)
+
+Deninger identifies a packet of circles of period log p, and Morishita maps admissible
+members onto the adelic prime circle with time reversed. Deriving a trace on the full
+Deninger packet requires a transverse trace compatible with this map and a proof
+that the packet has effective multiplicity one.
+[Deninger, Theorem 6.1](https://arxiv.org/pdf/1807.06400#page=39) · [Morishita, Theorem 3.6](https://arxiv.org/html/2508.15971v5#S3)
 
 ## Reproduce
 
@@ -48,16 +67,17 @@ Lake manifest. From the repository root, fetch the precompiled dependencies
 and build the proofs.
 
 ```sh
-lake exe cache get Mathlib.Analysis.Complex.Basic Mathlib.Data.Nat.Prime.Infinite Mathlib.NumberTheory.EulerProduct.DirichletLSeries Mathlib.NumberTheory.LSeries.ZetaZeros Mathlib.NumberTheory.Chebyshev Mathlib.Data.Nat.Prime.Int
+lake exe cache get Mathlib.Analysis.Complex.Basic Mathlib.Data.Nat.Prime.Infinite Mathlib.NumberTheory.EulerProduct.DirichletLSeries Mathlib.NumberTheory.LSeries.ZetaZeros Mathlib.NumberTheory.Chebyshev Mathlib.Data.Nat.Prime.Int Mathlib.NumberTheory.Padics.PadicNumbers
 lake build
 ```
 
 With Lean 4.36.0 the prefix command `lake env leanchecker Curvy` exited with
-signal 11 on the expanded project. All three compiled modules replayed
-successfully in separate processes. To repeat the same checks, run:
+signal 11 on the expanded project. The individual module checks use
+separate processes. Run the following from the repository root.
 
 ```sh
 lake env leanchecker Curvy.ArithmeticWindows
+lake env leanchecker Curvy.LocalDilation
 lake env leanchecker Curvy.Scattering
 printf '%s\n' 'import LeanChecker' '#eval do Lean.initSearchPath (← Lean.findSysroot); replayFromImports `Curvy' | lake env lean --stdin
 ```
