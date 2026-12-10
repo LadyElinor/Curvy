@@ -177,6 +177,36 @@ the relative coefficient on a compact family of disks can be calculated.
 | [KummerReturn](Curvy/KummerReturn.lean) | The joint displacement determinant and its signed factors under a unit twist and a shear. |
 | [PinchedObservations](Curvy/PinchedObservations.lean) | Equivariant ordinary deformation on the projected model. A missing limit in every neighborhood excludes compact neighborhoods and nonzero compactly supported cutoffs there. |
 
+### Coefficients on the tower of square roots of 3
+
+At depth n, a branch observable is a function on ℤ/2ⁿℤ. Pullback repeats
+each value on its two lifts. Normalized transfer averages the two values and
+recovers every pulled-back observable. The incoming return divides the digit
+by 2ᵐ on its image and extends by zero outside it. This raises the required
+depth by m. Averaging back to depth n gives a matrix with trace 2⁻ᵐ,
+while the forward matrix has trace one. At +L, +2L, −L and −2L the relative
+factors are **1, 1, 1/2 and 1/4** at every depth and in the limit. A test that
+only records whether a cell meets the fixed-point tube has no unrestricted
+joint limit as root depth and spatial resolution both grow.
+
+Two arithmetic tests delimit this result. The finite-level branch functions
+give genuine Galois-invariant germs on the original arithmetic transversal.
+Infinitely many independent germs restrict to zero on the central fiber.
+In the integral quadratic ring the divided trace already fails to descend
+to the reduced characteristic-two point at the first root. Identifying the
+relative complex of the full packet remains open. The [construction, proof
+and comparison of the four returns](docs/root-tower-coefficients.md) is
+independent of the original circle-frequency comparison.
+
+| Lean module | Verification |
+| --- | --- |
+| [RootTowerCoefficients](Curvy/RootTowerCoefficients.lean) | The bonding maps, split into coarse and mean-zero observables, and compatibility with the forward return. |
+| [RootTowerTrace](Curvy/RootTowerTrace.lean) | The partial inverse, its finite averages, the signed traces at every depth, and their limit. |
+| [RootTowerOrbitTrace](Curvy/RootTowerOrbitTrace.lean) | Trace on a finite orbit quotient and the effect of positive orbit weights on the adjoint trace. |
+| [RootTowerLimit](Curvy/RootTowerLimit.lean) | Averaged and set-valued tests for two independent cutoffs, including the failure of an unrestricted joint limit for the set-valued test. |
+| [RootTowerShells](Curvy/RootTowerShells.lean) | Independent locally constant shell indicators and their forward shift. |
+| [RamifiedRoot](Curvy/RamifiedRoot.lean) | The regular trace in a free quadratic algebra, its integral divided trace and its obstruction on the reduced dyadic fiber. |
+
 ## Reproduce
 
 Use [elan](https://lean-lang.org/install/) with the checked-in toolchain and
@@ -184,7 +214,7 @@ Lake manifest. From the repository root, fetch the precompiled dependencies
 and build the proofs.
 
 ```sh
-lake exe cache get Mathlib.Analysis.Complex.Basic Mathlib.Data.Nat.Prime.Infinite Mathlib.NumberTheory.EulerProduct.DirichletLSeries Mathlib.NumberTheory.LSeries.ZetaZeros Mathlib.NumberTheory.Chebyshev Mathlib.Data.Nat.Prime.Int Mathlib.NumberTheory.Padics.PadicNumbers Mathlib.LinearAlgebra.Matrix.Trace Mathlib.MeasureTheory.Measure.Haar.Basic Mathlib.NumberTheory.Padics.ProperSpace Mathlib.Analysis.Analytic.Order Mathlib.Topology.Algebra.Support Mathlib.Topology.Homotopy.Basic Mathlib.MeasureTheory.Measure.Lebesgue.Basic Mathlib.Algebra.Polynomial.Derivative Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+lake exe cache get Mathlib.Analysis.Complex.Basic Mathlib.Data.Nat.Prime.Infinite Mathlib.NumberTheory.EulerProduct.DirichletLSeries Mathlib.NumberTheory.LSeries.ZetaZeros Mathlib.NumberTheory.Chebyshev Mathlib.Data.Nat.Prime.Int Mathlib.NumberTheory.Padics.PadicNumbers Mathlib.LinearAlgebra.Matrix.Trace Mathlib.MeasureTheory.Measure.Haar.Basic Mathlib.NumberTheory.Padics.ProperSpace Mathlib.Analysis.Analytic.Order Mathlib.Topology.Algebra.Support Mathlib.Topology.Homotopy.Basic Mathlib.MeasureTheory.Measure.Lebesgue.Basic Mathlib.Algebra.Polynomial.Derivative Mathlib.LinearAlgebra.Matrix.Determinant.Basic Mathlib.Algebra.QuadraticAlgebra.Basic Mathlib.RingTheory.Trace.Defs Mathlib.MeasureTheory.Integral.Bochner.Set
 lake build
 ```
 
@@ -206,6 +236,12 @@ lake env leanchecker Curvy.PinchedObservations
 lake env leanchecker Curvy.RadicalAverage
 lake env leanchecker Curvy.RealReturn
 lake env leanchecker Curvy.RelativeComplex
+lake env leanchecker Curvy.RamifiedRoot
+lake env leanchecker Curvy.RootTowerCoefficients
+lake env leanchecker Curvy.RootTowerTrace
+lake env leanchecker Curvy.RootTowerOrbitTrace
+lake env leanchecker Curvy.RootTowerLimit
+lake env leanchecker Curvy.RootTowerShells
 lake env leanchecker Curvy.PacketAveraging
 lake env leanchecker Curvy.Scattering
 lake env leanchecker Curvy.TwoLabelComplex

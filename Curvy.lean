@@ -10,8 +10,14 @@ public import Curvy.LocalDilation
 public import Curvy.PacketAveraging
 public import Curvy.PinchedObservations
 public import Curvy.RadicalAverage
+public import Curvy.RamifiedRoot
 public import Curvy.RealReturn
 public import Curvy.RelativeComplex
+public import Curvy.RootTowerCoefficients
+public import Curvy.RootTowerLimit
+public import Curvy.RootTowerOrbitTrace
+public import Curvy.RootTowerShells
+public import Curvy.RootTowerTrace
 public import Curvy.Scattering
 public import Curvy.TwoLabelComplex
 public import Curvy.ZeroMultiplicity
