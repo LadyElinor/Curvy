@@ -50,7 +50,16 @@ and build the proofs.
 ```sh
 lake exe cache get Mathlib.Analysis.Complex.Basic Mathlib.Data.Nat.Prime.Infinite Mathlib.NumberTheory.EulerProduct.DirichletLSeries Mathlib.NumberTheory.LSeries.ZetaZeros Mathlib.NumberTheory.Chebyshev Mathlib.Data.Nat.Prime.Int
 lake build
-lake env leanchecker Curvy
+```
+
+With Lean 4.36.0 the prefix command `lake env leanchecker Curvy` exited with
+signal 11 on the expanded project. All three compiled modules replayed
+successfully in separate processes. To repeat the same checks, run:
+
+```sh
+lake env leanchecker Curvy.ArithmeticWindows
+lake env leanchecker Curvy.Scattering
+printf '%s\n' 'import LeanChecker' '#eval do Lean.initSearchPath (← Lean.findSysroot); replayFromImports `Curvy' | lake env lean --stdin
 ```
 
 The [Euler product](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/NumberTheory/EulerProduct/DirichletLSeries.lean)
