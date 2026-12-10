@@ -1,6 +1,9 @@
 module
 
+public import Curvy.ArithmeticWindows
+public import Curvy.Scattering
 public import Mathlib.Analysis.Complex.Basic
+import Mathlib.Data.Nat.Prime.Int
 import Mathlib.Data.Nat.Prime.Infinite
 public import Mathlib.NumberTheory.EulerProduct.DirichletLSeries
 public import Mathlib.NumberTheory.LSeries.ZetaZeros
@@ -22,6 +25,20 @@ noncomputable section
 def period (p : Nat.Primes) : ℝ := Real.log (p.val : ℝ)
 
 theorem period_pos (p : Nat.Primes) : 0 < period p := p.property.log_pos
+
+/-- Distinct prime periods have no common positive integer multiple.
+This is the obstruction to realizing them as two commensurable return times. -/
+theorem prime_period_multiples_ne {p q : Nat.Primes} (hpq : p ≠ q)
+    {m n : ℕ} (hm : 0 < m) (hn : 0 < n) :
+    (m : ℝ) * period p ≠ (n : ℝ) * period q := by
+  intro heq
+  have hp : 0 < (p.val : ℝ) := by exact_mod_cast p.property.pos
+  have hq : 0 < (q.val : ℝ) := by exact_mod_cast q.property.pos
+  have hpows : (p.val : ℝ) ^ m = (q.val : ℝ) ^ n := by
+    apply Real.log_injOn_pos (pow_pos hp m) (pow_pos hq n)
+    simpa only [Real.log_pow, period] using heq
+  have hnat : p.val ^ m = q.val ^ n := by exact_mod_cast hpows
+  exact hpq (Subtype.ext (p.property.pow_inj' q.property hm.ne' hn.ne' hnat).1)
 
 /-- With one reciprocal factor per prime, the actual infinite product converges to ζ. -/
 theorem orbit_euler_product {s : ℂ} (hs : 1 < s.re) :
@@ -86,6 +103,52 @@ be heights of zeros in the critical strip. -/
 theorem independent_circles_mismatch {T : ℝ} (hT : 0 < T) :
     (firstFrequenciesBelow T \ zetaHeightsUpTo T).Infinite :=
   (firstFrequenciesBelow_infinite hT).sdiff (zetaHeightsUpTo_finite T)
+
+/-- The positive angular frequencies of all prime circles, regarded as a set of
+real numbers so that repetitions are counted once. -/
+def harmonicFrequencies : Set ℝ :=
+  {ω | ∃ (p : Nat.Primes) (k : ℕ), 0 < k ∧ (k : ℝ) * firstFrequency p = ω}
+
+/-- Every nonempty open window with nonnegative lower endpoint contains a harmonic.
+Choose a prime with smaller fundamental frequency than the window width, then
+take the first integer multiple strictly above the lower endpoint. -/
+theorem exists_harmonic_in_window {a b : ℝ} (ha : 0 ≤ a) (hab : a < b) :
+    (Set.Ioo a b ∩ harmonicFrequencies).Nonempty := by
+  obtain ⟨p, hf, hsmall⟩ := exists_firstFrequency_lt (sub_pos.mpr hab)
+  let f := firstFrequency p
+  let k := ⌊a / f⌋₊
+  have hlow : a < (k.succ : ℝ) * f :=
+    (div_lt_iff₀ hf).mp (Nat.lt_succ_floor (a / f))
+  have hfloor : (k : ℝ) * f ≤ a :=
+    (le_div_iff₀ hf).mp (Nat.floor_le (div_nonneg ha hf.le))
+  have hhigh : (k.succ : ℝ) * f < b := by
+    rw [Nat.cast_succ, add_mul, one_mul]
+    change f < b - a at hsmall
+    linarith
+  exact ⟨_, ⟨hlow, hhigh⟩, p, k.succ, Nat.succ_pos k, rfl⟩
+
+/-- Infinitely many distinct harmonic values occur in each such window.
+A finite nonempty set would have a least element, leaving a smaller open
+window between that element and the original lower endpoint. -/
+theorem harmonicFrequencies_infinite_in_window {a b : ℝ} (ha : 0 ≤ a) (hab : a < b) :
+    (Set.Ioo a b ∩ harmonicFrequencies).Infinite := by
+  classical
+  intro hfin
+  obtain ⟨x, hx⟩ := exists_harmonic_in_window ha hab
+  have hne : hfin.toFinset.Nonempty := ⟨x, hfin.mem_toFinset.mpr hx⟩
+  let m := hfin.toFinset.min' hne
+  have hm : m ∈ Set.Ioo a b ∩ harmonicFrequencies :=
+    hfin.mem_toFinset.mp (Finset.min'_mem _ hne)
+  obtain ⟨y, hy⟩ := exists_harmonic_in_window ha hm.1.1
+  have hymem : y ∈ Set.Ioo a b ∩ harmonicFrequencies :=
+    ⟨⟨hy.1.1, hy.1.2.trans hm.1.2⟩, hy.2⟩
+  exact (not_le_of_gt hy.1.2) (Finset.min'_le _ _ (hfin.mem_toFinset.mpr hymem))
+
+/-- Infinitely many distinct harmonics in every positive window are absent
+from the ordinates of zeta zeros in the critical strip. -/
+theorem harmonic_window_mismatch {a b : ℝ} (ha : 0 ≤ a) (hab : a < b) :
+    ((Set.Ioo a b ∩ harmonicFrequencies) \ zetaHeightsUpTo b).Infinite :=
+  (harmonicFrequencies_infinite_in_window ha hab).sdiff (zetaHeightsUpTo_finite b)
 
 /-- Count positive harmonics up to `T` on a fixed finite collection of prime circles,
 counting a mode separately on each circle. -/
