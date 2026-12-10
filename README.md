@@ -1,10 +1,22 @@
 # Curvy
 
-A prime circle of length `log p` gives the right factor in the Euler product for
-the Riemann zeta function. Counting the angular frequencies of independent prime
-circles gives a different result. For every positive height `T`, infinitely
-many distinct first frequencies below `T` are absent from the actual zeta-zero
-heights in the critical strip.
+Curvy is a Lean exercise about a simple model of the Riemann zeta Euler product.
+Give each prime $p$ a circle of length $\log p$. Its first frequency
+$2\pi/\log p$ tends to zero as $p$ grows. There are infinitely many such
+frequencies below every positive cutoff, while the set of zeta-zero ordinates
+in the same bounded interval is finite. The mismatch follows by removing a
+finite set from an infinite one.
+
+The harmonics $2\pi k/\log p$ are the imaginary parts of the poles of the
+individual factor $(1-p^{-s})^{-1}$. The classical explicit formula gives
+zero ordinates a different role. For $\rho=\beta+i\gamma$ and $u=\log x$,
+the zero term in the Chebyshev function contains
+$x^\rho=e^{\beta u}e^{i\gamma u}$, so $\gamma$ is an angular frequency in $u$.
+[Von Mangoldt’s explicit formula](https://mathworld.wolfram.com/MangoldtSummatoryFunction.html)
+
+The [original exercise](https://github.com/LadyElinor/Curvy/blob/213a7406d61bbf7e7caa22ab3bf8928842b76cf2/Curvy.lean)
+covers the Euler product, distinct zero heights and the finite-circle count.
+The additional modules test the algebraic consequences of specific trace models.
 
 ## Lean theorems
 
@@ -41,8 +53,7 @@ Take two directed loops of lengths L = log 2 and M = log 3 with a fixed unitary 
 Write a = U₁₁, b = U₁₂ and c = U₂₁. In the ordinary trace paired against even real tests,
 the orbit coefficients at L, 2L and L+M are 2L Re(a), 2L Re(a²) and 2(L+M) Re(bc).
 They follow from the linear and quadratic terms of −log det(I − U diag(x,y)).
-This is the spectral calculation outside Lean; the scattering theorem verifies the resulting coefficient obstruction.
-The single loop at 2 cannot give the target weights at both L and 2L.
+The determinant expansion is the analytic input. Lean checks the resulting algebraic contradiction. Matching both weights requires |a|² = 3/2, while unitarity gives |a|² ≤ 1.
 The prime-side arithmetic identities are independent of the choice of graph.
 
 ## A prime orbit and its first repetition
@@ -72,10 +83,12 @@ degree-one sections on the sign line. The differential is x−y. The label swap
 changes the sign of that line, while return at log 2 fixes both labels.
 With unit coefficients the common mode contributes log 2 on each of the first
 two returns. The difference mode cancels between degrees at each return.
-The test-function shift by exp(−t/2) gives the two target forward values,
-but gives growing backward weights. An intrinsic computation still needs
-the ambient complex and its normal return. The matrix module verifies
-the finite complex independently of the adelic shell formula.
+Put L = log 2. Applying the external shift exp(−t/2) gives L/√2 and L/2
+at +L and +2L. The same shift gives √2 L and 2L at −L and −2L.
+To obtain the symmetric centered weights, the raw backward masses would
+have to be L/2 and L/4. The open problem is to derive these masses from
+the normal return in a neighborhood of Deninger’s prime packet. The Lean
+matrix calculation verifies cancellation in the chosen two-label complex.
 
 ## Reproduce
 
