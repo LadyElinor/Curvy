@@ -4,8 +4,14 @@ public import Curvy.CompactPrimeTests
 public import Curvy.DensityComparison
 public import Curvy.DyadicCylinder
 public import Curvy.DyadicResidues
+public import Curvy.KummerClasses
+public import Curvy.KummerReturn
 public import Curvy.LocalDilation
 public import Curvy.PacketAveraging
+public import Curvy.PinchedObservations
+public import Curvy.RadicalAverage
+public import Curvy.RealReturn
+public import Curvy.RelativeComplex
 public import Curvy.Scattering
 public import Curvy.TwoLabelComplex
 public import Curvy.ZeroMultiplicity

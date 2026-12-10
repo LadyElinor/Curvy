@@ -147,6 +147,36 @@ The Lean modules verify the coordinate algebra and Haar calculation. The
 construction of the coordinate and this fiber argument are given in prose.
 [Deninger, §9, Theorem 9.2 and its proof](https://arxiv.org/html/1807.06400v4#S9)
 
+### What evaluation at 3 contributes
+
+A complex logarithm of the value at 3 has ordinary de Rham local index one at
+every signed return. Keeping the compatible square roots of 3 adds a dyadic
+phase digit. At cyclotomic depth n, the Galois action on the observed digit
+leaves exactly 2ⁿ classes. A return of m periods reaches a fraction 2⁻ᵐ of
+the classes at depth n+m. Arbitrarily many such classes can be distinguished
+near a dyadic packet point even with every rational evaluation and every
+root-of-unity value held fixed.
+
+With additive Haar measure on both observed dyadic coordinates, the radical
+digit gives an extra raw factor 1 forward and 2⁻ᵐ backward. Full Galois
+descent on these observations preserves this result. The remaining issue is
+to derive the relative coefficients and measure for the arithmetic packet.
+For the admissible classes considered here, every nonempty open set in the
+suspension has an unbounded continuous observable. Consequently every
+compactly supported continuous scalar function on it vanishes everywhere. Compact support in flow time
+is a separate condition. The [derivations and proof obligations](docs/relative-trace-at-two.md)
+give the character constructions, the compactness argument, and a case where
+the relative coefficient on a compact family of disks can be calculated.
+
+| Lean module | Verification |
+| --- | --- |
+| [RadicalAverage](Curvy/RadicalAverage.lean) | Exact cyclic averages, their moments, and invariance under a change of representative or uniform repetition. |
+| [RealReturn](Curvy/RealReturn.lean) | Exact Lebesgue displacement mass on the real log-modulus line and its half-density factors at both signs. |
+| [RelativeComplex](Curvy/RelativeComplex.lean) | Pullback commutes with the polynomial derivative. The line and plane indices, two-lift average and finite product of plane indices follow from the graded traces. |
+| [KummerClasses](Curvy/KummerClasses.lean) | Classification of translations by the multiples of a p-adic integer, residue count and exact image fraction of the return between levels. |
+| [KummerReturn](Curvy/KummerReturn.lean) | The joint displacement determinant and its signed factors under a unit twist and a shear. |
+| [PinchedObservations](Curvy/PinchedObservations.lean) | Equivariant ordinary deformation on the projected model. A missing limit in every neighborhood excludes compact neighborhoods and nonzero compactly supported cutoffs there. |
+
 ## Reproduce
 
 Use [elan](https://lean-lang.org/install/) with the checked-in toolchain and
@@ -154,7 +184,7 @@ Lake manifest. From the repository root, fetch the precompiled dependencies
 and build the proofs.
 
 ```sh
-lake exe cache get Mathlib.Analysis.Complex.Basic Mathlib.Data.Nat.Prime.Infinite Mathlib.NumberTheory.EulerProduct.DirichletLSeries Mathlib.NumberTheory.LSeries.ZetaZeros Mathlib.NumberTheory.Chebyshev Mathlib.Data.Nat.Prime.Int Mathlib.NumberTheory.Padics.PadicNumbers Mathlib.LinearAlgebra.Matrix.Trace Mathlib.MeasureTheory.Measure.Haar.Basic Mathlib.NumberTheory.Padics.ProperSpace Mathlib.Analysis.Analytic.Order Mathlib.Topology.Algebra.Support
+lake exe cache get Mathlib.Analysis.Complex.Basic Mathlib.Data.Nat.Prime.Infinite Mathlib.NumberTheory.EulerProduct.DirichletLSeries Mathlib.NumberTheory.LSeries.ZetaZeros Mathlib.NumberTheory.Chebyshev Mathlib.Data.Nat.Prime.Int Mathlib.NumberTheory.Padics.PadicNumbers Mathlib.LinearAlgebra.Matrix.Trace Mathlib.MeasureTheory.Measure.Haar.Basic Mathlib.NumberTheory.Padics.ProperSpace Mathlib.Analysis.Analytic.Order Mathlib.Topology.Algebra.Support Mathlib.Topology.Homotopy.Basic Mathlib.MeasureTheory.Measure.Lebesgue.Basic Mathlib.Algebra.Polynomial.Derivative Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 lake build
 ```
 
@@ -170,6 +200,12 @@ lake env leanchecker Curvy.DyadicCylinder
 lake env leanchecker Curvy.DyadicResidues
 lake env leanchecker Curvy.ZeroMultiplicity
 lake env leanchecker Curvy.LocalDilation
+lake env leanchecker Curvy.KummerClasses
+lake env leanchecker Curvy.KummerReturn
+lake env leanchecker Curvy.PinchedObservations
+lake env leanchecker Curvy.RadicalAverage
+lake env leanchecker Curvy.RealReturn
+lake env leanchecker Curvy.RelativeComplex
 lake env leanchecker Curvy.PacketAveraging
 lake env leanchecker Curvy.Scattering
 lake env leanchecker Curvy.TwoLabelComplex
