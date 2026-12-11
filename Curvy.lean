@@ -4,6 +4,10 @@ public import Curvy.CompactPrimeTests
 public import Curvy.DensityComparison
 public import Curvy.DyadicCylinder
 public import Curvy.DyadicResidues
+public import Curvy.IndependentKummerAlgebra
+public import Curvy.IndependentPhaseCounts
+public import Curvy.IndependentTowerDescent
+public import Curvy.IndependentTowerTrace
 public import Curvy.KummerClasses
 public import Curvy.KummerReturn
 public import Curvy.LocalDilation

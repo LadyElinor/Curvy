@@ -207,6 +207,45 @@ independent of the original circle-frequency comparison.
 | [RootTowerShells](Curvy/RootTowerShells.lean) | Independent locally constant shell indicators and their forward shift. |
 | [RamifiedRoot](Curvy/RamifiedRoot.lean) | The regular trace in a free quadratic algebra, its integral divided trace and its obstruction on the reduced dyadic fiber. |
 
+### Independent radical towers at distinct odd primes
+
+For any finite family of `r` distinct odd primes, integer valuations at those
+primes prove Kummer independence over ℚ(μ₂∞). The resulting Galois group of
+the cyclotomic/radical field over ℚ is ℤ₂ʳ ⋊ ℤ₂×. Character precomposition
+acts on the observed digits by `(b,k) ↦ (e b,k+b c)`. These arithmetic field
+identifications are written proofs; Lean checks the valuation criterion and
+the action algebra with their hypotheses explicit.
+
+At nonzero cyclotomic depth `j`, the descended phase count is `2^(r*j)`.
+After `m` returns the image occupies fraction `2^(-r*m)` of the finer phase
+classes. For the roots of 3 and 5 at depth two, 16 classes occupy 16 of 64
+classes after one return and 16 of 256 after two. Tensoring the existing
+coefficient maps gives relative factors **1, 1, 2⁻ʳ, 2⁻²ʳ** at +L, +2L, −L
+and −2L. These finite traces are stable in root depth and survive finite
+Galois descent with pushed Haar measure.
+
+Increasing the number of coordinates reveals a separate obstruction:
+adding and then uniformly forgetting one tower multiplies the backward
+operator by 2⁻ᵐ. With countably many coordinates, the dilation image has
+product Haar measure zero, so pullback cannot act on Haar L² equivalence
+classes. This obstructs an observation-independent use of this coefficient
+model. It proves no failure of the full arithmetic trace or of RH.
+Counting transfer and a central coefficient quotient offer different
+operators with unit finite traces; both require an arithmetic comparison.
+The [proof and coefficient analysis](docs/independent-radical-towers.md)
+separates these possibilities and states their limitations.
+
+| Lean module | Verification |
+| --- | --- |
+| [IndependentKummerAlgebra](Curvy/IndependentKummerAlgebra.lean) | Valuation detection of exponent relations, the joint right action, and commutation with dilation. |
+| [IndependentPhaseCounts](Curvy/IndependentPhaseCounts.lean) | Vector translation classes, phase counts, return injection and occupied fractions for every finite number of coordinates. |
+| [IndependentTowerTrace](Curvy/IndependentTowerTrace.lean) | Tensor coefficient maps, signed traces, coordinate-forgetting defect, and decay of finite traces with coordinate count. |
+| [IndependentTowerDescent](Curvy/IndependentTowerDescent.lean) | Arbitrary finite equivariant quotient with pushed orbit weights, and the relative cyclotomic normalization. |
+
+See the [verification receipt](docs/independent-towers-verification.md) for
+the pinned build, individual kernel replays, and axiom audit. Exact finite
+controls run with `python3 scripts/check_independent_towers.py`.
+
 ## Reproduce
 
 Use [elan](https://lean-lang.org/install/) with the checked-in toolchain and
@@ -245,6 +284,10 @@ lake env leanchecker Curvy.RootTowerShells
 lake env leanchecker Curvy.PacketAveraging
 lake env leanchecker Curvy.Scattering
 lake env leanchecker Curvy.TwoLabelComplex
+lake env leanchecker Curvy.IndependentKummerAlgebra
+lake env leanchecker Curvy.IndependentPhaseCounts
+lake env leanchecker Curvy.IndependentTowerTrace
+lake env leanchecker Curvy.IndependentTowerDescent
 printf '%s\n' 'import LeanChecker' '#eval do Lean.initSearchPath (← Lean.findSysroot); replayFromImports `Curvy' | lake env lean --stdin
 ```
 
