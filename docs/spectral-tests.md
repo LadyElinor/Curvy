@@ -2,7 +2,7 @@
 
 [Roadmap](spectral-roadmap.md) · [Axiom audit](../scripts/audit_spectral_tests.lean)
 
-Stage 1 passes the four arithmetic tests. Lean proves real-place convergence unconditionally. The zero-sum theorem now includes a proof of the counting bound. The global contour comparison remains open in Lean.
+Stage 1 passes the four arithmetic tests. Lean proves real-place convergence unconditionally. The zero-sum theorem now includes a proof of the counting bound. The [contour comparison](contour-comparison.md) proves the identity for real even smooth compact tests.
 
 ## What fixes the inverse mass?
 
@@ -37,7 +37,7 @@ D(u)=2\Re\frac{\Gamma_{\mathbb R}'}{\Gamma_{\mathbb R}}(1/2+iu)
 =\Re\psi(1/4+iu/2)-\log\pi.
 $$
 
-The vertical measure $ds/(2\pi i)$ becomes $du/(2\pi)$. The definition **archTerm** uses this normalization. **archTerm_eq** checks the equivalent integral with coefficient $1/\pi$ and the real logarithmic derivative. The derivation from a shifted contour is pending.
+The vertical measure $ds/(2\pi i)$ becomes $du/(2\pi)$. The definition **archTerm** uses this normalization. **archTerm_eq** checks the equivalent integral with coefficient $1/\pi$ and the real logarithmic derivative. The theorem **gamma_integral** in [GammaVertical](../Curvy/GammaVertical.lean) derives this term by shifting the contour.
 
 **Lean proof.** [DigammaGrowth](../Curvy/DigammaGrowth.lean) compares two beta integrals. For $\Re s\ge2$ and $0<x\le1$, the derivative of $x^{s-1}$ has norm at most $|s-1|$. Thus $|x^{s-1}-1|\le |s-1|(1-x)$. After multiplying by $(1-x)^{t-1}$ and integrating for real $t>0$ we obtain
 
@@ -104,4 +104,4 @@ $$
 \le\frac{8(G+3\log(3R)+3)C_3(g)}{R^2\log 2}.
 $$
 
-No assumptions about zero locations within the strip or simplicity of zeros enter the proof. Convergence permits the height limit on the zero side. Establishing $Z=P+A+B$ still requires the contour comparison.
+No assumptions about zero locations within the strip or simplicity of zeros enter the proof. Convergence permits the height limit on the zero side. The [contour proof](contour-comparison.md) uses this limit to establish $Z=P+A+B$.

@@ -1,6 +1,6 @@
 # Roadmap for the spectral side
 
-**First objective.** Evaluate one time test in two independent ways, from the prime packets plus the real place and from the nontrivial zeros with multiplicity. Prove agreement for a precisely specified class of tests. Then use that identity to judge candidate operators constructed from the geometry.
+**Stages 1–4 are proved for the test class below.** [The contour comparison](contour-comparison.md) establishes the classical formula with multiplicities. Stage 5 asks for a geometric trace constructed independently of the zero list.
 
 The [primitive packet calculation](primitive-packet-trace.md) gives mass $\log p$ at each positive repetition. Its Laplace transform is $-\zeta'/\zeta$ for $\Re s>1$. Within this return model, agreement on a real tail forces every forward multiplier to equal one. This fixes the arithmetic input. Several choices of transverse measure still agree on time tests, and the inverse returns and real place need their own geometric derivations.
 
@@ -23,7 +23,7 @@ $$
 
 Here $\Lambda(n)$ denotes the von Mangoldt function. Count each nontrivial zero with its analytic multiplicity. For $\rho=\beta+i\gamma$ the argument of $h$ is $\gamma-i(\beta-1/2)$. Replacing it by $\gamma$ would assume the central claim under investigation. The terms in $B$ come from the poles at 0 and 1 of the meromorphic completion $\pi^{-s/2}\Gamma(s/2)\zeta(s)$. Multiplying by $s(s-1)/2$ gives the entire $\xi$ and changes the bookkeeping.
 
-This is the classical [Guinand–Weil explicit formula, equations 1–3](https://mathworld.wolfram.com/WeilsExplicitFormula.html) in the even convention. See also [DLMF §25.4](https://dlmf.nist.gov/25.4). The task in Curvy is to formalize this benchmark and recover it from independently defined geometric data.
+This is the classical [Guinand–Weil explicit formula, equations 1–3](https://mathworld.wolfram.com/WeilsExplicitFormula.html) in the even convention. See also [DLMF §25.4](https://dlmf.nist.gov/25.4). The formal benchmark is [Curvy.Contour.guinand_weil](../Curvy/GuinandWeil.lean).
 
 ## Milestones and acceptance tests
 
@@ -36,11 +36,13 @@ This is the classical [Guinand–Weil explicit formula, equations 1–3](https:/
 | 5. Construct the global spectral candidate | A space, domain, evolution and trace defined independently of the zero list | Reproduce the same functional on the full test class, including the real place and blank prime windows. Verify multiplicity and exclude extra spectrum. |
 | 6. Investigate positivity | A geometric form and a precise route from its positivity to the location of the zeros | Prove positivity on the required full domain and justify every completion and limit. Record any RH-equivalent step as open until proved. |
 
-Stages 2 and 3 can proceed together after stage 1. The geometric work can also start then. Stage 4 supplies the independent standard for stage 5. A trace comparison has mathematical value even if stage 6 remains open.
+## Next work package
+
+Define a candidate trace on the primitive packets, including its coefficient maps, support, normalization and real-place term. Prove that refinement preserves the result. Compare its residual with the four values in [spectral_windows](../Curvy/GuinandWeil.lean). A failure identifies a specific mismatch. Passing these tests still requires a proof for every even smooth compact test and a separate account of orientation.
 
 ## First Lean work package
 
-[Current proofs and assumptions](spectral-tests.md) cover stage 1, real-place convergence in stage 2 and the stage 3 zero sum. Both sides now converge for smooth compact time tests. The next step is stage 4. Establish the finite contour identity, including the measure normalization, then prove that the horizontal integrals vanish along suitable heights.
+[Signed returns and convergence](spectral-tests.md) and the [contour comparison](contour-comparison.md) record the completed work.
 
 Module `Curvy/SpectralTests.lean`. Reuse [CompactPrimeTests](../Curvy/CompactPrimeTests.lean), [LocalDilation](../Curvy/LocalDilation.lean) and [PacketPrimeTrace](../Curvy/PacketPrimeTrace.lean).
 
@@ -62,7 +64,7 @@ The gap tests constrain $P$ alone. There the full equality reads $Z=A+B$. A test
 
 ## Analytic work and independent numerical checks
 
-**Real place.** Lean verifies the logarithmic derivative, pole residues and a linear bound sufficient for Schwartz integrability. Pair the vertical contours using the functional equation and derive the measure normalization in the contour proof. For sharper estimates bound the digamma factor by $O(\log(2+|u|))$. Derive the same term independently from the proposed real-place dynamics. The earlier Stirling calculation checks leading growth only.
+**Real place.** Lean verifies the logarithmic derivative, pole residues and a linear bound sufficient for Schwartz integrability. The contour proof pairs the vertical sides and derives the measure normalization. For sharper estimates bound the digamma factor by $O(\log(2+|u|))$. Derive the same term independently from the proposed real-place dynamics. The earlier Stirling calculation checks leading growth only.
 
 **Zeros.** [ZeroTail](../Curvy/ZeroTail.lean) retains both signs and counts any real zero once with its analytic order. [JensenCount](../Curvy/JensenCount.lean) proves an explicit $O(T\log T)$ upper bound and truncation error $O_g(\log R/R^2)$ using three derivatives. For a numerical enclosure also bound the test integral defining $C_3(g)$, verify completeness of the supplied zeros and control quadrature. The contour argument requires estimates for the logarithmic derivative near horizontal sides avoiding zeros.
 
