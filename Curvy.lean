@@ -23,6 +23,7 @@ public import Curvy.DiskEstimate
 public import Curvy.DyadicCylinder
 public import Curvy.DyadicResidues
 public import Curvy.EdgeEstimate
+public import Curvy.EnergyRadical
 public import Curvy.ExteriorBoundary
 public import Curvy.ExteriorCohomology
 public import Curvy.ExteriorComplex
@@ -52,6 +53,7 @@ public import Curvy.PacketAveraging
 public import Curvy.PacketPrimeTrace
 public import Curvy.PacketTopology
 public import Curvy.PinchedObservations
+public import Curvy.PositiveForms
 public import Curvy.PrimeVertical
 public import Curvy.PrimitiveAverage
 public import Curvy.PrimitivePacketTrace
@@ -67,6 +69,7 @@ public import Curvy.ResiduePencil
 public import Curvy.ResidueTransfer
 public import Curvy.ReturnComparison
 public import Curvy.ReversibleQuotient
+public import Curvy.RiemannBridge
 public import Curvy.RootTowerCoefficients
 public import Curvy.RootTowerLimit
 public import Curvy.RootTowerOrbitTrace
@@ -74,6 +77,7 @@ public import Curvy.RootTowerShells
 public import Curvy.RootTowerTrace
 public import Curvy.Scattering
 public import Curvy.SectorCutoffs
+public import Curvy.SpectralEnergy
 public import Curvy.SpectralTests
 public import Curvy.SpectralTransform
 public import Curvy.StripDecay

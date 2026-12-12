@@ -50,7 +50,14 @@ computes $H^0=0$ and $H^1$ equal up to isomorphism to the theta quotient.
 [ExteriorTrace](Curvy/ExteriorTrace.lean) recovers the signed returns and
 the boundary trace. A [counterexample](Curvy/ExteriorControl.lean) shows
 why the finite factors and central phase alone leave the spectrum
-underdetermined. Positivity remains open.
+underdetermined.
+
+The [RH interface and spectral energy](docs/rh-bridge.md) prove that classical
+RH is equivalent to preservation of every finite-window energy. A separating
+family of positive forms with the centered adjoint identity on the full
+quotient requires, and follows from, RH together with simplicity of the
+nontrivial zeros. These are equivalences. Curvy assumes neither statement
+as an axiom.
 
 ## Lean theorems
 
@@ -387,6 +394,7 @@ lake env lean scripts/audit_packet_trace.lean
 lake env lean scripts/audit_spectral_tests.lean
 lake env lean scripts/audit_geometry.lean
 lake env lean scripts/audit_exterior.lean
+lake env lean scripts/audit_rh.lean
 lake env lean scripts/audit_cohomology.lean
 python3 scripts/check_cohomology.py
 lake env lean scripts/audit_specialization.lean

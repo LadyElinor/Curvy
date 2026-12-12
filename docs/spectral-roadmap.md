@@ -92,6 +92,8 @@ Reject an ordinary discrete spectral model with infinitely many distinct frequen
 
 ## Positivity and the RH boundary
 
+The [RH interface](rh-bridge.md) proves the finite-window isometry criterion and a simplicity obstruction for the full algebraic quotient. Separate two goals. Oscillation on every character amounts to RH. Separating all cohomology classes by positive forms satisfying the generator adjoint identity also requires simple zeros. A natural next target is the space of evaluations modulo their common kernel, with multiplicity carried separately by the associated graded layers. Construct and check any completion before asserting self-adjointness.
+
 Take real $f$ smooth and compactly supported with $\int f(t)e^{\pm t/2}\,dt=0$ and set $g=f*\widetilde f$ with $\widetilde f(t)=f(-t)$. The pole terms vanish. Study the form $P(g)+A(g)$ using [Weil's positivity criterion](https://mathworld.wolfram.com/WeilsExplicitFormula.html). Positive matrices on finite test families give reproducible controls. Extending the conclusion to every admissible test is the RH-level problem.
 
 An operator approach has the same burden. A self-adjoint operator with spectrum proved to equal the full parameters $(\rho-1/2)/i$ would force them to be real. Assigning eigenvalues from tabulated ordinates discards the very information needed for that conclusion. Keep the construction independent and identify exactly which implication remains conjectural at each release.
