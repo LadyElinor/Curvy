@@ -16,6 +16,7 @@ public import Curvy.CountingLaw
 public import Curvy.CoveredFiltration
 public import Curvy.DensityComparison
 public import Curvy.DiagonalBoundary
+public import Curvy.DigammaGrowth
 public import Curvy.DyadicCylinder
 public import Curvy.DyadicResidues
 public import Curvy.FrobeniusWitness
@@ -53,9 +54,11 @@ public import Curvy.Scattering
 public import Curvy.SectorCutoffs
 public import Curvy.SpectralTests
 public import Curvy.SpectralTransform
+public import Curvy.StripDecay
 public import Curvy.TimeCircleTrace
 public import Curvy.TwoLabelComplex
 public import Curvy.ZeroMultiplicity
+public import Curvy.ZeroTail
 public import Mathlib.Analysis.Complex.Basic
 import Mathlib.Data.Nat.Prime.Int
 import Mathlib.Data.Nat.Prime.Infinite

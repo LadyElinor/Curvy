@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Digamma
 public import Mathlib.NumberTheory.LSeries.RiemannZeta
+public import Curvy.DigammaGrowth
 public import Curvy.PacketPrimeTrace
 public import Curvy.TimeCircleTrace
 
@@ -111,9 +112,23 @@ theorem archTerm_eq (h : ℝ → ℂ) :
 
 def DensityGrowth : Prop := ∃ C : ℝ, ∀ u : ℝ, ‖density u‖ ≤ C * (1 + ‖u‖)
 
-theorem integrable_density (h : 𝓢(ℝ, ℂ)) (hg : DensityGrowth) :
+theorem density_growth : DensityGrowth := by
+  refine ⟨‖digamma 1‖ + ‖Real.log π‖ + 10, fun u => ?_⟩
+  let z := (1 / 4 + (u : ℂ) * I / 2 : ℂ)
+  have hz : ‖z‖ ≤ 1 / 4 + ‖u‖ / 2 := by
+    unfold z
+    refine (norm_add_le _ _).trans ?_
+    simp
+  have hd := DigammaGrowth.digamma_bound (z := z) (by norm_num [z])
+  unfold density
+  refine (norm_sub_le _ _).trans ?_
+  have hr : ‖(digamma z).re‖ ≤ ‖digamma z‖ := abs_re_le_norm _
+  change ‖(digamma z).re‖ + _ ≤ _
+  nlinarith [norm_nonneg u, norm_nonneg (digamma 1), norm_nonneg (Real.log π)]
+
+theorem integrable_density (h : 𝓢(ℝ, ℂ)) :
     Integrable (fun u : ℝ => h u * (density u : ℂ)) := by
-  obtain ⟨C, hC⟩ := hg
+  obtain ⟨C, hC⟩ := density_growth
   have h₀ := h.integrable_pow_mul (volume : Measure ℝ) 0
   have h₁ := h.integrable_pow_mul (volume : Measure ℝ) 1
   apply ((h₀.add h₁).const_mul C).mono'

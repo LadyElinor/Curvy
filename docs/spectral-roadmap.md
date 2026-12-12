@@ -40,7 +40,7 @@ Stages 2 and 3 can proceed together after stage 1. The geometric work can also s
 
 ## First Lean work package
 
-[Stage 1 is implemented and stage 2 is partial](spectral-tests.md). The remaining analytic steps include the digamma growth bound in Lean and the contour shift.
+[Current proofs and assumptions](spectral-tests.md) cover stage 1, real-place convergence in stage 2 and strip decay in stage 3. The stage 3 tail estimate requires a quadratic bound on the two-sided count with multiplicities. Prove that bound next, then address the contour shift.
 
 Module `Curvy/SpectralTests.lean`. Reuse [CompactPrimeTests](../Curvy/CompactPrimeTests.lean), [LocalDilation](../Curvy/LocalDilation.lean) and [PacketPrimeTrace](../Curvy/PacketPrimeTrace.lean).
 
@@ -62,9 +62,9 @@ The gap tests constrain $P$ alone. There the full equality reads $Z=A+B$. A test
 
 ## Analytic work and independent numerical checks
 
-**Real place.** Differentiate the meromorphic completion where it is regular and nonzero. Pair the two vertical contours using the functional equation. Track the residues before imposing evenness. Bound the digamma factor by $O(\log(2+|u|))$. Derive the same term independently from the proposed real-place dynamics. The earlier Stirling calculation checks leading growth only.
+**Real place.** Lean verifies the logarithmic derivative, pole residues and a linear bound sufficient for Schwartz integrability. Pair the vertical contours using the functional equation and derive the measure normalization in the contour proof. For sharper estimates bound the digamma factor by $O(\log(2+|u|))$. Derive the same term independently from the proposed real-place dynamics. The earlier Stirling calculation checks leading growth only.
 
-**Zeros.** Extend [ZeroMultiplicity](../Curvy/ZeroMultiplicity.lean) to both signs and account for any zero on the real axis exactly once. A sufficient first bound is $N(T)=O(T\log(2+T))$. Repeated integration by parts gives uniform decay $|h(z)|\le C_k(g)(1+|\Re z|)^{-k}$ for $|\Im z|\le1/2$. Dyadic summation then bounds the omitted tail by $O_g(T^{1-k}\log(2+T))$ for $k>1$. Supply explicit constants before reporting certified numerical intervals. For the contour argument also prove bounds on the logarithmic derivative along a sequence of horizontal sides avoiding zeros.
+**Zeros.** [ZeroTail](../Curvy/ZeroTail.lean) retains both signs and counts any real zero once with its analytic order. The first target is a quadratic upper bound. For a sharper tail, prove $N(T)=O(T\log(2+T))$. Repeated integration by parts gives uniform decay $|h(z)|\le C_k(g)(1+|\Re z|)^{-k}$ for $|\Im z|\le1/2$. Dyadic summation then bounds the omitted tail by $O_g(T^{1-k}\log(2+T))$ for $k>1$. Supply explicit constants before reporting certified numerical intervals. For the contour argument also prove bounds on the logarithmic derivative along a sequence of horizontal sides avoiding zeros.
 
 **Counting control.** The existing [CountingLaw](../Curvy/CountingLaw.lean) takes `offOrdinateBound` as a hypothesis. Discharge it separately to obtain the stronger check
 

@@ -2,7 +2,7 @@
 
 [Roadmap](spectral-roadmap.md) · [Axiom audit](../scripts/audit_spectral_tests.lean)
 
-Stage 1 passes the four arithmetic tests. Stage 2 has a formal local calculation and a conditional convergence theorem. The growth argument below is written mathematics. The global contour comparison remains open in Lean.
+Stage 1 passes the four arithmetic tests. Lean proves real-place convergence unconditionally. The zero-sum theorem requires a quadratic counting bound. The global contour comparison remains open in Lean.
 
 ## What fixes the inverse mass?
 
@@ -39,12 +39,44 @@ $$
 
 The vertical measure $ds/(2\pi i)$ becomes $du/(2\pi)$. The definition **archTerm** uses this normalization. **archTerm_eq** checks the equivalent integral with coefficient $1/\pi$ and the real logarithmic derivative. The derivation from a shifted contour is pending.
 
-**Written growth proof.** Put $z=1/4+iu/2$. Since $|\arg z|\le\pi/2$, the [DLMF digamma expansion and remainder bound](https://dlmf.nist.gov/5.11#E2) give $\psi(z)=\log z-1/(2z)+O(|z|^{-2})$ uniformly as $|u|\to\infty$. Here $\Re(1/z)=1/(4|z|^2)$ and $\log|z|=\log(|u|/2)+\tfrac12\log(1+1/(4u^2))$. Hence
+**Lean proof.** [DigammaGrowth](../Curvy/DigammaGrowth.lean) compares two beta integrals. For $\Re s\ge2$ and $0<x\le1$, the derivative of $x^{s-1}$ has norm at most $|s-1|$. Thus $|x^{s-1}-1|\le |s-1|(1-x)$. After multiplying by $(1-x)^{t-1}$ and integrating for real $t>0$ we obtain
 
 $$
-D(u)=\log(|u|/(2\pi))+O(|u|^{-2}).
+\left|B(s,t)-\frac1t\right|\le |s-1|.
 $$
 
-Continuity on the remaining compact interval gives a global bound $|D(u)|\le C(1+|u|)$. This last bound is the explicit **DensityGrowth** hypothesis. Given it, **angular_integrable** proves absolute integrability for Schwartz time tests using the zeroth and first absolute moments of the transformed test.
+The difference inside the norm is the difference quotient at zero of $F(t)=\Gamma(s)\Gamma(1+t)/\Gamma(s+t)$, with $F(0)=1$. Taking $t\downarrow0$ gives $|\psi(1)-\psi(s)|\le |s-1|$. Applying the recurrence twice yields
 
-Next formalize the growth bound, establish strip decay for the complex transform and bound the multiplicity-weighted zero tail. No spectral identification or hypothesis on zero locations enters these calculations.
+$$
+|\psi(z)|\le|\psi(1)|+|z|+9\qquad(\Re z\ge1/4).
+$$
+
+Consequently **density_growth** proves **DensityGrowth**. The theorems **integrable_density** and **angular_integrable** now use only the Schwartz test as input. The sharper logarithmic asymptotic from the [DLMF expansion](https://dlmf.nist.gov/5.11#E2) remains outside this Lean proof.
+
+## How much of the zero sum can be omitted?
+
+[StripDecay](../Curvy/StripDecay.lean) uses integration by parts for smooth compactly supported $g$. Throughout $|\Im w|\le1$ it proves
+
+$$
+|w|^k|h(w)|\le C_k(g),\qquad
+C_k(g)=\int_{\mathbb R}e^{|t|}|g^{(k)}(t)|\,dt.
+$$
+
+[ZeroTail](../Curvy/ZeroTail.lean) indexes actual zeros $\rho$ in the open critical strip. It uses the analytic order $m_\rho$ and the full argument $w_\rho=(\rho-1/2)/i$. Zeros with equal heights remain distinct. The cutoff includes both signs and any height-zero point once, weighted by its order.
+
+**Outstanding Lean input.** For some $A\ge0$, prove **QuadraticCount**,
+
+$$
+\sum_{|\Im\rho|\le T}m_\rho\le AT^2\qquad(T\ge1).
+$$
+
+Given this bound, **zero_sum** proves absolute convergence, convergence of the height cutoffs and the following estimate for every $R\ge1$.
+
+$$
+\left|Z(g)-\sum_{|\Im\rho|\le R}m_\rho h(w_\rho)\right|
+\le\frac{8A C_3(g)}R.
+$$
+
+In $R<|\Im\rho|\le2R$ the total multiplicity is at most $4AR^2$ and every transform value has norm at most $C_3(g)/R^3$. Doubling the radius halves the resulting bound. Lean first bounds arbitrary finite subsets of the tail, then passes to the limit. No symmetry or simplicity of zeros is assumed.
+
+The next proof target is the counting bound. One route is Jensen's inequality for the entire regularized completion, with a separate growth estimate on the outer circle and a proof that the analytic orders agree in the strip. The contour identity and independent geometric realization remain open.

@@ -27,8 +27,9 @@ orbitwise trace and recovers the forward logarithmic derivative of zeta.
 The [spectral roadmap](docs/spectral-roadmap.md) sets out the explicit formula,
 comparison tests and conditions for a spectral realization.
 [Signed returns and the real place](docs/spectral-tests.md) covers the four
-verified prime windows, both pole residues and the growth estimate still
-needed in Lean for absolute convergence.
+verified prime windows, both pole residues and unconditional real-place
+convergence. For smooth compact tests the zero sum converges absolutely
+under a quadratic counting bound, with an explicit truncation error.
 
 ## Lean theorems
 

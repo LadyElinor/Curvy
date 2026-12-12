@@ -38,11 +38,11 @@ theorem angular_schwartz (g : 𝓢(ℝ, ℂ)) :
   congr 1
   ring
 
-theorem angular_integrable (g : 𝓢(ℝ, ℂ)) (hg : ArchimedeanFactor.DensityGrowth) :
+theorem angular_integrable (g : 𝓢(ℝ, ℂ)) :
     Integrable (fun u : ℝ => angular g u * (ArchimedeanFactor.density u : ℂ)) := by
   obtain ⟨h, hh⟩ := angular_schwartz g
   simp_rw [hh]
-  exact ArchimedeanFactor.integrable_density h hg
+  exact ArchimedeanFactor.integrable_density h
 
 theorem angular_even {g : ℝ → ℂ} (hg : Function.Even g) : Function.Even (angular g) := by
   intro z

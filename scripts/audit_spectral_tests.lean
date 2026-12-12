@@ -13,12 +13,17 @@ import Curvy
 #print axioms Curvy.SpectralTests.at_four
 #print axioms Curvy.SpectralTests.at_six
 
+#print axioms Curvy.DigammaGrowth.beta_difference
+#print axioms Curvy.DigammaGrowth.digamma_difference
+#print axioms Curvy.DigammaGrowth.digamma_bound
+
 #print axioms Curvy.ArchimedeanFactor.gamma_log_deriv
 #print axioms Curvy.ArchimedeanFactor.completed_split
 #print axioms Curvy.ArchimedeanFactor.density_eq
 #print axioms Curvy.ArchimedeanFactor.packets_completed
 #print axioms Curvy.ArchimedeanFactor.continuous_density
 #print axioms Curvy.ArchimedeanFactor.archTerm_eq
+#print axioms Curvy.ArchimedeanFactor.density_growth
 #print axioms Curvy.ArchimedeanFactor.integrable_density
 
 #print axioms Curvy.SpectralTransform.angular_fourier
@@ -32,3 +37,18 @@ import Curvy
 #print axioms Curvy.SpectralTransform.completed_reflection
 #print axioms Curvy.SpectralTransform.log_residue_zero
 #print axioms Curvy.SpectralTransform.log_residue_one
+
+#print axioms Curvy.StripDecay.angular_deriv
+#print axioms Curvy.StripDecay.angular_bound
+#print axioms Curvy.StripDecay.constant_nonneg
+#print axioms Curvy.StripDecay.strip_decay
+
+#print axioms Curvy.ZeroTail.order_pos
+#print axioms Curvy.ZeroTail.below_finite
+#print axioms Curvy.ZeroTail.mem_below
+#print axioms Curvy.ZeroTail.coordinates
+#print axioms Curvy.ZeroTail.shell
+#print axioms Curvy.ZeroTail.finite_tail
+#print axioms Curvy.ZeroTail.absolute
+#print axioms Curvy.ZeroTail.truncation
+#print axioms Curvy.ZeroTail.zero_sum
