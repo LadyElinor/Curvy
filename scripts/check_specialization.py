@@ -79,5 +79,7 @@ def odd_checks():
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Run without -O to keep assertions enabled")
     print(f"PASS {phase_checks()} phase lifts, {row_checks()} row controls, "
           f"{support_checks()} translated diagonal checks, {odd_checks()} modulus reductions")

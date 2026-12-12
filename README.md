@@ -372,35 +372,38 @@ structure used by the orbitwise trace. [Verification record](docs/packet-trace-v
 
 ## Reproduce
 
-Use [elan](https://lean-lang.org/install/) with the checked-in toolchain and
-Lake manifest. From the repository root, fetch the precompiled dependencies
-and build the proofs.
+Use [elan](https://lean-lang.org/install/), the checked-in toolchain and
+Lake manifest, and Python 3. From the repository root, fetch the Mathlib
+cache and run the local verification suite.
 
 ```sh
-lake exe cache get Mathlib.NumberTheory.LSeries.HurwitzZetaEven Mathlib.RingTheory.Ideal.Quotient.Operations Mathlib.Analysis.Complex.BorelCaratheodory Mathlib.Analysis.Complex.HasPrimitives Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv Mathlib.Analysis.Calculus.Deriv.Star Mathlib.Analysis.Complex.JensenFormula Mathlib.Analysis.SpecialFunctions.Gamma.Digamma Mathlib.Analysis.Complex.Basic Mathlib.Data.Nat.Prime.Infinite Mathlib.NumberTheory.EulerProduct.DirichletLSeries Mathlib.NumberTheory.LSeries.ZetaZeros Mathlib.NumberTheory.Chebyshev Mathlib.Data.Nat.Prime.Int Mathlib.NumberTheory.Padics.PadicNumbers Mathlib.LinearAlgebra.Matrix.Trace Mathlib.MeasureTheory.Measure.Haar.Basic Mathlib.NumberTheory.Padics.ProperSpace Mathlib.Analysis.Analytic.Order Mathlib.Topology.Algebra.Support Mathlib.Topology.Homotopy.Basic Mathlib.MeasureTheory.Measure.Lebesgue.Basic Mathlib.Algebra.Polynomial.Derivative Mathlib.LinearAlgebra.Matrix.Determinant.Basic Mathlib.Algebra.QuadraticAlgebra.Basic Mathlib.RingTheory.Trace.Defs Mathlib.MeasureTheory.Integral.Bochner.Set Mathlib.LinearAlgebra.Trace Mathlib.LinearAlgebra.Quotient.Basic Mathlib.Data.Nat.Factorization.Basic Mathlib.GroupTheory.OrderOfElement Mathlib.Order.Filter.Germ.Basic Mathlib.Data.Set.Card Mathlib.Order.Interval.Finset.Nat Mathlib.Topology.Constructions Mathlib.Algebra.BigOperators.Group.Finset.Piecewise Mathlib.Data.ZMod.Basic Mathlib.Data.ZMod.Units Mathlib.Topology.LocallyConstant.Algebra Mathlib.Analysis.Fourier.PoissonSummation Mathlib.Analysis.PSeries Mathlib.NumberTheory.LSeries.Dirichlet Mathlib.NumberTheory.LSeries.Injectivity
-lake build
+lake exe cache get
+python3 scripts/verify.py
 ```
 
-With Lean 4.36.0 the prefix command `lake env leanchecker Curvy` exited with
-signal 11 on the expanded project. The individual module checks use
-separate processes. Run the following from the repository root.
+[verify.py](scripts/verify.py) stops at the first failure. It runs the
+cohomology, independent-tower and specialization controls, checks that
+each refuses optimized Python, builds Curvy, runs the
+[project-wide axiom audit](scripts/audit_all.lean) and checks each
+topic report in `scripts/audit_*.lean`.
+
+The audit reads Lean's imported declarations by defining module, including
+the root. It rejects dependencies outside `propext`, `Classical.choice` and
+`Quot.sound`, and checks that every Lean file under `Curvy/` is reachable
+from the root. The topic reports print selected dependencies for inspection.
+The [external RH check](docs/rh-bridge.md#verification-across-versions)
+uses a separate checkout and toolchain and runs independently.
+
+To include kernel replay, use the following command in place of the
+ordinary verification run.
 
 ```sh
-for file in Curvy/*.lean; do
-  name=$(basename "$file" .lean)
-  lake env leanchecker "Curvy.$name"
-done
-lake env lean scripts/audit_packet_trace.lean
-lake env lean scripts/audit_spectral_tests.lean
-lake env lean scripts/audit_geometry.lean
-lake env lean scripts/audit_exterior.lean
-lake env lean scripts/audit_rh.lean
-lake env lean scripts/audit_cohomology.lean
-python3 scripts/check_cohomology.py
-lake env lean scripts/audit_specialization.lean
-python3 scripts/check_specialization.py
-printf '%s\n' 'import LeanChecker' '#eval do Lean.initSearchPath (← Lean.findSysroot); replayFromImports `Curvy' | lake env lean --stdin
+python3 scripts/verify.py --replay
 ```
+
+The grouped command `lake env leanchecker Curvy` previously exited with
+signal 11 on Lean 4.36.0. The runner checks each component in a separate
+process and replays the root with `replayFromImports`.
 
 The [Euler product](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/NumberTheory/EulerProduct/DirichletLSeries.lean)
 and [compact finiteness of zeta zeros](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/NumberTheory/LSeries/ZetaZeros.lean)

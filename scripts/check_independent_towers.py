@@ -99,6 +99,8 @@ def marginal_controls():
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Run without -O to keep assertions enabled")
     print(f"PASS: {phase_controls()} finite phase/trace cases; "
           f"{orbit_controls()} Galois orbit controls; "
           f"{marginal_controls()} coordinate-marginal controls.")
