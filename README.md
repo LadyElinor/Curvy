@@ -18,6 +18,10 @@ The [original exercise](https://github.com/LadyElinor/Curvy/blob/213a7406d61bbf7
 covers the Euler product, distinct zero heights and the finite-circle count.
 The additional modules test the algebraic consequences of specific trace models.
 
+The latest [arithmetic specialization test](#arithmetic-specialization-at-2)
+shows that the surviving coefficient can depend on which observations
+define a neighborhood of the prime.
+
 ## Lean theorems
 
 Import [Curvy](Curvy.lean) for all declarations below. Each theorem is in the `Curvy` namespace.
@@ -246,6 +250,42 @@ See the [verification receipt](docs/independent-towers-verification.md) for
 the pinned build, individual kernel replays, and axiom audit. Exact finite
 controls run with `python3 scripts/check_independent_towers.py`.
 
+## Arithmetic specialization at 2
+
+The [specialization argument](docs/arithmetic-specialization.md) compares
+ordinary locally constant rational germs along the same dyadic fiber using
+two choices of base. Invariance under odd powers is an additional condition.
+
+| Which data must be close to their central values? | What survives? |
+| --- | --- |
+| Only the dyadic radius | The germs fixed by all positive odd powers form one constant line. |
+| Dyadic radius and the character value at 3 | Infinitely many independent germs vanish on the central fiber while remaining fixed by every positive integer power. |
+
+The difference is visible in the cube roots of 3. If the character kills
+exactly the 3-primary roots of unity of order dividing `3^h`, observe its
+value on the `3^h`-th root of 3 relative to the principal branch. Cubing
+moves the observation one level deeper. The order of this phase survives
+every power map. On the central fiber the phase is always one.
+
+The restricted square-root system has its own exact calculation. Quotienting
+by functions killed by a forward power leaves a reversible shift when root
+depths vary without a common bound. The shift has no periodic classes.
+In this system the difference between cubing and identity has a one-dimensional
+kernel and zero cokernel. Its surviving line contributes one at every signed
+dyadic return. With the local-field factor this gives log 2 / √(2ᵐ) per
+orientation at all positive repetitions. The enriched arithmetic example
+above shows why the coefficient comparison is essential.
+
+The character-space arguments are written proofs. Lean verifies the
+coefficient algebra, the finite-prime reduction and the phase obstruction
+with explicit hypotheses. The [counting module](Curvy/CountingLaw.lean)
+also proves that an off-ordinate logarithmic error bound suffices for the
+inclusive zeta count and both leading asymptotic terms. That bound and
+the global spectral comparison remain open formalization tasks.
+
+See the [verification record](docs/specialization-verification.md) for
+the nine new modules, 71 audited theorems and finite checks.
+
 ## Reproduce
 
 Use [elan](https://lean-lang.org/install/) with the checked-in toolchain and
@@ -253,7 +293,7 @@ Lake manifest. From the repository root, fetch the precompiled dependencies
 and build the proofs.
 
 ```sh
-lake exe cache get Mathlib.Analysis.Complex.Basic Mathlib.Data.Nat.Prime.Infinite Mathlib.NumberTheory.EulerProduct.DirichletLSeries Mathlib.NumberTheory.LSeries.ZetaZeros Mathlib.NumberTheory.Chebyshev Mathlib.Data.Nat.Prime.Int Mathlib.NumberTheory.Padics.PadicNumbers Mathlib.LinearAlgebra.Matrix.Trace Mathlib.MeasureTheory.Measure.Haar.Basic Mathlib.NumberTheory.Padics.ProperSpace Mathlib.Analysis.Analytic.Order Mathlib.Topology.Algebra.Support Mathlib.Topology.Homotopy.Basic Mathlib.MeasureTheory.Measure.Lebesgue.Basic Mathlib.Algebra.Polynomial.Derivative Mathlib.LinearAlgebra.Matrix.Determinant.Basic Mathlib.Algebra.QuadraticAlgebra.Basic Mathlib.RingTheory.Trace.Defs Mathlib.MeasureTheory.Integral.Bochner.Set
+lake exe cache get Mathlib.Analysis.Complex.Basic Mathlib.Data.Nat.Prime.Infinite Mathlib.NumberTheory.EulerProduct.DirichletLSeries Mathlib.NumberTheory.LSeries.ZetaZeros Mathlib.NumberTheory.Chebyshev Mathlib.Data.Nat.Prime.Int Mathlib.NumberTheory.Padics.PadicNumbers Mathlib.LinearAlgebra.Matrix.Trace Mathlib.MeasureTheory.Measure.Haar.Basic Mathlib.NumberTheory.Padics.ProperSpace Mathlib.Analysis.Analytic.Order Mathlib.Topology.Algebra.Support Mathlib.Topology.Homotopy.Basic Mathlib.MeasureTheory.Measure.Lebesgue.Basic Mathlib.Algebra.Polynomial.Derivative Mathlib.LinearAlgebra.Matrix.Determinant.Basic Mathlib.Algebra.QuadraticAlgebra.Basic Mathlib.RingTheory.Trace.Defs Mathlib.MeasureTheory.Integral.Bochner.Set Mathlib.LinearAlgebra.Trace Mathlib.LinearAlgebra.Quotient.Basic Mathlib.Data.Nat.Factorization.Basic Mathlib.GroupTheory.OrderOfElement Mathlib.Order.Filter.Germ.Basic
 lake build
 ```
 
@@ -288,6 +328,17 @@ lake env leanchecker Curvy.IndependentKummerAlgebra
 lake env leanchecker Curvy.IndependentPhaseCounts
 lake env leanchecker Curvy.IndependentTowerTrace
 lake env leanchecker Curvy.IndependentTowerDescent
+lake env leanchecker Curvy.ArithmeticSpecialization
+lake env leanchecker Curvy.BranchObstruction
+lake env leanchecker Curvy.BranchPeriodicity
+lake env leanchecker Curvy.BranchSupport
+lake env leanchecker Curvy.BranchWeights
+lake env leanchecker Curvy.CountingLaw
+lake env leanchecker Curvy.OddDescent
+lake env leanchecker Curvy.ReturnComparison
+lake env leanchecker Curvy.ReversibleQuotient
+lake env lean scripts/audit_specialization.lean
+python3 scripts/check_specialization.py
 printf '%s\n' 'import LeanChecker' '#eval do Lean.initSearchPath (← Lean.findSysroot); replayFromImports `Curvy' | lake env lean --stdin
 ```
 

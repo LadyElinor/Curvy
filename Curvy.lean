@@ -1,6 +1,12 @@
 module
 
+public import Curvy.ArithmeticSpecialization
+public import Curvy.BranchObstruction
+public import Curvy.BranchPeriodicity
+public import Curvy.BranchSupport
+public import Curvy.BranchWeights
 public import Curvy.CompactPrimeTests
+public import Curvy.CountingLaw
 public import Curvy.DensityComparison
 public import Curvy.DyadicCylinder
 public import Curvy.DyadicResidues
@@ -11,12 +17,15 @@ public import Curvy.IndependentTowerTrace
 public import Curvy.KummerClasses
 public import Curvy.KummerReturn
 public import Curvy.LocalDilation
+public import Curvy.OddDescent
 public import Curvy.PacketAveraging
 public import Curvy.PinchedObservations
 public import Curvy.RadicalAverage
 public import Curvy.RamifiedRoot
 public import Curvy.RealReturn
 public import Curvy.RelativeComplex
+public import Curvy.ReturnComparison
+public import Curvy.ReversibleQuotient
 public import Curvy.RootTowerCoefficients
 public import Curvy.RootTowerLimit
 public import Curvy.RootTowerOrbitTrace
@@ -197,10 +206,6 @@ theorem finiteModeCount_le (P : Finset Nat.Primes) {T : ℝ} (hT : 0 ≤ T) :
   apply Finset.sum_le_sum
   intro p _
   exact Nat.floor_le (mul_nonneg (div_nonneg hT (by positivity)) (period_pos p).le)
-
-/-- The smooth term in the Riemann–von Mangoldt formula for positive zero heights. -/
-def smoothCount (T : ℝ) : ℝ :=
-  T / (2 * Real.pi) * (Real.log (T / (2 * Real.pi)) - 1) + 7 / 8
 
 /-- Every fixed finite collection grows more slowly than the smooth benchmark,
 even after multiplying its mode count by any fixed nonnegative constant. -/
