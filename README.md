@@ -28,8 +28,10 @@ The [spectral roadmap](docs/spectral-roadmap.md) sets out the explicit formula,
 comparison tests and conditions for a spectral realization.
 [Signed returns and the real place](docs/spectral-tests.md) covers the four
 verified prime windows, both pole residues and unconditional real-place
-convergence. For smooth compact tests the zero sum converges absolutely
-under a quadratic counting bound, with an explicit truncation error.
+convergence. [JensenCount](Curvy/JensenCount.lean) proves a two-sided
+$O(T\log T)$ upper bound with multiplicities. For smooth compact tests
+the zero sum converges absolutely with truncation error $O_g(\log R/R^2)$.
+The comparison with the prime and real-place terms remains open.
 
 ## Lean theorems
 
@@ -349,7 +351,7 @@ Lake manifest. From the repository root, fetch the precompiled dependencies
 and build the proofs.
 
 ```sh
-lake exe cache get Mathlib.Analysis.SpecialFunctions.Gamma.Digamma Mathlib.Analysis.Complex.Basic Mathlib.Data.Nat.Prime.Infinite Mathlib.NumberTheory.EulerProduct.DirichletLSeries Mathlib.NumberTheory.LSeries.ZetaZeros Mathlib.NumberTheory.Chebyshev Mathlib.Data.Nat.Prime.Int Mathlib.NumberTheory.Padics.PadicNumbers Mathlib.LinearAlgebra.Matrix.Trace Mathlib.MeasureTheory.Measure.Haar.Basic Mathlib.NumberTheory.Padics.ProperSpace Mathlib.Analysis.Analytic.Order Mathlib.Topology.Algebra.Support Mathlib.Topology.Homotopy.Basic Mathlib.MeasureTheory.Measure.Lebesgue.Basic Mathlib.Algebra.Polynomial.Derivative Mathlib.LinearAlgebra.Matrix.Determinant.Basic Mathlib.Algebra.QuadraticAlgebra.Basic Mathlib.RingTheory.Trace.Defs Mathlib.MeasureTheory.Integral.Bochner.Set Mathlib.LinearAlgebra.Trace Mathlib.LinearAlgebra.Quotient.Basic Mathlib.Data.Nat.Factorization.Basic Mathlib.GroupTheory.OrderOfElement Mathlib.Order.Filter.Germ.Basic Mathlib.Data.Set.Card Mathlib.Order.Interval.Finset.Nat Mathlib.Topology.Constructions Mathlib.Algebra.BigOperators.Group.Finset.Piecewise Mathlib.Data.ZMod.Basic Mathlib.Data.ZMod.Units Mathlib.Topology.LocallyConstant.Algebra Mathlib.Analysis.Fourier.PoissonSummation Mathlib.Analysis.PSeries Mathlib.NumberTheory.LSeries.Dirichlet Mathlib.NumberTheory.LSeries.Injectivity
+lake exe cache get Mathlib.Analysis.Complex.JensenFormula Mathlib.Analysis.SpecialFunctions.Gamma.Digamma Mathlib.Analysis.Complex.Basic Mathlib.Data.Nat.Prime.Infinite Mathlib.NumberTheory.EulerProduct.DirichletLSeries Mathlib.NumberTheory.LSeries.ZetaZeros Mathlib.NumberTheory.Chebyshev Mathlib.Data.Nat.Prime.Int Mathlib.NumberTheory.Padics.PadicNumbers Mathlib.LinearAlgebra.Matrix.Trace Mathlib.MeasureTheory.Measure.Haar.Basic Mathlib.NumberTheory.Padics.ProperSpace Mathlib.Analysis.Analytic.Order Mathlib.Topology.Algebra.Support Mathlib.Topology.Homotopy.Basic Mathlib.MeasureTheory.Measure.Lebesgue.Basic Mathlib.Algebra.Polynomial.Derivative Mathlib.LinearAlgebra.Matrix.Determinant.Basic Mathlib.Algebra.QuadraticAlgebra.Basic Mathlib.RingTheory.Trace.Defs Mathlib.MeasureTheory.Integral.Bochner.Set Mathlib.LinearAlgebra.Trace Mathlib.LinearAlgebra.Quotient.Basic Mathlib.Data.Nat.Factorization.Basic Mathlib.GroupTheory.OrderOfElement Mathlib.Order.Filter.Germ.Basic Mathlib.Data.Set.Card Mathlib.Order.Interval.Finset.Nat Mathlib.Topology.Constructions Mathlib.Algebra.BigOperators.Group.Finset.Piecewise Mathlib.Data.ZMod.Basic Mathlib.Data.ZMod.Units Mathlib.Topology.LocallyConstant.Algebra Mathlib.Analysis.Fourier.PoissonSummation Mathlib.Analysis.PSeries Mathlib.NumberTheory.LSeries.Dirichlet Mathlib.NumberTheory.LSeries.Injectivity
 lake build
 ```
 

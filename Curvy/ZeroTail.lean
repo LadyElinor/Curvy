@@ -56,8 +56,8 @@ variable {g : ℝ → ℂ} {A C : ℝ}
 def Decay (g : ℝ → ℂ) (C : ℝ) : Prop :=
   ∀ w : ℂ, |w.im| ≤ 1 → ‖w‖ ^ 3 * ‖angular g w‖ ≤ C
 
-theorem shell (ha : QuadraticCount A) (hc : 0 ≤ C) (hd : Decay g C)
-    {R : ℝ} (hr : 1 ≤ R) (s : Finset Zero)
+theorem shell_from {L : ℝ} (ha : ∀ T : ℝ, L ≤ T → ∑ z ∈ below T, order z ≤ A * T ^ 2) (hc : 0 ≤ C) (hd : Decay g C)
+    {R : ℝ} (hr : 1 ≤ R) (hl : L ≤ R) (s : Finset Zero)
     (hs : ∀ z ∈ s, R < height z ∧ height z ≤ 2 * R) :
     ∑ z ∈ s, ‖term g z‖ ≤ 4 * A * C / R := by
   have hp : 0 < R := by linarith
@@ -82,8 +82,15 @@ theorem shell (ha : QuadraticCount A) (hc : 0 ≤ C) (hd : Decay g C)
         intros; unfold order; positivity)).trans (ha _ (by linarith))
     _ = _ := by field_simp; ring
 
-theorem finite_tail (ha : QuadraticCount A) (ha0 : 0 ≤ A) (hc : 0 ≤ C) (hd : Decay g C)
-    {R : ℝ} (hr : 1 ≤ R) (s : Finset Zero) (hs : ∀ z ∈ s, R < height z) :
+theorem shell (ha : QuadraticCount A) (hc : 0 ≤ C) (hd : Decay g C)
+    {R : ℝ} (hr : 1 ≤ R) (s : Finset Zero)
+    (hs : ∀ z ∈ s, R < height z ∧ height z ≤ 2 * R) :
+    ∑ z ∈ s, ‖term g z‖ ≤ 4 * A * C / R :=
+  shell_from ha hc hd hr hr s hs
+
+theorem finite_tail_from {L : ℝ} (ha : ∀ T : ℝ, L ≤ T → ∑ z ∈ below T, order z ≤ A * T ^ 2)
+    (ha0 : 0 ≤ A) (hc : 0 ≤ C) (hd : Decay g C)
+    {R : ℝ} (hr : 1 ≤ R) (hl : L ≤ R) (s : Finset Zero) (hs : ∀ z ∈ s, R < height z) :
     ∑ z ∈ s, ‖term g z‖ ≤ 8 * A * C / R := by
   have hp : 0 < R := by linarith
   obtain ⟨B, hb⟩ := (s.finite_toSet.image height).bddAbove
@@ -101,17 +108,22 @@ theorem finite_tail (ha : QuadraticCount A) (ha0 : 0 ≤ A) (hc : 0 ≤ C) (hd :
     positivity
   | succ n ih =>
     rw [← Finset.sum_filter_add_sum_filter_not s (fun z => height z ≤ 2 * R)]
-    have h1 := shell ha hc hd hr (s.filter fun z => height z ≤ 2 * R) (by
+    have h1 := shell_from ha hc hd hr hl (s.filter fun z => height z ≤ 2 * R) (by
       intro z hz
       obtain ⟨h, h'⟩ := Finset.mem_filter.mp hz
       exact ⟨hs z h, h'⟩)
-    have h2 := ih (R := 2 * R) (by linarith) (s.filter fun z => ¬height z ≤ 2 * R)
+    have h2 := ih (R := 2 * R) (by linarith) (by linarith) (s.filter fun z => ¬height z ≤ 2 * R)
       (by intro z hz; exact lt_of_not_ge (Finset.mem_filter.mp hz).2)
       (by linarith) (by
         intro z hz
         rw [← mul_assoc, ← pow_succ]
         exact hmax z (Finset.mem_filter.mp hz).1)
     exact (add_le_add h1 h2).trans_eq (by field_simp; ring)
+
+theorem finite_tail (ha : QuadraticCount A) (ha0 : 0 ≤ A) (hc : 0 ≤ C) (hd : Decay g C)
+    {R : ℝ} (hr : 1 ≤ R) (s : Finset Zero) (hs : ∀ z ∈ s, R < height z) :
+    ∑ z ∈ s, ‖term g z‖ ≤ 8 * A * C / R :=
+  finite_tail_from ha ha0 hc hd hr hr s hs
 
 theorem absolute (ha : QuadraticCount A) (ha0 : 0 ≤ A) (hc : 0 ≤ C) (hd : Decay g C) :
     Summable (fun z => ‖term g z‖) := by

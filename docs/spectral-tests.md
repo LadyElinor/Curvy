@@ -2,7 +2,7 @@
 
 [Roadmap](spectral-roadmap.md) · [Axiom audit](../scripts/audit_spectral_tests.lean)
 
-Stage 1 passes the four arithmetic tests. Lean proves real-place convergence unconditionally. The zero-sum theorem requires a quadratic counting bound. The global contour comparison remains open in Lean.
+Stage 1 passes the four arithmetic tests. Lean proves real-place convergence unconditionally. The zero-sum theorem now includes a proof of the counting bound. The global contour comparison remains open in Lean.
 
 ## What fixes the inverse mass?
 
@@ -64,19 +64,44 @@ $$
 
 [ZeroTail](../Curvy/ZeroTail.lean) indexes actual zeros $\rho$ in the open critical strip. It uses the analytic order $m_\rho$ and the full argument $w_\rho=(\rho-1/2)/i$. Zeros with equal heights remain distinct. The cutoff includes both signs and any height-zero point once, weighted by its order.
 
-**Outstanding Lean input.** For some $A\ge0$, prove **QuadraticCount**,
+### Counting zeros with their analytic orders
+
+[ZetaGrowth](../Curvy/ZetaGrowth.lean) uses Mathlib's modified theta kernel for the entire function $M_0(s)=M(s)+1/s+1/(1-s)$. Above 1 the kernel is a sum of nonnegative exponential terms. Below 1 the functional equation transfers that sign from the reciprocal argument. Comparing the Mellin integrand separately on these two intervals gives
 
 $$
-\sum_{|\Im\rho|\le T}m_\rho\le AT^2\qquad(T\ge1).
+|M_0(s)|\le 2|M_0(b)|\qquad(1-b\le\Re s\le b).
 $$
 
-Given this bound, **zero_sum** proves absolute convergence, convergence of the height cutoffs and the following estimate for every $R\ge1$.
+Take $T\ge1$, $n=\lceil 2T\rceil$ and $b=2(n+1)$. The strip contains the circle $|s|=4T$. At the real endpoint the gamma factor contains $n!$, bounded by $n^n$, and the Dirichlet series is bounded by $S=\sum_{m\ge1}m^{-2}$. Put $G=40(S+2)+2$. For the entire function $F(s)=s(s-1)M_0(s)+1$ the theorem **outer_bound** proves
+
+$$
+|F(s)|\le \exp\big((G+3\log(3T))T\big)\qquad(|s|\le4T).
+$$
+
+[JensenCount](../Curvy/JensenCount.lean) uses $F(0)=1$ and Jensen's inequality with radii $2T$ and $4T$. Each strip zero through absolute height $T$ lies in the smaller disk. In the strip the factors relating $F$ to zeta are analytic and nonzero, so **same_order** preserves the analytic order. Extra disk zeros can only increase the upper bound. The result **log_count** is
+
+$$
+N_{\pm}(T)=\sum_{|\Im\rho|\le T}m_\rho
+\le \frac{(G+3\log(3T))T}{\log 2}.
+$$
+
+This is a one-sided estimate on a count including both signs. It leaves the leading asymptotic coefficient and the sharper error in the Riemann–von Mangoldt formula undetermined.
+
+### Unconditional truncation error
+
+**quadratic_count** supplies the earlier interface with $A=(G+9)/\log 2$. The theorem **zero_sum_unconditional** proves absolute convergence and convergence of the inclusive height cutoffs for every smooth compactly supported test. It gives error at most $8AC_3(g)/R$.
+
+**log_tail** improves that bound. At a fixed cutoff $R\ge1$, **count_above** bounds $N_{\pm}(T)$ for $T\ge R$ by $A_R T^2$, where
+
+$$
+A_R=\frac{G+3\log(3R)+3}{R\log 2}.
+$$
+
+For $R<|\Im\rho|\le2R$ the total multiplicity is at most $4A_RR^2$ and each transform value has norm at most $C_3(g)/R^3$. Holding $A_R$ fixed, doubling the shell radius halves this bound. Summing the geometric majorant gives
 
 $$
 \left|Z(g)-\sum_{|\Im\rho|\le R}m_\rho h(w_\rho)\right|
-\le\frac{8A C_3(g)}R.
+\le\frac{8(G+3\log(3R)+3)C_3(g)}{R^2\log 2}.
 $$
 
-In $R<|\Im\rho|\le2R$ the total multiplicity is at most $4AR^2$ and every transform value has norm at most $C_3(g)/R^3$. Doubling the radius halves the resulting bound. Lean first bounds arbitrary finite subsets of the tail, then passes to the limit. No symmetry or simplicity of zeros is assumed.
-
-The next proof target is the counting bound. One route is Jensen's inequality for the entire regularized completion, with a separate growth estimate on the outer circle and a proof that the analytic orders agree in the strip. The contour identity and independent geometric realization remain open.
+No assumptions about zero locations within the strip or simplicity of zeros enter the proof. Convergence permits the height limit on the zero side. Establishing $Z=P+A+B$ still requires the contour comparison.

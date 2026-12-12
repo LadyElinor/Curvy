@@ -25,6 +25,7 @@ public import Curvy.IndependentKummerAlgebra
 public import Curvy.IndependentPhaseCounts
 public import Curvy.IndependentTowerDescent
 public import Curvy.IndependentTowerTrace
+public import Curvy.JensenCount
 public import Curvy.KoszulReduction
 public import Curvy.KummerClasses
 public import Curvy.KummerReturn
@@ -59,6 +60,7 @@ public import Curvy.TimeCircleTrace
 public import Curvy.TwoLabelComplex
 public import Curvy.ZeroMultiplicity
 public import Curvy.ZeroTail
+public import Curvy.ZetaGrowth
 public import Mathlib.Analysis.Complex.Basic
 import Mathlib.Data.Nat.Prime.Int
 import Mathlib.Data.Nat.Prime.Infinite

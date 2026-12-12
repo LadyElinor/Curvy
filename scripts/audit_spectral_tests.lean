@@ -47,8 +47,29 @@ import Curvy
 #print axioms Curvy.ZeroTail.below_finite
 #print axioms Curvy.ZeroTail.mem_below
 #print axioms Curvy.ZeroTail.coordinates
+#print axioms Curvy.ZeroTail.shell_from
 #print axioms Curvy.ZeroTail.shell
+#print axioms Curvy.ZeroTail.finite_tail_from
 #print axioms Curvy.ZeroTail.finite_tail
 #print axioms Curvy.ZeroTail.absolute
 #print axioms Curvy.ZeroTail.truncation
 #print axioms Curvy.ZeroTail.zero_sum
+
+#print axioms Curvy.ZetaGrowth.strip
+#print axioms Curvy.ZetaGrowth.seriesBound_nonneg
+#print axioms Curvy.ZetaGrowth.zeta_nat_bound
+#print axioms Curvy.ZetaGrowth.factorial_bound
+#print axioms Curvy.ZetaGrowth.endpoint
+#print axioms Curvy.ZetaGrowth.growthRate_pos
+#print axioms Curvy.ZetaGrowth.outer_bound
+
+#print axioms Curvy.JensenCount.same_order
+#print axioms Curvy.JensenCount.regular_analytic
+#print axioms Curvy.JensenCount.divisor_order
+#print axioms Curvy.JensenCount.count_le_divisor
+#print axioms Curvy.JensenCount.countConstant_pos
+#print axioms Curvy.JensenCount.log_count
+#print axioms Curvy.JensenCount.quadratic_count
+#print axioms Curvy.JensenCount.zero_sum_unconditional
+#print axioms Curvy.JensenCount.count_above
+#print axioms Curvy.JensenCount.log_tail

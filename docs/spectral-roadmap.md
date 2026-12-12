@@ -40,7 +40,7 @@ Stages 2 and 3 can proceed together after stage 1. The geometric work can also s
 
 ## First Lean work package
 
-[Current proofs and assumptions](spectral-tests.md) cover stage 1, real-place convergence in stage 2 and strip decay in stage 3. The stage 3 tail estimate requires a quadratic bound on the two-sided count with multiplicities. Prove that bound next, then address the contour shift.
+[Current proofs and assumptions](spectral-tests.md) cover stage 1, real-place convergence in stage 2 and the stage 3 zero sum. Both sides now converge for smooth compact time tests. The next step is stage 4. Establish the finite contour identity, including the measure normalization, then prove that the horizontal integrals vanish along suitable heights.
 
 Module `Curvy/SpectralTests.lean`. Reuse [CompactPrimeTests](../Curvy/CompactPrimeTests.lean), [LocalDilation](../Curvy/LocalDilation.lean) and [PacketPrimeTrace](../Curvy/PacketPrimeTrace.lean).
 
@@ -64,7 +64,7 @@ The gap tests constrain $P$ alone. There the full equality reads $Z=A+B$. A test
 
 **Real place.** Lean verifies the logarithmic derivative, pole residues and a linear bound sufficient for Schwartz integrability. Pair the vertical contours using the functional equation and derive the measure normalization in the contour proof. For sharper estimates bound the digamma factor by $O(\log(2+|u|))$. Derive the same term independently from the proposed real-place dynamics. The earlier Stirling calculation checks leading growth only.
 
-**Zeros.** [ZeroTail](../Curvy/ZeroTail.lean) retains both signs and counts any real zero once with its analytic order. The first target is a quadratic upper bound. For a sharper tail, prove $N(T)=O(T\log(2+T))$. Repeated integration by parts gives uniform decay $|h(z)|\le C_k(g)(1+|\Re z|)^{-k}$ for $|\Im z|\le1/2$. Dyadic summation then bounds the omitted tail by $O_g(T^{1-k}\log(2+T))$ for $k>1$. Supply explicit constants before reporting certified numerical intervals. For the contour argument also prove bounds on the logarithmic derivative along a sequence of horizontal sides avoiding zeros.
+**Zeros.** [ZeroTail](../Curvy/ZeroTail.lean) retains both signs and counts any real zero once with its analytic order. [JensenCount](../Curvy/JensenCount.lean) proves an explicit $O(T\log T)$ upper bound and truncation error $O_g(\log R/R^2)$ using three derivatives. For a numerical enclosure also bound the test integral defining $C_3(g)$, verify completeness of the supplied zeros and control quadrature. The contour argument requires estimates for the logarithmic derivative near horizontal sides avoiding zeros.
 
 **Counting control.** The existing [CountingLaw](../Curvy/CountingLaw.lean) takes `offOrdinateBound` as a hypothesis. Discharge it separately to obtain the stronger check
 
