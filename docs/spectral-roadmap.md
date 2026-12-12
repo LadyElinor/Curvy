@@ -1,0 +1,89 @@
+# Roadmap for the spectral side
+
+**First objective.** Evaluate one time test in two independent ways, from the prime packets plus the real place and from the nontrivial zeros with multiplicity. Prove agreement for a precisely specified class of tests. Then use that identity to judge candidate operators constructed from the geometry.
+
+The [primitive packet calculation](primitive-packet-trace.md) gives mass $\log p$ at each positive repetition. Its Laplace transform is $-\zeta'/\zeta$ for $\Re s>1$. Within this return model, agreement on a real tail forces every forward multiplier to equal one. This fixes the arithmetic input. Several choices of transverse measure still agree on time tests, and the inverse returns and real place need their own geometric derivations.
+
+## The target identity
+
+Start with real, even $g\in C_c^\infty(\mathbb R)$ and define the entire transform
+$h(z)=\int_{\mathbb R}g(t)e^{izt}\,dt$.
+Use angular frequency here. For real $z$ this equals the transform of [TimeCircleTrace](../Curvy/TimeCircleTrace.lean) at $-z/(2\pi)$. Write $\psi=\Gamma'/\Gamma$.
+
+$$
+\begin{aligned}
+Z(g)&=\sum_{\rho} h\!\left(\frac{\rho-1/2}{i}\right),\\
+P(g)&=-2\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}g(\log n),\\
+A(g)&=\frac1{2\pi}\int_{\mathbb R}h(u)
+ \left(\Re\psi\!\left(\frac14+\frac{iu}{2}\right)-\log\pi\right)\,du,\\
+B(g)&=2h(i/2),\\
+Z(g)&=P(g)+A(g)+B(g).
+\end{aligned}
+$$
+
+Here $\Lambda(n)$ denotes the von Mangoldt function. Count each nontrivial zero with its analytic multiplicity. For $\rho=\beta+i\gamma$ the argument of $h$ is $\gamma-i(\beta-1/2)$. Replacing it by $\gamma$ would assume the central claim under investigation. The terms in $B$ come from the poles at 0 and 1 of the meromorphic completion $\pi^{-s/2}\Gamma(s/2)\zeta(s)$. Multiplying by $s(s-1)/2$ gives the entire $\xi$ and changes the bookkeeping.
+
+This is the classical [Guinand–Weil explicit formula, equations 1–3](https://mathworld.wolfram.com/WeilsExplicitFormula.html) in the even convention. See also [DLMF §25.4](https://dlmf.nist.gov/25.4). The task in Curvy is to formalize this benchmark and recover it from independently defined geometric data.
+
+## Milestones and acceptance tests
+
+| Stage | Deliverable | Evidence required to advance |
+| --- | --- | --- |
+| 1. Define the test interface | A Lean module linking angular frequency, both time orientations, pole evaluations and the existing finite prime sum | Prove the factor of two, sign and centering. Pass the four windows below. |
+| 2. Complete the real-place term | A convergent digamma integral and a derivation from the completed logarithmic derivative | Derive the factors $1/(2\pi)$, $1/4$, $u/2$ and $-\log\pi$. Verify the pole signs by residues. |
+| 3. Control the zero sum | A multiplicity-aware sum with an explicit truncation estimate | Prove absolute convergence from strip decay and a zero-count upper bound. Show stability as the height cutoff grows. |
+| 4. Prove the classical comparison | A Lean theorem giving $Z=P+A+B$ for the chosen test class | Discharge analytic hypotheses including the contour limit. Audit for assumptions of RH, simplicity or the target formula itself. |
+| 5. Construct the global spectral candidate | A space, domain, evolution and trace defined independently of the zero list | Reproduce the same functional on the full test class, including the real place and blank prime windows. Verify multiplicity and exclude extra spectrum. |
+| 6. Investigate positivity | A geometric form and a precise route from its positivity to the location of the zeros | Prove positivity on the required full domain and justify every completion and limit. Record any RH-equivalent step as open until proved. |
+
+Stages 2 and 3 can proceed together after stage 1. The geometric work can also start then. Stage 4 supplies the independent standard for stage 5. A trace comparison has mathematical value even if stage 6 remains open.
+
+## First Lean work package
+
+Proposed module `Curvy/SpectralTests.lean`. Reuse [CompactPrimeTests](../Curvy/CompactPrimeTests.lean), [LocalDilation](../Curvy/LocalDilation.lean) and [PacketPrimeTrace](../Curvy/PacketPrimeTrace.lean).
+
+1. Define the two-sided arithmetic term at $n\ge2$ as $-\Lambda(n)(g(\log n)+g(-\log n))/\sqrt n$. Prove equality with `primeTestTerm` for even tests. This uses both orientations exactly once.
+2. Reindex by $n=p^m$ using the existing injectivity and range results. Prove the symmetric version of finite support stabilization for $\operatorname{supp}g\subset[-R,R]$, with cutoff $\lfloor e^R\rfloor$.
+3. Derive the centered coefficients from the two raw masses $L$ and $Lp^{-m}$ by multiplying the signed time distribution by $e^{-t/2}$ and applying the prime-side sign. Both directions then give $-L p^{-m/2}$. The scalar packet itself gives $L$ in both directions. Deriving the missing inverse factor from a transverse operator is an explicit dependency of stage 5.
+4. Introduce the complex transform and prove its restriction to the real axis agrees with the existing Fourier convention. Give the pole evaluations separate names so they cannot disappear into a fitted constant.
+
+Use smooth even tests supported near the indicated pair of times, with value one at the centers. Isolating windows must exclude all other prime powers.
+
+| Time support | Expected $P(g)$ | What the test catches |
+| --- | ---: | --- |
+| Strictly inside $(-\log 2,\log 2)$ | $0$ | Spurious short returns and leakage from time zero |
+| Near $\pm\log 2$ | $-\sqrt2\log 2$ | Sign, normalization and orientation |
+| Near $\pm\log 4$ | $-\log 2$ | Using repetition length in place of primitive length |
+| Near $\pm\log 6$ | $0$ | Incorrect contributions from composite integers with distinct prime factors |
+
+The gap tests constrain $P$ alone. There the full equality reads $Z=A+B$. A test with $g(0)\ne0$ is essential for detecting an incorrect constant in the gamma term.
+
+## Analytic work and independent numerical checks
+
+**Real place.** Differentiate the meromorphic completion where it is regular and nonzero. Pair the two vertical contours using the functional equation. Track the residues before imposing evenness. Bound the digamma factor by $O(\log(2+|u|))$. Derive the same term independently from the proposed real-place dynamics. The earlier Stirling calculation checks leading growth only.
+
+**Zeros.** Extend [ZeroMultiplicity](../Curvy/ZeroMultiplicity.lean) to both signs and account for any zero on the real axis exactly once. A sufficient first bound is $N(T)=O(T\log(2+T))$. Repeated integration by parts gives uniform decay $|h(z)|\le C_k(g)(1+|\Re z|)^{-k}$ for $|\Im z|\le1/2$. Dyadic summation then bounds the omitted tail by $O_g(T^{1-k}\log(2+T))$ for $k>1$. Supply explicit constants before reporting certified numerical intervals. For the contour argument also prove bounds on the logarithmic derivative along a sequence of horizontal sides avoiding zeros.
+
+**Counting control.** The existing [CountingLaw](../Curvy/CountingLaw.lean) takes `offOrdinateBound` as a hypothesis. Discharge it separately to obtain the stronger check
+
+$$
+N(T)=\frac{T}{2\pi}\log\frac{T}{2\pi}-\frac{T}{2\pi}+O(\log T).
+$$
+
+Here $N$ counts positive heights through $T$, with multiplicity. Matching both leading terms is a necessary test of the candidate's positive spectrum. Pointwise agreement of the distribution requires stage 5.
+
+**Numerical comparison.** For each fixed test save its definition, arithmetic cutoff, independently sourced zero data and completeness range, precision, gamma quadrature error, zero-tail bound and residual $Z-P-A-B$. Repeat with increased precision and height. A certified discrepancy excludes the implementation or model under test. An interval containing zero passes that test only. Add synthetic off-line quartets and repeated zeros to catch code that discards real parts or multiplicity.
+
+## Geometric construction and rejection criteria
+
+Start with the primitive presentation and retain orbit time. The [packet comparison](primitive-packet-trace.md) gives two controls. The ordinary suspended dyadic packet has trace one even between returns. The full time-circle cohomology has alternating trace zero after averaging. Neither reproduces the scalar return distribution.
+
+For each candidate, specify the coefficient functor, support condition, maps between primes, real-place contribution, operator domain and trace prescription before comparing with zeros. Show that any regularization has a uniquely determined limit under the admissible refinements. A fitted cutoff is particularly dangerous here because the [scalar exhaustion theorem](higher-cohomology-and-support.md#7-cutoff-dependence) permits arbitrary integer sequences.
+
+Reject an ordinary discrete spectral model with infinitely many distinct frequencies in a bounded window, or a counting function of only linear growth. Reject a candidate that changes the verified forward weights, gives an incorrect inverse factor, or adds a contribution at $\log 6$. For a proposed spectral determinant, prove the trace-to-determinant relation and identify its divisor with the completed zero divisor including orders. Check possible cancellations between graded components. Even tests see only the symmetrized distribution, so prove the relevant symmetry or extend to general tests before claiming full spectral identification.
+
+## Positivity and the RH boundary
+
+Take real $f$ smooth and compactly supported with $\int f(t)e^{\pm t/2}\,dt=0$ and set $g=f*\widetilde f$ with $\widetilde f(t)=f(-t)$. The pole terms vanish. Study the form $P(g)+A(g)$ using [Weil's positivity criterion](https://mathworld.wolfram.com/WeilsExplicitFormula.html). Positive matrices on finite test families give reproducible controls. Extending the conclusion to every admissible test is the RH-level problem.
+
+An operator approach has the same burden. A self-adjoint operator with spectrum proved to equal the full parameters $(\rho-1/2)/i$ would force them to be real. Assigning eigenvalues from tabulated ordinates discards the very information needed for that conclusion. Keep the construction independent and identify exactly which implication remains conjectural at each release.

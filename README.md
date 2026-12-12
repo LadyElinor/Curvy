@@ -24,6 +24,9 @@ shows how the finite cancellations depend on cutoffs and supports. The
 [primitive packet trace](#primitive-packet-trace) gives a normalized
 orbitwise trace and recovers the forward logarithmic derivative of zeta.
 
+The [spectral roadmap](docs/spectral-roadmap.md) sets out the explicit formula,
+first Lean targets, comparison tests and conditions for a spectral realization.
+
 ## Lean theorems
 
 Import [Curvy](Curvy.lean) for all declarations below. Each theorem is in the `Curvy` namespace.
