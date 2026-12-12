@@ -18,9 +18,10 @@ The [original exercise](https://github.com/LadyElinor/Curvy/blob/213a7406d61bbf7
 covers the Euler product, distinct zero heights and the finite-circle count.
 The additional modules test the algebraic consequences of specific trace models.
 
-The latest [arithmetic specialization test](#arithmetic-specialization-at-2)
-shows that the surviving coefficient can depend on which observations
-define a neighborhood of the prime.
+The [specialization test](#arithmetic-specialization-at-2) found extra
+invariant classes at 2. The [higher cohomology calculation](#higher-cohomology-and-supports)
+shows that their apparent cancellation depends on the chosen cutoffs
+and support conditions.
 
 ## Lean theorems
 
@@ -284,7 +285,35 @@ inclusive zeta count and both leading asymptotic terms. That bound and
 the global spectral comparison remain open formalization tasks.
 
 See the [verification record](docs/specialization-verification.md) for
-the nine new modules, 71 audited theorems and finite checks.
+the nine specialization modules, 71 audited theorems and finite checks.
+
+## Higher cohomology and supports
+
+Does each extra cube-root class acquire a single cancelling class in
+degree one? For the [odd-power complex](docs/higher-cohomology-and-support.md),
+a prime q other than 2 or 3 detects the sector of order 3ᵃ exactly when
+the multiplicative order of 3 modulo q has 3-adic valuation a.
+
+| Generators | Degree 0 | Degree 1 | Higher degrees | Signed trace |
+| --- | ---: | ---: | ---: | ---: |
+| 3 | 1 | 0 | 0 | 1 |
+| 3, 7 | 1 | 1 | 0 | 0 |
+| 3, 7, 13 | 1 | 2 | 0 | −1 |
+
+These are the images of the order-three **scalar** cochains in cohomology.
+With all odd primes every noncentral sector has infinitely many independent
+degree-one witnesses. When both the phase cutoff and the finite prime
+set grow, [arbitrary_exhaustion](Curvy/SectorCutoffs.lean) proves that
+the sums can realize **any integer sequence**, even with nested sets
+eventually including every prime. This allows choosing extra primes
+early. No canonical regularization or full trace follows.
+
+Extension by zero retains these sectors. Proper support removes them
+and all degree-zero sections. Using every neighborhood of the central
+fiber removes them and retains the constant line under ordinary odd
+invariance, but the derived invariants have additional degree-one
+classes even there. The [proof and verification record](docs/cohomology-verification.md)
+distinguishes the geometric arguments from the 33 Lean results.
 
 ## Reproduce
 
@@ -293,7 +322,7 @@ Lake manifest. From the repository root, fetch the precompiled dependencies
 and build the proofs.
 
 ```sh
-lake exe cache get Mathlib.Analysis.Complex.Basic Mathlib.Data.Nat.Prime.Infinite Mathlib.NumberTheory.EulerProduct.DirichletLSeries Mathlib.NumberTheory.LSeries.ZetaZeros Mathlib.NumberTheory.Chebyshev Mathlib.Data.Nat.Prime.Int Mathlib.NumberTheory.Padics.PadicNumbers Mathlib.LinearAlgebra.Matrix.Trace Mathlib.MeasureTheory.Measure.Haar.Basic Mathlib.NumberTheory.Padics.ProperSpace Mathlib.Analysis.Analytic.Order Mathlib.Topology.Algebra.Support Mathlib.Topology.Homotopy.Basic Mathlib.MeasureTheory.Measure.Lebesgue.Basic Mathlib.Algebra.Polynomial.Derivative Mathlib.LinearAlgebra.Matrix.Determinant.Basic Mathlib.Algebra.QuadraticAlgebra.Basic Mathlib.RingTheory.Trace.Defs Mathlib.MeasureTheory.Integral.Bochner.Set Mathlib.LinearAlgebra.Trace Mathlib.LinearAlgebra.Quotient.Basic Mathlib.Data.Nat.Factorization.Basic Mathlib.GroupTheory.OrderOfElement Mathlib.Order.Filter.Germ.Basic
+lake exe cache get Mathlib.Analysis.Complex.Basic Mathlib.Data.Nat.Prime.Infinite Mathlib.NumberTheory.EulerProduct.DirichletLSeries Mathlib.NumberTheory.LSeries.ZetaZeros Mathlib.NumberTheory.Chebyshev Mathlib.Data.Nat.Prime.Int Mathlib.NumberTheory.Padics.PadicNumbers Mathlib.LinearAlgebra.Matrix.Trace Mathlib.MeasureTheory.Measure.Haar.Basic Mathlib.NumberTheory.Padics.ProperSpace Mathlib.Analysis.Analytic.Order Mathlib.Topology.Algebra.Support Mathlib.Topology.Homotopy.Basic Mathlib.MeasureTheory.Measure.Lebesgue.Basic Mathlib.Algebra.Polynomial.Derivative Mathlib.LinearAlgebra.Matrix.Determinant.Basic Mathlib.Algebra.QuadraticAlgebra.Basic Mathlib.RingTheory.Trace.Defs Mathlib.MeasureTheory.Integral.Bochner.Set Mathlib.LinearAlgebra.Trace Mathlib.LinearAlgebra.Quotient.Basic Mathlib.Data.Nat.Factorization.Basic Mathlib.GroupTheory.OrderOfElement Mathlib.Order.Filter.Germ.Basic Mathlib.Data.Set.Card Mathlib.Order.Interval.Finset.Nat Mathlib.Topology.Constructions Mathlib.Algebra.BigOperators.Group.Finset.Piecewise Mathlib.Data.ZMod.Basic
 lake build
 ```
 
@@ -337,6 +366,16 @@ lake env leanchecker Curvy.CountingLaw
 lake env leanchecker Curvy.OddDescent
 lake env leanchecker Curvy.ReturnComparison
 lake env leanchecker Curvy.ReversibleQuotient
+lake env leanchecker Curvy.CohomologySupport
+lake env leanchecker Curvy.CohomologyTrace
+lake env leanchecker Curvy.DiagonalBoundary
+lake env leanchecker Curvy.FrobeniusWitness
+lake env leanchecker Curvy.HeightBoundary
+lake env leanchecker Curvy.KoszulReduction
+lake env leanchecker Curvy.OddCohomology
+lake env leanchecker Curvy.SectorCutoffs
+lake env lean scripts/audit_cohomology.lean
+python3 scripts/check_cohomology.py
 lake env lean scripts/audit_specialization.lean
 python3 scripts/check_specialization.py
 printf '%s\n' 'import LeanChecker' '#eval do Lean.initSearchPath (← Lean.findSysroot); replayFromImports `Curvy' | lake env lean --stdin

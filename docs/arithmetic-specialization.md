@@ -433,14 +433,15 @@ gamma expansion and argument principle above concern classical zeta.
 They do not establish this counting law for an operator on the proposed
 arithmetic space.
 
-## What the next comparison must decide
+## Higher cohomology and the next comparison
 
 A trace construction must specify its base map and supports before using
 the unit coefficient. The radius-only ordinary direct image passes the
 degree-zero odd-invariance test. The enriched direct image fails the
 same test even under all positive power maps. In the specialization
 triangle the extra fixed classes occur in the extension-by-zero term.
-A proposed derived or supported replacement should compute their image
-and any higher-degree cancellation, justify the odd-power condition under
-suspension, and compare the result with the local-field trace. Until
-then the choice of a one-dimensional coefficient remains conditional.
+The [higher cohomology calculation](higher-cohomology-and-support.md)
+computes the image of these scalars under odd-power descent and compares
+support conditions. The finite cancellations depend on the chosen prime
+sets. Justifying a particular descent under suspension and comparing it
+with the local-field trace remain open.
