@@ -1,6 +1,6 @@
 # Roadmap for the spectral side
 
-**Stages 1–4 are proved for the test class below.** [The contour comparison](contour-comparison.md) establishes the classical formula with multiplicities. Stage 5 asks for a geometric trace constructed independently of the zero list.
+**Stages 1–4 are proved for the test class below.** [The contour comparison](contour-comparison.md) establishes the classical formula with multiplicities. Stage 5 now has a [verified algebraic candidate](theta-trace.md) built without a zero list. Its lattice relation equals twice the entire xi function. The construction of that relation from the local packets remains open.
 
 The [primitive packet calculation](primitive-packet-trace.md) gives mass $\log p$ at each positive repetition. Its Laplace transform is $-\zeta'/\zeta$ for $\Re s>1$. Within this return model, agreement on a real tail forces every forward multiplier to equal one. This fixes the arithmetic input. Several choices of transverse measure still agree on time tests, and the inverse returns and real place need their own geometric derivations.
 
@@ -38,7 +38,9 @@ This is the classical [Guinand–Weil explicit formula, equations 1–3](https:/
 
 ## Next work package
 
-Define a candidate trace on the primitive packets, including its coefficient maps, support, normalization and real-place term. Prove that refinement preserves the result. Compare its residual with the four values in [spectral_windows](../Curvy/GuinandWeil.lean). A failure identifies a specific mismatch. Passing these tests still requires a proof for every even smooth compact test and a separate account of orientation.
+[GeometryTrace](../Curvy/GeometryTrace.lean) proves the identity for every real smooth compact test, including asymmetric tests. The four windows and joint exhaustion check pass. The spectrum and multiplicities are algebraic. No topology or Hilbert completion is assumed.
+
+Construct a coefficient complex pairing the direct system of observables with the inverse system of duals. Check the pairing under refinement and test exactness or cancellation away from returns. The [reverse obstruction](../Curvy/ResidueTransfer.lean) rules out reusing the forward lift in both directions. Seek a map from the combined local data to the theta quotient and justify the half-density, sign and Gaussian ratio intrinsically. Equality of trace distributions alone supplies no such map.
 
 ## First Lean work package
 

@@ -26,6 +26,8 @@ public import Curvy.EdgeEstimate
 public import Curvy.FiniteContour
 public import Curvy.FrobeniusWitness
 public import Curvy.GammaVertical
+public import Curvy.GaussianPhase
+public import Curvy.GeometryTrace
 public import Curvy.GuinandWeil
 public import Curvy.HeightBoundary
 public import Curvy.IndependentKummerAlgebra
@@ -54,6 +56,7 @@ public import Curvy.RectangleResidues
 public import Curvy.RelativeComplex
 public import Curvy.ResidualCompletion
 public import Curvy.ResidualPeriods
+public import Curvy.ResidueTransfer
 public import Curvy.ReturnComparison
 public import Curvy.ReversibleQuotient
 public import Curvy.RootTowerCoefficients
@@ -66,7 +69,11 @@ public import Curvy.SectorCutoffs
 public import Curvy.SpectralTests
 public import Curvy.SpectralTransform
 public import Curvy.StripDecay
+public import Curvy.ThetaLayers
+public import Curvy.ThetaSpace
+public import Curvy.ThetaTrace
 public import Curvy.TimeCircleTrace
+public import Curvy.TraceSymmetry
 public import Curvy.TwoLabelComplex
 public import Curvy.VerticalComparison
 public import Curvy.ZeroMultiplicity

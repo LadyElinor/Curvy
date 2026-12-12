@@ -35,7 +35,14 @@ the zero sum converges absolutely with truncation error $O_g(\log R/R^2)$.
 [GuinandWeil](Curvy/GuinandWeil.lean) proves the classical explicit formula
 for real even smooth compactly supported tests. The [contour proof](docs/contour-comparison.md)
 identifies the multiplicity-weighted zero sum with the prime, real-place and
-pole terms. An independent geometric realization and positivity remain open.
+pole terms.
+
+The [theta quotient and local transfers](docs/theta-trace.md) extend the
+comparison to every real smooth compact test. [GeometryTrace](Curvy/GeometryTrace.lean)
+equates the associated graded trace of a lattice model with finite residue
+traces, a Gaussian phase integral and two boundary terms. Reverse transfers
+use dual refinement maps. Deriving the theta quotient from the prime
+packets and proving positivity remain open.
 
 ## Lean theorems
 
@@ -296,7 +303,7 @@ coefficient algebra, the finite-prime reduction and the phase obstruction
 with explicit hypotheses. The [counting module](Curvy/CountingLaw.lean)
 also proves that an off-ordinate logarithmic error bound suffices for the
 inclusive zeta count and both leading asymptotic terms. That bound and
-the global spectral comparison remain open formalization tasks.
+the construction of a global complex from these character spaces remain open.
 
 See the [verification record](docs/specialization-verification.md) for
 the nine specialization modules, 71 audited theorems and finite checks.
@@ -355,7 +362,7 @@ Lake manifest. From the repository root, fetch the precompiled dependencies
 and build the proofs.
 
 ```sh
-lake exe cache get Mathlib.Analysis.Complex.BorelCaratheodory Mathlib.Analysis.Complex.HasPrimitives Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv Mathlib.Analysis.Calculus.Deriv.Star Mathlib.Analysis.Complex.JensenFormula Mathlib.Analysis.SpecialFunctions.Gamma.Digamma Mathlib.Analysis.Complex.Basic Mathlib.Data.Nat.Prime.Infinite Mathlib.NumberTheory.EulerProduct.DirichletLSeries Mathlib.NumberTheory.LSeries.ZetaZeros Mathlib.NumberTheory.Chebyshev Mathlib.Data.Nat.Prime.Int Mathlib.NumberTheory.Padics.PadicNumbers Mathlib.LinearAlgebra.Matrix.Trace Mathlib.MeasureTheory.Measure.Haar.Basic Mathlib.NumberTheory.Padics.ProperSpace Mathlib.Analysis.Analytic.Order Mathlib.Topology.Algebra.Support Mathlib.Topology.Homotopy.Basic Mathlib.MeasureTheory.Measure.Lebesgue.Basic Mathlib.Algebra.Polynomial.Derivative Mathlib.LinearAlgebra.Matrix.Determinant.Basic Mathlib.Algebra.QuadraticAlgebra.Basic Mathlib.RingTheory.Trace.Defs Mathlib.MeasureTheory.Integral.Bochner.Set Mathlib.LinearAlgebra.Trace Mathlib.LinearAlgebra.Quotient.Basic Mathlib.Data.Nat.Factorization.Basic Mathlib.GroupTheory.OrderOfElement Mathlib.Order.Filter.Germ.Basic Mathlib.Data.Set.Card Mathlib.Order.Interval.Finset.Nat Mathlib.Topology.Constructions Mathlib.Algebra.BigOperators.Group.Finset.Piecewise Mathlib.Data.ZMod.Basic Mathlib.Data.ZMod.Units Mathlib.Topology.LocallyConstant.Algebra Mathlib.Analysis.Fourier.PoissonSummation Mathlib.Analysis.PSeries Mathlib.NumberTheory.LSeries.Dirichlet Mathlib.NumberTheory.LSeries.Injectivity
+lake exe cache get Mathlib.NumberTheory.LSeries.HurwitzZetaEven Mathlib.RingTheory.Ideal.Quotient.Operations Mathlib.Analysis.Complex.BorelCaratheodory Mathlib.Analysis.Complex.HasPrimitives Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv Mathlib.Analysis.Calculus.Deriv.Star Mathlib.Analysis.Complex.JensenFormula Mathlib.Analysis.SpecialFunctions.Gamma.Digamma Mathlib.Analysis.Complex.Basic Mathlib.Data.Nat.Prime.Infinite Mathlib.NumberTheory.EulerProduct.DirichletLSeries Mathlib.NumberTheory.LSeries.ZetaZeros Mathlib.NumberTheory.Chebyshev Mathlib.Data.Nat.Prime.Int Mathlib.NumberTheory.Padics.PadicNumbers Mathlib.LinearAlgebra.Matrix.Trace Mathlib.MeasureTheory.Measure.Haar.Basic Mathlib.NumberTheory.Padics.ProperSpace Mathlib.Analysis.Analytic.Order Mathlib.Topology.Algebra.Support Mathlib.Topology.Homotopy.Basic Mathlib.MeasureTheory.Measure.Lebesgue.Basic Mathlib.Algebra.Polynomial.Derivative Mathlib.LinearAlgebra.Matrix.Determinant.Basic Mathlib.Algebra.QuadraticAlgebra.Basic Mathlib.RingTheory.Trace.Defs Mathlib.MeasureTheory.Integral.Bochner.Set Mathlib.LinearAlgebra.Trace Mathlib.LinearAlgebra.Quotient.Basic Mathlib.Data.Nat.Factorization.Basic Mathlib.GroupTheory.OrderOfElement Mathlib.Order.Filter.Germ.Basic Mathlib.Data.Set.Card Mathlib.Order.Interval.Finset.Nat Mathlib.Topology.Constructions Mathlib.Algebra.BigOperators.Group.Finset.Piecewise Mathlib.Data.ZMod.Basic Mathlib.Data.ZMod.Units Mathlib.Topology.LocallyConstant.Algebra Mathlib.Analysis.Fourier.PoissonSummation Mathlib.Analysis.PSeries Mathlib.NumberTheory.LSeries.Dirichlet Mathlib.NumberTheory.LSeries.Injectivity
 lake build
 ```
 
@@ -370,6 +377,7 @@ for file in Curvy/*.lean; do
 done
 lake env lean scripts/audit_packet_trace.lean
 lake env lean scripts/audit_spectral_tests.lean
+lake env lean scripts/audit_geometry.lean
 lake env lean scripts/audit_cohomology.lean
 python3 scripts/check_cohomology.py
 lake env lean scripts/audit_specialization.lean
