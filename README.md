@@ -1,14 +1,41 @@
 # Curvy
 
-A prime circle of length `log p` gives the right factor in the Euler product for
-the Riemann zeta function. Counting the angular frequencies of independent prime
-circles gives a different result. For every positive height `T`, infinitely
-many distinct first frequencies below `T` are absent from the actual zeta-zero
-heights in the critical strip.
+Curvy is a Lean exercise about a simple model of the Riemann zeta Euler product.
+Give each prime $p$ a circle of length $\log p$. Its first frequency
+$2\pi/\log p$ tends to zero as $p$ grows. There are infinitely many such
+frequencies below every positive cutoff, while the set of zeta-zero ordinates
+in the same bounded interval is finite. The mismatch follows by removing a
+finite set from an infinite one.
+
+The harmonics $2\pi k/\log p$ are the imaginary parts of the poles of the
+individual factor $(1-p^{-s})^{-1}$. The classical explicit formula gives
+zero ordinates a different role. For $\rho=\beta+i\gamma$ and $u=\log x$,
+the zero term in the Chebyshev function contains
+$x^\rho=e^{\beta u}e^{i\gamma u}$, so $\gamma$ is an angular frequency in $u$.
+[Von Mangoldt’s explicit formula](https://mathworld.wolfram.com/MangoldtSummatoryFunction.html)
+
+The [original exercise](https://github.com/LadyElinor/Curvy/blob/213a7406d61bbf7e7caa22ab3bf8928842b76cf2/Curvy.lean)
+covers the Euler product, distinct zero heights and the finite-circle count.
+The additional modules test the algebraic consequences of specific trace models.
+
+The [specialization test](#arithmetic-specialization-at-2) found extra
+invariant classes at 2. The [higher cohomology calculation](#higher-cohomology-and-supports)
+shows how the finite cancellations depend on cutoffs and supports. The
+[primitive packet trace](#primitive-packet-trace) gives a normalized
+orbitwise trace and recovers the forward logarithmic derivative of zeta.
+
+The [spectral roadmap](docs/spectral-roadmap.md) sets out the explicit formula,
+comparison tests and conditions for a spectral realization.
+[Signed returns and the real place](docs/spectral-tests.md) covers the four
+verified prime windows, both pole residues and unconditional real-place
+convergence. [JensenCount](Curvy/JensenCount.lean) proves a two-sided
+$O(T\log T)$ upper bound with multiplicities. For smooth compact tests
+the zero sum converges absolutely with truncation error $O_g(\log R/R^2)$.
+The comparison with the prime and real-place terms remains open.
 
 ## Lean theorems
 
-All declarations are in the `Curvy` namespace in [Curvy.lean](Curvy.lean).
+Import [Curvy](Curvy.lean) for all declarations below. Each theorem is in the `Curvy` namespace.
 
 | Declaration | What Lean checks |
 | --- | --- |
@@ -18,6 +45,20 @@ All declarations are in the `Curvy` namespace in [Curvy.lean](Curvy.lean).
 | `independent_circles_mismatch` | Infinitely many first frequencies in `(0,T)` remain after removing all those zeta-zero heights. |
 | `harmonic_le_iff`, `finiteModeCount_le` | On a fixed finite set of circles, counting positive integer harmonics through height `T ≥ 0` gives at most `(T / (2π)) · Σ log p` modes, counted per circle. |
 | `finite_circles_below_smooth` | Every fixed nonnegative multiple of this finite mode count is eventually smaller than the smooth Riemann–von Mangoldt term `u(log u − 1) + 7/8`, where `u = T/(2π)`. |
+| `exists_harmonic_in_window`, `harmonicFrequencies_infinite_in_window`, `harmonic_window_mismatch` | Every open interval (a,b) with 0 ≤ a < b contains infinitely many distinct positive harmonics absent from the set of zeta heights. |
+| `prime_period_multiples_ne` | Distinct prime periods have no common positive integer multiple. |
+| [ArithmeticWindows](Curvy/ArithmeticWindows.lean) · `log_lcmUpto_ratio`, `centeredPrimeWeight_two`, `centeredPrimeWeight_four`, `centeredPrimeWeight_six` | Each log increment of lcm(1,…,n) is the von Mangoldt weight at that step. The centered coefficients at 2, 4 and 6 are −√2 log 2, −log 2 and 0. |
+| `centeredPrimeWeight_prime_pow`, `centeredPrimeWeight_prime`, `centeredPrimeWeight_prime_sq` | At every positive prime power the centered weight is −2 log p / √(pᵐ). The first two values are −2 log p / √p and −2 log p / p. |
+| [LocalDilation](Curvy/LocalDilation.lean) · `shell_factors`, `prime_power_returns`, `prime_weight_eq_dilation` | On the entire p-adic valuation shells represented by pᵐ and p⁻ᵐ the reciprocal fixed-point denominators are 1 and p⁻ᵐ. The centered dilation factor equals 1/√(pᵐ) in both directions. Multiplying by −2 log p recovers the arithmetic coefficient. |
+| [PacketAveraging](Curvy/PacketAveraging.lean) · `average_idempotent`, `trace_average`, `trace_complement`, `mean_refines` | The projection onto the common mode of N labels has trace 1. Its complement has trace N−1. Refinement into equal-size fibers preserves the average of every observable from the coarser quotient. |
+| [TwoLabelComplex](Curvy/TwoLabelComplex.lean) · `differential_on_modes`, `return_commutes_iff`, `supertrace_pow`, `untwisted_returns`, `reverse_mismatch` | In the two-term complex imposing equality on two labels, the difference line maps isomorphically onto degree one. The supertrace of the m-th return is the common multiplier to power m. The untwisted value is 1. A scalar twist matching the first centered forward weight fails the first backward test. |
+| [Scattering](Curvy/Scattering.lean) · `scattering_atom_obstruction` | For a complex return amplitude a with squared norm ≤ 1, 2 Re(a) = −√2 implies 2 Re(a²) ≠ −1. |
+| [DyadicResidues](Curvy/DyadicResidues.lean) | Pullback by doubling fixes the common mode on two residues and sends the difference mode to the common mode. Every positive iterate fixes exactly one residue modulo every power of two. |
+| [DyadicCylinder](Curvy/DyadicCylinder.lean) · `displacement_tube_mass` | Normalized additive Haar measure gives the exact mass of each displacement tube at every finite resolution. |
+| [LocalDilation](Curvy/LocalDilation.lean) · `fixedTube_prime_power`, `tubeRatio_of_density` | A forward multiplier leaves the test ball at depth N, and the inverse moves it to depth N+m. The dyadic ratio also follows for arbitrary tube masses with a finite nonzero limiting density. |
+| [CompactPrimeTests](Curvy/CompactPrimeTests.lean) · `compact_primeTestSum_stabilizes`, `hasSum_primeTest_window` | The centered prime sum for a compactly supported test stabilizes at a finite cutoff. Four interval tests isolate 2, isolate 4, give zero at 6, and give zero below log 2. |
+| [ZeroMultiplicity](Curvy/ZeroMultiplicity.lean) · `zetaZeroCount`, `double_simple_same_height` | The sum of analytic orders over actual strip zeros through T is finite and monotone, and bounds the distinct-height count. A cubic with two distinct roots at one ordinate counts three at the upper boundary. |
+| [DensityComparison](Curvy/DensityComparison.lean) · `linear_count_lt_log_count` | If N(T)/(T log T) tends to a positive constant, N eventually exceeds the absolute value of every O(T) model. The zeta specialization takes the limit as a hypothesis. |
 
 The model takes `2πk / log p` as the frequency of harmonic `k` on a unit-speed
 circle. The proofs concern this explicit formula. The zeta-height comparison
@@ -27,6 +68,282 @@ asymptotic for actual zeta zeros counted with multiplicity, the spectrum of a
 differential operator, and the genus of a proposed arithmetic curve lie outside
 the formalization.
 
+## A coupled-loop test
+
+Take two directed loops of lengths L = log 2 and M = log 3 with a fixed unitary vertex matrix U.
+Write a = U₁₁, b = U₁₂ and c = U₂₁. In the ordinary trace paired against even real tests,
+the orbit coefficients at L, 2L and L+M are 2L Re(a), 2L Re(a²) and 2(L+M) Re(bc).
+They follow from the linear and quadratic terms of −log det(I − U diag(x,y)).
+The determinant expansion is the analytic input. Lean checks the resulting algebraic contradiction. Matching both weights requires |a|² = 3/2, while unitarity gives |a|² ≤ 1.
+The prime-side arithmetic identities are independent of the choice of graph.
+
+## A prime orbit and its first repetition
+
+In the adelic local trace, multiplicative Haar measure gives each valuation shell
+mass log p. The unitary normalization of dilation and its fixed-point denominator
+give the factor √|u|ₚ / |1−u|ₚ. The resulting centered geometric mass is log p / √p
+at each of ±log p and log p / p at each of ±2 log p. An even test combines the two
+orientations, and the prime terms enter with a minus sign when solving for the zero sum.
+The Lean results above verify the calculation on the complete p-adic field and the arithmetic
+equality. Connes supplies the analytic trace and its Haar normalization.
+[Connes, §V, Theorem 3](https://arxiv.org/pdf/math/9811068#page=22)
+
+Deninger identifies a packet of circles of period log p, and Morishita maps admissible
+members onto the adelic prime circle with time reversed. Using Haar probability
+on the profinite orbit labels, the measured packet pushes forward to one
+circle with its original arclength. At p = 2, reduction modulo 7 gives two
+label classes. The ordinary label trace counts both, while averaging retains
+one common mode. The dyadic cyclotomic coordinate below supplies one transverse return. The
+intrinsic arithmetic trace still requires control of the fibers of that coordinate.
+[Deninger, Theorem 6.1](https://arxiv.org/pdf/1807.06400#page=39) · [Morishita, Theorem 3.6](https://arxiv.org/html/2508.15971v5#S3)
+
+### The two-label coefficient complex at 2
+
+On the quotient circle, take degree-zero sections (x,y) on the two labels and
+degree-one sections on the sign line. The differential is x−y. The label swap
+changes the sign of that line, while return at log 2 fixes both labels.
+With unit coefficients the common mode contributes log 2 on each of the first
+two returns. The difference mode cancels between degrees at each return.
+Put L = log 2. Applying the external shift exp(−t/2) gives L/√2 and L/2
+at +L and +2L. The same shift gives √2 L and 2L at −L and −2L.
+To obtain the symmetric centered weights, the raw backward masses would
+have to be L/2 and L/4. The Lean matrix calculation verifies cancellation in this chosen label
+complex. A separate coordinate of the lifted flow explains the inverse factors.
+
+### The dyadic coordinate of the arithmetic return
+
+Restrict the multiplicative character of a lifted arithmetic point to the
+roots of unity of 2-power order, after reduction in its residue field.
+With compatible roots this gives a 2-adic exponent. Deninger’s localization
+extends it to a continuous coordinate $r_2$ with values in $\mathbb Q_2$.
+On the admissible locus its zero set lies precisely over 2. In the suspension,
+positive time $L=\log 2$ acts by $F_2$ on the transversal, so $r_2(F_2 P)=2r_2(P)$.
+A Galois change of lift multiplies the coordinate by a unit and preserves its balls.
+[Deninger, §§6–7, equations (56)–(66)](https://arxiv.org/html/1807.06400v4#S7)
+
+At level $N$ test the displacement of $y$ under $y\mapsto uy$ modulo $2^N$,
+using additive Haar measure with $\mu(\mathbb Z_2)=1$. For $m>0$ and a dyadic
+unit $e$, the test gives these exact values at **every** resolution.
+
+| Time | Multiplier $u$ | Displacement tube in $\mathbb Z_2$ | Raw mass $L\,2^N\mu(\mathrm{tube})$ | On positive Haar half-densities |
+| --- | --- | --- | --- | --- |
+| $+mL$ | $2^m e$ | $2^N\mathbb Z_2$ | $L$ | $L/\sqrt{2^m}$ |
+| $-mL$ | $2^{-m}e$ | $2^{N+m}\mathbb Z_2$ | $L/2^m$ | $L/\sqrt{2^m}$ |
+
+Indeed $1-2^m e$ is a unit, whereas $1-2^{-m}e=2^{-m}(2^m-e)$ has norm
+$2^m$. The positive half-density pullback multiplies a function by
+$|u|_2^{1/2}$, as follows from Haar change of variables. This derives
+$L/\sqrt 2$ and $L/2$ on the projected coordinate. In particular the
+factor $L$ is the primitive length at both returns.
+
+The two residue classes modulo 2 differ from the two **orbit labels** modulo
+7. Doubling on residues takes both to zero. Its pullback sends $(x,y)$ to
+$(x,x)$, has trace one, and is idempotent. At every level the only fixed
+residue of $2^m$ is zero because $2^m-1$ is odd. These finite traces count the
+positive return on the coordinate. The inverse acts on the localized field.
+
+**Open proof obligation.** Construct coefficients and a localized alternating
+trace for the full arithmetic packet. Prove descent under Galois and compute
+the contribution of the directions forgotten by $r_2$. Every neighborhood
+of a dyadic lift contains finite-kernel generic characters. Twisting one by
+$x\mapsto\exp(t v_3(x))$, with $v_3(3)=1$, preserves its root-of-unity values
+and changes its value on 3. Each algebraic number with nonzero valuation
+excludes at most one real $t$ to avoid introducing a kernel element.
+Arbitrarily small twists therefore still have finite kernel. This detects
+distinct points in the same fiber and leaves their alternating trace open.
+There is a sharper test in the finite-kernel class. If successive positive
+returns of a generic character converged to a dyadic point, evaluation at
+3 would imply $\chi(3)^{2^n}\to 1$. A complex number with this property
+is a root of unity of 2-power order. For large $n$ its small arguments
+double without wrapping, so convergence forces them to be zero. This puts
+an infinite-order power of 3 in the kernel. Hence a contracting disk on the
+coordinate cannot lift equivariantly in this class.
+The Lean modules verify the coordinate algebra and Haar calculation. The
+construction of the coordinate and this fiber argument are given in prose.
+[Deninger, §9, Theorem 9.2 and its proof](https://arxiv.org/html/1807.06400v4#S9)
+
+### What evaluation at 3 contributes
+
+A complex logarithm of the value at 3 has ordinary de Rham local index one at
+every signed return. Keeping the compatible square roots of 3 adds a dyadic
+phase digit. At cyclotomic depth n, the Galois action on the observed digit
+leaves exactly 2ⁿ classes. A return of m periods reaches a fraction 2⁻ᵐ of
+the classes at depth n+m. Arbitrarily many such classes can be distinguished
+near a dyadic packet point even with every rational evaluation and every
+root-of-unity value held fixed.
+
+With additive Haar measure on both observed dyadic coordinates, the radical
+digit gives an extra raw factor 1 forward and 2⁻ᵐ backward. Full Galois
+descent on these observations preserves this result. The remaining issue is
+to derive the relative coefficients and measure for the arithmetic packet.
+For the admissible classes considered here, every nonempty open set in the
+suspension has an unbounded continuous observable. Consequently every
+compactly supported continuous scalar function on it vanishes everywhere. Compact support in flow time
+is a separate condition. The [derivations and proof obligations](docs/relative-trace-at-two.md)
+give the character constructions, the compactness argument, and a case where
+the relative coefficient on a compact family of disks can be calculated.
+
+| Lean module | Verification |
+| --- | --- |
+| [RadicalAverage](Curvy/RadicalAverage.lean) | Exact cyclic averages, their moments, and invariance under a change of representative or uniform repetition. |
+| [RealReturn](Curvy/RealReturn.lean) | Exact Lebesgue displacement mass on the real log-modulus line and its half-density factors at both signs. |
+| [RelativeComplex](Curvy/RelativeComplex.lean) | Pullback commutes with the polynomial derivative. The line and plane indices, two-lift average and finite product of plane indices follow from the graded traces. |
+| [KummerClasses](Curvy/KummerClasses.lean) | Classification of translations by the multiples of a p-adic integer, residue count and exact image fraction of the return between levels. |
+| [KummerReturn](Curvy/KummerReturn.lean) | The joint displacement determinant and its signed factors under a unit twist and a shear. |
+| [PinchedObservations](Curvy/PinchedObservations.lean) | Equivariant ordinary deformation on the projected model. A missing limit in every neighborhood excludes compact neighborhoods and nonzero compactly supported cutoffs there. |
+
+### Coefficients on the tower of square roots of 3
+
+At depth n, a branch observable is a function on ℤ/2ⁿℤ. Pullback repeats
+each value on its two lifts. Normalized transfer averages the two values and
+recovers every pulled-back observable. The incoming return divides the digit
+by 2ᵐ on its image and extends by zero outside it. This raises the required
+depth by m. Averaging back to depth n gives a matrix with trace 2⁻ᵐ,
+while the forward matrix has trace one. At +L, +2L, −L and −2L the relative
+factors are **1, 1, 1/2 and 1/4** at every depth and in the limit. A test that
+only records whether a cell meets the fixed-point tube has no unrestricted
+joint limit as root depth and spatial resolution both grow.
+
+Two arithmetic tests delimit this result. The finite-level branch functions
+give genuine Galois-invariant germs on the original arithmetic transversal.
+Infinitely many independent germs restrict to zero on the central fiber.
+In the integral quadratic ring the divided trace already fails to descend
+to the reduced characteristic-two point at the first root. Identifying the
+relative complex of the full packet remains open. The [construction, proof
+and comparison of the four returns](docs/root-tower-coefficients.md) is
+independent of the original circle-frequency comparison.
+
+| Lean module | Verification |
+| --- | --- |
+| [RootTowerCoefficients](Curvy/RootTowerCoefficients.lean) | The bonding maps, split into coarse and mean-zero observables, and compatibility with the forward return. |
+| [RootTowerTrace](Curvy/RootTowerTrace.lean) | The partial inverse, its finite averages, the signed traces at every depth, and their limit. |
+| [RootTowerOrbitTrace](Curvy/RootTowerOrbitTrace.lean) | Trace on a finite orbit quotient and the effect of positive orbit weights on the adjoint trace. |
+| [RootTowerLimit](Curvy/RootTowerLimit.lean) | Averaged and set-valued tests for two independent cutoffs, including the failure of an unrestricted joint limit for the set-valued test. |
+| [RootTowerShells](Curvy/RootTowerShells.lean) | Independent locally constant shell indicators and their forward shift. |
+| [RamifiedRoot](Curvy/RamifiedRoot.lean) | The regular trace in a free quadratic algebra, its integral divided trace and its obstruction on the reduced dyadic fiber. |
+
+### Independent radical towers at distinct odd primes
+
+For any finite family of `r` distinct odd primes, integer valuations at those
+primes prove Kummer independence over ℚ(μ₂∞). The resulting Galois group of
+the cyclotomic/radical field over ℚ is ℤ₂ʳ ⋊ ℤ₂×. Character precomposition
+acts on the observed digits by `(b,k) ↦ (e b,k+b c)`. These arithmetic field
+identifications are written proofs; Lean checks the valuation criterion and
+the action algebra with their hypotheses explicit.
+
+At nonzero cyclotomic depth `j`, the descended phase count is `2^(r*j)`.
+After `m` returns the image occupies fraction `2^(-r*m)` of the finer phase
+classes. For the roots of 3 and 5 at depth two, 16 classes occupy 16 of 64
+classes after one return and 16 of 256 after two. Tensoring the existing
+coefficient maps gives relative factors **1, 1, 2⁻ʳ, 2⁻²ʳ** at +L, +2L, −L
+and −2L. These finite traces are stable in root depth and survive finite
+Galois descent with pushed Haar measure.
+
+Increasing the number of coordinates reveals a separate obstruction:
+adding and then uniformly forgetting one tower multiplies the backward
+operator by 2⁻ᵐ. With countably many coordinates, the dilation image has
+product Haar measure zero, so pullback cannot act on Haar L² equivalence
+classes. This obstructs an observation-independent use of this coefficient
+model. It proves no failure of the full arithmetic trace or of RH.
+Counting transfer and a central coefficient quotient offer different
+operators with unit finite traces; both require an arithmetic comparison.
+The [proof and coefficient analysis](docs/independent-radical-towers.md)
+separates these possibilities and states their limitations.
+
+| Lean module | Verification |
+| --- | --- |
+| [IndependentKummerAlgebra](Curvy/IndependentKummerAlgebra.lean) | Valuation detection of exponent relations, the joint right action, and commutation with dilation. |
+| [IndependentPhaseCounts](Curvy/IndependentPhaseCounts.lean) | Vector translation classes, phase counts, return injection and occupied fractions for every finite number of coordinates. |
+| [IndependentTowerTrace](Curvy/IndependentTowerTrace.lean) | Tensor coefficient maps, signed traces, coordinate-forgetting defect, and decay of finite traces with coordinate count. |
+| [IndependentTowerDescent](Curvy/IndependentTowerDescent.lean) | Arbitrary finite equivariant quotient with pushed orbit weights, and the relative cyclotomic normalization. |
+
+See the [verification receipt](docs/independent-towers-verification.md) for
+the pinned build, individual kernel replays, and axiom audit. Exact finite
+controls run with `python3 scripts/check_independent_towers.py`.
+
+## Arithmetic specialization at 2
+
+The [specialization argument](docs/arithmetic-specialization.md) compares
+ordinary locally constant rational germs along the same dyadic fiber using
+two choices of base. Invariance under odd powers is an additional condition.
+
+| Which data must be close to their central values? | What survives? |
+| --- | --- |
+| Only the dyadic radius | The germs fixed by all positive odd powers form one constant line. |
+| Dyadic radius and the character value at 3 | Infinitely many independent germs vanish on the central fiber while remaining fixed by every positive integer power. |
+
+The difference is visible in the cube roots of 3. If the character kills
+exactly the 3-primary roots of unity of order dividing `3^h`, observe its
+value on the `3^h`-th root of 3 relative to the principal branch. Cubing
+moves the observation one level deeper. The order of this phase survives
+every power map. On the central fiber the phase is always one.
+
+The restricted square-root system has its own exact calculation. Quotienting
+by functions killed by a forward power leaves a reversible shift when root
+depths vary without a common bound. The shift has no periodic classes.
+In this system the difference between cubing and identity has a one-dimensional
+kernel and zero cokernel. Its surviving line contributes one at every signed
+dyadic return. With the local-field factor this gives log 2 / √(2ᵐ) per
+orientation at all positive repetitions. The enriched arithmetic example
+above shows why the coefficient comparison is essential.
+
+The character-space arguments are written proofs. Lean verifies the
+coefficient algebra, the finite-prime reduction and the phase obstruction
+with explicit hypotheses. The [counting module](Curvy/CountingLaw.lean)
+also proves that an off-ordinate logarithmic error bound suffices for the
+inclusive zeta count and both leading asymptotic terms. That bound and
+the global spectral comparison remain open formalization tasks.
+
+See the [verification record](docs/specialization-verification.md) for
+the nine specialization modules, 71 audited theorems and finite checks.
+
+## Higher cohomology and supports
+
+Does each extra cube-root class acquire a single cancelling class in
+degree one? For the [odd-power complex](docs/higher-cohomology-and-support.md),
+a prime q other than 2 or 3 detects the sector of order 3ᵃ exactly when
+the multiplicative order of 3 modulo q has 3-adic valuation a.
+
+| Generators | Degree 0 | Degree 1 | Higher degrees | Signed trace |
+| --- | ---: | ---: | ---: | ---: |
+| 3 | 1 | 0 | 0 | 1 |
+| 3, 7 | 1 | 1 | 0 | 0 |
+| 3, 7, 13 | 1 | 2 | 0 | −1 |
+
+These are the images of the order-three **scalar** cochains in cohomology.
+With all odd primes every noncentral sector has infinitely many independent
+degree-one witnesses. When both the phase cutoff and the finite prime
+set grow, [arbitrary_exhaustion](Curvy/SectorCutoffs.lean) proves that
+the sums can realize **any integer sequence**, even with nested sets
+eventually including every prime. This allows choosing extra primes
+early. No canonical regularization or full trace follows.
+
+Extension by zero retains these sectors. Proper support removes them
+and all degree-zero sections. Using every neighborhood of the central
+fiber removes them and retains the constant line under ordinary odd
+invariance, but the derived invariants have additional degree-one
+classes even there. The [proof and verification record](docs/cohomology-verification.md)
+distinguishes the geometric arguments from the 33 Lean results.
+
+## Primitive packet trace
+
+On the primitive character presentation at a prime p, normalize the
+invariant measure on the orbit labels to have mass one. Translating in
+time on the circles and averaging their scalar traces puts mass log p
+at every signed integer multiple of log p. The result is independent of
+finite label resolution. On positive times the Laplace sum is exactly
+−ζ′(s)/ζ(s) for Re(s)>1. Even if each prime and repetition receives its
+own complex multiplier, agreement on a real tail forces all multipliers
+to equal one. [Packet trace and support comparison](docs/primitive-packet-trace.md)
+· [Lean forward identity and converse](Curvy/PacketPrimeTrace.lean)
+
+On the actual dyadic packet, the suspension subspace topology has only
+two open sets. Its ordinary sheaf cohomology gives trace one at every
+time, including between the orbit returns. The height increment under
+cubing prevents an odd-power-invariant normalized extension to all
+admissible locally constant coefficients. These facts locate the extra
+structure used by the orbitwise trace. [Verification record](docs/packet-trace-verification.md)
+
 ## Reproduce
 
 Use [elan](https://lean-lang.org/install/) with the checked-in toolchain and
@@ -34,8 +351,26 @@ Lake manifest. From the repository root, fetch the precompiled dependencies
 and build the proofs.
 
 ```sh
-lake exe cache get Mathlib.Analysis.Complex.Basic Mathlib.Data.Nat.Prime.Infinite Mathlib.NumberTheory.EulerProduct.DirichletLSeries Mathlib.NumberTheory.LSeries.ZetaZeros
+lake exe cache get Mathlib.Analysis.Complex.JensenFormula Mathlib.Analysis.SpecialFunctions.Gamma.Digamma Mathlib.Analysis.Complex.Basic Mathlib.Data.Nat.Prime.Infinite Mathlib.NumberTheory.EulerProduct.DirichletLSeries Mathlib.NumberTheory.LSeries.ZetaZeros Mathlib.NumberTheory.Chebyshev Mathlib.Data.Nat.Prime.Int Mathlib.NumberTheory.Padics.PadicNumbers Mathlib.LinearAlgebra.Matrix.Trace Mathlib.MeasureTheory.Measure.Haar.Basic Mathlib.NumberTheory.Padics.ProperSpace Mathlib.Analysis.Analytic.Order Mathlib.Topology.Algebra.Support Mathlib.Topology.Homotopy.Basic Mathlib.MeasureTheory.Measure.Lebesgue.Basic Mathlib.Algebra.Polynomial.Derivative Mathlib.LinearAlgebra.Matrix.Determinant.Basic Mathlib.Algebra.QuadraticAlgebra.Basic Mathlib.RingTheory.Trace.Defs Mathlib.MeasureTheory.Integral.Bochner.Set Mathlib.LinearAlgebra.Trace Mathlib.LinearAlgebra.Quotient.Basic Mathlib.Data.Nat.Factorization.Basic Mathlib.GroupTheory.OrderOfElement Mathlib.Order.Filter.Germ.Basic Mathlib.Data.Set.Card Mathlib.Order.Interval.Finset.Nat Mathlib.Topology.Constructions Mathlib.Algebra.BigOperators.Group.Finset.Piecewise Mathlib.Data.ZMod.Basic Mathlib.Data.ZMod.Units Mathlib.Topology.LocallyConstant.Algebra Mathlib.Analysis.Fourier.PoissonSummation Mathlib.Analysis.PSeries Mathlib.NumberTheory.LSeries.Dirichlet Mathlib.NumberTheory.LSeries.Injectivity
 lake build
+```
+
+With Lean 4.36.0 the prefix command `lake env leanchecker Curvy` exited with
+signal 11 on the expanded project. The individual module checks use
+separate processes. Run the following from the repository root.
+
+```sh
+for file in Curvy/*.lean; do
+  name=$(basename "$file" .lean)
+  lake env leanchecker "Curvy.$name"
+done
+lake env lean scripts/audit_packet_trace.lean
+lake env lean scripts/audit_spectral_tests.lean
+lake env lean scripts/audit_cohomology.lean
+python3 scripts/check_cohomology.py
+lake env lean scripts/audit_specialization.lean
+python3 scripts/check_specialization.py
+printf '%s\n' 'import LeanChecker' '#eval do Lean.initSearchPath (← Lean.findSysroot); replayFromImports `Curvy' | lake env lean --stdin
 ```
 
 The [Euler product](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/NumberTheory/EulerProduct/DirichletLSeries.lean)

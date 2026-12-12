@@ -1,6 +1,68 @@
 module
 
+public import Curvy.AbsorbingDescent
+public import Curvy.ArchimedeanFactor
+public import Curvy.ArithmeticSpecialization
+public import Curvy.BranchObstruction
+public import Curvy.BranchPeriodicity
+public import Curvy.BranchSupport
+public import Curvy.BranchWeights
+public import Curvy.CoefficientComparison
+public import Curvy.CohomologySupport
+public import Curvy.CohomologyTrace
+public import Curvy.CompactPrimeTests
+public import Curvy.CongruenceTime
+public import Curvy.CountingLaw
+public import Curvy.CoveredFiltration
+public import Curvy.DensityComparison
+public import Curvy.DiagonalBoundary
+public import Curvy.DigammaGrowth
+public import Curvy.DyadicCylinder
+public import Curvy.DyadicResidues
+public import Curvy.FrobeniusWitness
+public import Curvy.HeightBoundary
+public import Curvy.IndependentKummerAlgebra
+public import Curvy.IndependentPhaseCounts
+public import Curvy.IndependentTowerDescent
+public import Curvy.IndependentTowerTrace
+public import Curvy.JensenCount
+public import Curvy.KoszulReduction
+public import Curvy.KummerClasses
+public import Curvy.KummerReturn
+public import Curvy.LocalDilation
+public import Curvy.OddCohomology
+public import Curvy.OddDescent
+public import Curvy.PacketAveraging
+public import Curvy.PacketPrimeTrace
+public import Curvy.PacketTopology
+public import Curvy.PinchedObservations
+public import Curvy.PrimitiveAverage
+public import Curvy.PrimitivePacketTrace
+public import Curvy.RadicalAverage
+public import Curvy.RamifiedRoot
+public import Curvy.RealReturn
+public import Curvy.RelativeComplex
+public import Curvy.ResidualCompletion
+public import Curvy.ResidualPeriods
+public import Curvy.ReturnComparison
+public import Curvy.ReversibleQuotient
+public import Curvy.RootTowerCoefficients
+public import Curvy.RootTowerLimit
+public import Curvy.RootTowerOrbitTrace
+public import Curvy.RootTowerShells
+public import Curvy.RootTowerTrace
+public import Curvy.Scattering
+public import Curvy.SectorCutoffs
+public import Curvy.SpectralTests
+public import Curvy.SpectralTransform
+public import Curvy.StripDecay
+public import Curvy.TimeCircleTrace
+public import Curvy.TwoLabelComplex
+public import Curvy.ZeroMultiplicity
+public import Curvy.ZeroTail
+public import Curvy.ZetaGrowth
 public import Mathlib.Analysis.Complex.Basic
+import Mathlib.Data.Nat.Prime.Int
 import Mathlib.Data.Nat.Prime.Infinite
 public import Mathlib.NumberTheory.EulerProduct.DirichletLSeries
 public import Mathlib.NumberTheory.LSeries.ZetaZeros
@@ -22,6 +84,20 @@ noncomputable section
 def period (p : Nat.Primes) : ℝ := Real.log (p.val : ℝ)
 
 theorem period_pos (p : Nat.Primes) : 0 < period p := p.property.log_pos
+
+/-- Distinct prime periods have no common positive integer multiple.
+This is the obstruction to realizing them as two commensurable return times. -/
+theorem prime_period_multiples_ne {p q : Nat.Primes} (hpq : p ≠ q)
+    {m n : ℕ} (hm : 0 < m) (hn : 0 < n) :
+    (m : ℝ) * period p ≠ (n : ℝ) * period q := by
+  intro heq
+  have hp : 0 < (p.val : ℝ) := by exact_mod_cast p.property.pos
+  have hq : 0 < (q.val : ℝ) := by exact_mod_cast q.property.pos
+  have hpows : (p.val : ℝ) ^ m = (q.val : ℝ) ^ n := by
+    apply Real.log_injOn_pos (pow_pos hp m) (pow_pos hq n)
+    simpa only [Real.log_pow, period] using heq
+  have hnat : p.val ^ m = q.val ^ n := by exact_mod_cast hpows
+  exact hpq (Subtype.ext (p.property.pow_inj' q.property hm.ne' hn.ne' hnat).1)
 
 /-- With one reciprocal factor per prime, the actual infinite product converges to ζ. -/
 theorem orbit_euler_product {s : ℂ} (hs : 1 < s.re) :
@@ -73,19 +149,70 @@ This set forgets multiplicity and makes no assumption on the real part within th
 def zetaHeightsUpTo (T : ℝ) : Set ℝ :=
   {t | ∃ z : ℂ, riemannZeta z = 0 ∧ 0 < z.re ∧ z.re < 1 ∧ 0 < z.im ∧ z.im ≤ T ∧ z.im = t}
 
+theorem zetaHeightsUpTo_eq_image (T : ℝ) :
+    zetaHeightsUpTo T = Complex.im '' zerosInStripUpTo riemannZeta T := by
+  ext t
+  constructor
+  · rintro ⟨z, hz, hlo, hhi, hpos, hT, rfl⟩
+    exact ⟨z, ⟨hz, hlo, hhi, hpos, hT⟩, rfl⟩
+  · rintro ⟨z, ⟨hz, hlo, hhi, hpos, hT⟩, rfl⟩
+    exact ⟨z, hz, hlo, hhi, hpos, hT, rfl⟩
+
 theorem zetaHeightsUpTo_finite (T : ℝ) : (zetaHeightsUpTo T).Finite := by
-  have hK : IsCompact (Complex.reProdIm (Set.Icc (0 : ℝ) 1) (Set.Icc 0 T)) :=
-    isCompact_Icc.reProdIm isCompact_Icc
-  refine (hK.inter_riemannZetaZeros_finite.image Complex.im).subset ?_
-  rintro t ⟨z, hz, hlo, hhi, hpos, hT, rfl⟩
-  exact ⟨z, ⟨Complex.mem_reProdIm.mpr ⟨⟨hlo.le, hhi.le⟩, ⟨hpos.le, hT⟩⟩,
-    mem_riemannZetaZeros.mpr hz⟩, rfl⟩
+  rw [zetaHeightsUpTo_eq_image]
+  exact (zetaZerosInStripUpTo_finite T).image Complex.im
 
 /-- Below every positive cutoff, infinitely many distinct first harmonics fail to
 be heights of zeros in the critical strip. -/
 theorem independent_circles_mismatch {T : ℝ} (hT : 0 < T) :
     (firstFrequenciesBelow T \ zetaHeightsUpTo T).Infinite :=
   (firstFrequenciesBelow_infinite hT).sdiff (zetaHeightsUpTo_finite T)
+
+/-- The positive angular frequencies of all prime circles, regarded as a set of
+real numbers so that repetitions are counted once. -/
+def harmonicFrequencies : Set ℝ :=
+  {ω | ∃ (p : Nat.Primes) (k : ℕ), 0 < k ∧ (k : ℝ) * firstFrequency p = ω}
+
+/-- Every nonempty open window with nonnegative lower endpoint contains a harmonic.
+Choose a prime with smaller fundamental frequency than the window width, then
+take the first integer multiple strictly above the lower endpoint. -/
+theorem exists_harmonic_in_window {a b : ℝ} (ha : 0 ≤ a) (hab : a < b) :
+    (Set.Ioo a b ∩ harmonicFrequencies).Nonempty := by
+  obtain ⟨p, hf, hsmall⟩ := exists_firstFrequency_lt (sub_pos.mpr hab)
+  let f := firstFrequency p
+  let k := ⌊a / f⌋₊
+  have hlow : a < (k.succ : ℝ) * f :=
+    (div_lt_iff₀ hf).mp (Nat.lt_succ_floor (a / f))
+  have hfloor : (k : ℝ) * f ≤ a :=
+    (le_div_iff₀ hf).mp (Nat.floor_le (div_nonneg ha hf.le))
+  have hhigh : (k.succ : ℝ) * f < b := by
+    rw [Nat.cast_succ, add_mul, one_mul]
+    change f < b - a at hsmall
+    linarith
+  exact ⟨_, ⟨hlow, hhigh⟩, p, k.succ, Nat.succ_pos k, rfl⟩
+
+/-- Infinitely many distinct harmonic values occur in each such window.
+A finite nonempty set would have a least element, leaving a smaller open
+window between that element and the original lower endpoint. -/
+theorem harmonicFrequencies_infinite_in_window {a b : ℝ} (ha : 0 ≤ a) (hab : a < b) :
+    (Set.Ioo a b ∩ harmonicFrequencies).Infinite := by
+  classical
+  intro hfin
+  obtain ⟨x, hx⟩ := exists_harmonic_in_window ha hab
+  have hne : hfin.toFinset.Nonempty := ⟨x, hfin.mem_toFinset.mpr hx⟩
+  let m := hfin.toFinset.min' hne
+  have hm : m ∈ Set.Ioo a b ∩ harmonicFrequencies :=
+    hfin.mem_toFinset.mp (Finset.min'_mem _ hne)
+  obtain ⟨y, hy⟩ := exists_harmonic_in_window ha hm.1.1
+  have hymem : y ∈ Set.Ioo a b ∩ harmonicFrequencies :=
+    ⟨⟨hy.1.1, hy.1.2.trans hm.1.2⟩, hy.2⟩
+  exact (not_le_of_gt hy.1.2) (Finset.min'_le _ _ (hfin.mem_toFinset.mpr hymem))
+
+/-- Infinitely many distinct harmonics in every positive window are absent
+from the ordinates of zeta zeros in the critical strip. -/
+theorem harmonic_window_mismatch {a b : ℝ} (ha : 0 ≤ a) (hab : a < b) :
+    ((Set.Ioo a b ∩ harmonicFrequencies) \ zetaHeightsUpTo b).Infinite :=
+  (harmonicFrequencies_infinite_in_window ha hab).sdiff (zetaHeightsUpTo_finite b)
 
 /-- Count positive harmonics up to `T` on a fixed finite collection of prime circles,
 counting a mode separately on each circle. -/
@@ -106,10 +233,6 @@ theorem finiteModeCount_le (P : Finset Nat.Primes) {T : ℝ} (hT : 0 ≤ T) :
   apply Finset.sum_le_sum
   intro p _
   exact Nat.floor_le (mul_nonneg (div_nonneg hT (by positivity)) (period_pos p).le)
-
-/-- The smooth term in the Riemann–von Mangoldt formula for positive zero heights. -/
-def smoothCount (T : ℝ) : ℝ :=
-  T / (2 * Real.pi) * (Real.log (T / (2 * Real.pi)) - 1) + 7 / 8
 
 /-- Every fixed finite collection grows more slowly than the smooth benchmark,
 even after multiplying its mode count by any fixed nonnegative constant. -/
