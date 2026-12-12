@@ -40,7 +40,9 @@ Stages 2 and 3 can proceed together after stage 1. The geometric work can also s
 
 ## First Lean work package
 
-Proposed module `Curvy/SpectralTests.lean`. Reuse [CompactPrimeTests](../Curvy/CompactPrimeTests.lean), [LocalDilation](../Curvy/LocalDilation.lean) and [PacketPrimeTrace](../Curvy/PacketPrimeTrace.lean).
+[Stage 1 is implemented and stage 2 is partial](spectral-tests.md). The remaining analytic steps include the digamma growth bound in Lean and the contour shift.
+
+Module `Curvy/SpectralTests.lean`. Reuse [CompactPrimeTests](../Curvy/CompactPrimeTests.lean), [LocalDilation](../Curvy/LocalDilation.lean) and [PacketPrimeTrace](../Curvy/PacketPrimeTrace.lean).
 
 1. Define the two-sided arithmetic term at $n\ge2$ as $-\Lambda(n)(g(\log n)+g(-\log n))/\sqrt n$. Prove equality with `primeTestTerm` for even tests. This uses both orientations exactly once.
 2. Reindex by $n=p^m$ using the existing injectivity and range results. Prove the symmetric version of finite support stabilization for $\operatorname{supp}g\subset[-R,R]$, with cutoff $\lfloor e^R\rfloor$.

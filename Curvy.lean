@@ -1,6 +1,7 @@
 module
 
 public import Curvy.AbsorbingDescent
+public import Curvy.ArchimedeanFactor
 public import Curvy.ArithmeticSpecialization
 public import Curvy.BranchObstruction
 public import Curvy.BranchPeriodicity
@@ -50,6 +51,8 @@ public import Curvy.RootTowerShells
 public import Curvy.RootTowerTrace
 public import Curvy.Scattering
 public import Curvy.SectorCutoffs
+public import Curvy.SpectralTests
+public import Curvy.SpectralTransform
 public import Curvy.TimeCircleTrace
 public import Curvy.TwoLabelComplex
 public import Curvy.ZeroMultiplicity

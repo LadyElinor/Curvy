@@ -25,7 +25,10 @@ shows how the finite cancellations depend on cutoffs and supports. The
 orbitwise trace and recovers the forward logarithmic derivative of zeta.
 
 The [spectral roadmap](docs/spectral-roadmap.md) sets out the explicit formula,
-first Lean targets, comparison tests and conditions for a spectral realization.
+comparison tests and conditions for a spectral realization.
+[Signed returns and the real place](docs/spectral-tests.md) covers the four
+verified prime windows, both pole residues and the growth estimate still
+needed in Lean for absolute convergence.
 
 ## Lean theorems
 
@@ -345,7 +348,7 @@ Lake manifest. From the repository root, fetch the precompiled dependencies
 and build the proofs.
 
 ```sh
-lake exe cache get Mathlib.Analysis.Complex.Basic Mathlib.Data.Nat.Prime.Infinite Mathlib.NumberTheory.EulerProduct.DirichletLSeries Mathlib.NumberTheory.LSeries.ZetaZeros Mathlib.NumberTheory.Chebyshev Mathlib.Data.Nat.Prime.Int Mathlib.NumberTheory.Padics.PadicNumbers Mathlib.LinearAlgebra.Matrix.Trace Mathlib.MeasureTheory.Measure.Haar.Basic Mathlib.NumberTheory.Padics.ProperSpace Mathlib.Analysis.Analytic.Order Mathlib.Topology.Algebra.Support Mathlib.Topology.Homotopy.Basic Mathlib.MeasureTheory.Measure.Lebesgue.Basic Mathlib.Algebra.Polynomial.Derivative Mathlib.LinearAlgebra.Matrix.Determinant.Basic Mathlib.Algebra.QuadraticAlgebra.Basic Mathlib.RingTheory.Trace.Defs Mathlib.MeasureTheory.Integral.Bochner.Set Mathlib.LinearAlgebra.Trace Mathlib.LinearAlgebra.Quotient.Basic Mathlib.Data.Nat.Factorization.Basic Mathlib.GroupTheory.OrderOfElement Mathlib.Order.Filter.Germ.Basic Mathlib.Data.Set.Card Mathlib.Order.Interval.Finset.Nat Mathlib.Topology.Constructions Mathlib.Algebra.BigOperators.Group.Finset.Piecewise Mathlib.Data.ZMod.Basic Mathlib.Data.ZMod.Units Mathlib.Topology.LocallyConstant.Algebra Mathlib.Analysis.Fourier.PoissonSummation Mathlib.Analysis.PSeries Mathlib.NumberTheory.LSeries.Dirichlet Mathlib.NumberTheory.LSeries.Injectivity
+lake exe cache get Mathlib.Analysis.SpecialFunctions.Gamma.Digamma Mathlib.Analysis.Complex.Basic Mathlib.Data.Nat.Prime.Infinite Mathlib.NumberTheory.EulerProduct.DirichletLSeries Mathlib.NumberTheory.LSeries.ZetaZeros Mathlib.NumberTheory.Chebyshev Mathlib.Data.Nat.Prime.Int Mathlib.NumberTheory.Padics.PadicNumbers Mathlib.LinearAlgebra.Matrix.Trace Mathlib.MeasureTheory.Measure.Haar.Basic Mathlib.NumberTheory.Padics.ProperSpace Mathlib.Analysis.Analytic.Order Mathlib.Topology.Algebra.Support Mathlib.Topology.Homotopy.Basic Mathlib.MeasureTheory.Measure.Lebesgue.Basic Mathlib.Algebra.Polynomial.Derivative Mathlib.LinearAlgebra.Matrix.Determinant.Basic Mathlib.Algebra.QuadraticAlgebra.Basic Mathlib.RingTheory.Trace.Defs Mathlib.MeasureTheory.Integral.Bochner.Set Mathlib.LinearAlgebra.Trace Mathlib.LinearAlgebra.Quotient.Basic Mathlib.Data.Nat.Factorization.Basic Mathlib.GroupTheory.OrderOfElement Mathlib.Order.Filter.Germ.Basic Mathlib.Data.Set.Card Mathlib.Order.Interval.Finset.Nat Mathlib.Topology.Constructions Mathlib.Algebra.BigOperators.Group.Finset.Piecewise Mathlib.Data.ZMod.Basic Mathlib.Data.ZMod.Units Mathlib.Topology.LocallyConstant.Algebra Mathlib.Analysis.Fourier.PoissonSummation Mathlib.Analysis.PSeries Mathlib.NumberTheory.LSeries.Dirichlet Mathlib.NumberTheory.LSeries.Injectivity
 lake build
 ```
 
@@ -359,6 +362,7 @@ for file in Curvy/*.lean; do
   lake env leanchecker "Curvy.$name"
 done
 lake env lean scripts/audit_packet_trace.lean
+lake env lean scripts/audit_spectral_tests.lean
 lake env lean scripts/audit_cohomology.lean
 python3 scripts/check_cohomology.py
 lake env lean scripts/audit_specialization.lean
