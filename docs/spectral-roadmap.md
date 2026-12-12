@@ -1,6 +1,6 @@
 # Roadmap for the spectral side
 
-**Stages 1–4 are proved for the test class below.** [The contour comparison](contour-comparison.md) establishes the classical formula with multiplicities. Stage 5 now has a [verified algebraic candidate](theta-trace.md) built without a zero list. Its lattice relation equals twice the entire xi function. The construction of that relation from the local packets remains open.
+**Stages 1–4 are proved for the test class below.** [The contour comparison](contour-comparison.md) establishes the classical formula with multiplicities. Stage 5 now has a [verified algebraic candidate](theta-trace.md) built without a zero list. Its lattice relation equals twice the entire xi function. The [exterior complex](exterior-complex.md) derives this relation from local determinants and a Gaussian. The choice of real-place input matters.
 
 The [primitive packet calculation](primitive-packet-trace.md) gives mass $\log p$ at each positive repetition. Its Laplace transform is $-\zeta'/\zeta$ for $\Re s>1$. Within this return model, agreement on a real tail forces every forward multiplier to equal one. This fixes the arithmetic input. Several choices of transverse measure still agree on time tests, and the inverse returns and real place need their own geometric derivations.
 
@@ -40,7 +40,9 @@ This is the classical [Guinand–Weil explicit formula, equations 1–3](https:/
 
 [GeometryTrace](../Curvy/GeometryTrace.lean) proves the identity for every real smooth compact test, including asymmetric tests. The four windows and joint exhaustion check pass. The spectrum and multiplicities are algebraic. No topology or Hilbert completion is assumed.
 
-Construct a coefficient complex pairing the direct system of observables with the inverse system of duals. Check the pairing under refinement and test exactness or cancellation away from returns. The [reverse obstruction](../Curvy/ResidueTransfer.lean) rules out reusing the forward lift in both directions. Seek a map from the combined local data to the theta quotient and justify the half-density, sign and Gaussian ratio intrinsically. Equality of trace distributions alone supplies no such map.
+The [exterior complex](exterior-complex.md) implements the two orientations using dual refinement maps. Analytic continuation of either exterior determinant product with its Gaussian factor yields the same degree-one quotient. The first projection also recovers the two boundary characters. The common comparison uses the reciprocal determinant convention and the centered half-density.
+
+**Next objective.** Characterize the real-place input by a local condition that can be checked before comparing spectra. The [symmetric multiplier test](../Curvy/ExteriorControl.lean) preserves the central phase, reflection and endpoint normalizations while adding a spectral point at 2. Any proposed uniqueness criterion must explain why it excludes this example. Test a normalized local Gaussian differential equation and derive its normalization from the proposed real-place dynamics. A geometric construction of the local coefficients and positivity remain open.
 
 ## First Lean work package
 

@@ -2,7 +2,7 @@
 
 [GeometryTrace](../Curvy/GeometryTrace.lean) compares two distributions for **every real smooth compactly supported time test** $g$. The global construction starts from a lattice heat sum. The local construction starts from residue rings, a Gaussian and two boundary characters. Neither definition takes a zero list as input.
 
-The proof identifies the global defining relation with twice Riemann's $\xi$ and uses the [contour comparison](contour-comparison.md). This is an algebraic realization of the known formula. Deriving that relation from a cohomology theory on the prime packets remains open.
+The proof identifies the global defining relation with twice Riemann's $\xi$ and uses the [contour comparison](contour-comparison.md). This is an algebraic realization of the known formula. The [exterior complex](exterior-complex.md) derives that relation from the finite determinant products and a Gaussian under entire continuation.
 
 ## What is being traced?
 
@@ -67,6 +67,6 @@ Integrate this density against $h(u)\,du/(2\pi)$, where $h(u)=\int e^{iut}g(t)\,
 | `trace_windows` | After subtracting those terms, even tests normalized at the four roadmap windows give $0,-\sqrt2\log2,-\log2,0$. |
 | `reverse_obstruction` | Forward inflation cannot also serve as the reverse intertwiner. |
 
-There are no inter-prime coefficient maps in this direct sum of local contributions. The next geometric question is whether a single complex pairing functions with their duals yields both the local maps and the theta relation, with the sign and normalization forced. Positivity and a self-adjoint realization remain open.
+There are no inter-prime coefficient maps in this direct sum of local contributions. The [exterior complex](exterior-complex.md) combines their determinants and pairs the two orientations by reflection. The geometric origin of the input factors remains open. Positivity and a self-adjoint realization remain open.
 
 Run `lake build` and `lake env lean scripts/audit_geometry.lean`. The [README](../README.md) gives the separate kernel replay commands.

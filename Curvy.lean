@@ -23,6 +23,13 @@ public import Curvy.DiskEstimate
 public import Curvy.DyadicCylinder
 public import Curvy.DyadicResidues
 public import Curvy.EdgeEstimate
+public import Curvy.ExteriorBoundary
+public import Curvy.ExteriorCohomology
+public import Curvy.ExteriorComplex
+public import Curvy.ExteriorContinuation
+public import Curvy.ExteriorControl
+public import Curvy.ExteriorReturns
+public import Curvy.ExteriorTrace
 public import Curvy.FiniteContour
 public import Curvy.FrobeniusWitness
 public import Curvy.GammaVertical
@@ -56,6 +63,7 @@ public import Curvy.RectangleResidues
 public import Curvy.RelativeComplex
 public import Curvy.ResidualCompletion
 public import Curvy.ResidualPeriods
+public import Curvy.ResiduePencil
 public import Curvy.ResidueTransfer
 public import Curvy.ReturnComparison
 public import Curvy.ReversibleQuotient
