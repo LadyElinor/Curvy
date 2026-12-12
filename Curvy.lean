@@ -1,14 +1,18 @@
 module
 
+public import Curvy.AbsorbingDescent
 public import Curvy.ArithmeticSpecialization
 public import Curvy.BranchObstruction
 public import Curvy.BranchPeriodicity
 public import Curvy.BranchSupport
 public import Curvy.BranchWeights
+public import Curvy.CoefficientComparison
 public import Curvy.CohomologySupport
 public import Curvy.CohomologyTrace
 public import Curvy.CompactPrimeTests
+public import Curvy.CongruenceTime
 public import Curvy.CountingLaw
+public import Curvy.CoveredFiltration
 public import Curvy.DensityComparison
 public import Curvy.DiagonalBoundary
 public import Curvy.DyadicCylinder
@@ -26,11 +30,17 @@ public import Curvy.LocalDilation
 public import Curvy.OddCohomology
 public import Curvy.OddDescent
 public import Curvy.PacketAveraging
+public import Curvy.PacketPrimeTrace
+public import Curvy.PacketTopology
 public import Curvy.PinchedObservations
+public import Curvy.PrimitiveAverage
+public import Curvy.PrimitivePacketTrace
 public import Curvy.RadicalAverage
 public import Curvy.RamifiedRoot
 public import Curvy.RealReturn
 public import Curvy.RelativeComplex
+public import Curvy.ResidualCompletion
+public import Curvy.ResidualPeriods
 public import Curvy.ReturnComparison
 public import Curvy.ReversibleQuotient
 public import Curvy.RootTowerCoefficients
@@ -40,6 +50,7 @@ public import Curvy.RootTowerShells
 public import Curvy.RootTowerTrace
 public import Curvy.Scattering
 public import Curvy.SectorCutoffs
+public import Curvy.TimeCircleTrace
 public import Curvy.TwoLabelComplex
 public import Curvy.ZeroMultiplicity
 public import Mathlib.Analysis.Complex.Basic

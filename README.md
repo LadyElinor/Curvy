@@ -20,8 +20,9 @@ The additional modules test the algebraic consequences of specific trace models.
 
 The [specialization test](#arithmetic-specialization-at-2) found extra
 invariant classes at 2. The [higher cohomology calculation](#higher-cohomology-and-supports)
-shows that their apparent cancellation depends on the chosen cutoffs
-and support conditions.
+shows how the finite cancellations depend on cutoffs and supports. The
+[primitive packet trace](#primitive-packet-trace) gives a normalized
+orbitwise trace and recovers the forward logarithmic derivative of zeta.
 
 ## Lean theorems
 
@@ -315,6 +316,25 @@ invariance, but the derived invariants have additional degree-one
 classes even there. The [proof and verification record](docs/cohomology-verification.md)
 distinguishes the geometric arguments from the 33 Lean results.
 
+## Primitive packet trace
+
+On the primitive character presentation at a prime p, normalize the
+invariant measure on the orbit labels to have mass one. Translating in
+time on the circles and averaging their scalar traces puts mass log p
+at every signed integer multiple of log p. The result is independent of
+finite label resolution. On positive times the Laplace sum is exactly
+−ζ′(s)/ζ(s) for Re(s)>1. Even if each prime and repetition receives its
+own complex multiplier, agreement on a real tail forces all multipliers
+to equal one. [Packet trace and support comparison](docs/primitive-packet-trace.md)
+· [Lean forward identity and converse](Curvy/PacketPrimeTrace.lean)
+
+On the actual dyadic packet, the suspension subspace topology has only
+two open sets. Its ordinary sheaf cohomology gives trace one at every
+time, including between the orbit returns. The height increment under
+cubing prevents an odd-power-invariant normalized extension to all
+admissible locally constant coefficients. These facts locate the extra
+structure used by the orbitwise trace. [Verification record](docs/packet-trace-verification.md)
+
 ## Reproduce
 
 Use [elan](https://lean-lang.org/install/) with the checked-in toolchain and
@@ -322,7 +342,7 @@ Lake manifest. From the repository root, fetch the precompiled dependencies
 and build the proofs.
 
 ```sh
-lake exe cache get Mathlib.Analysis.Complex.Basic Mathlib.Data.Nat.Prime.Infinite Mathlib.NumberTheory.EulerProduct.DirichletLSeries Mathlib.NumberTheory.LSeries.ZetaZeros Mathlib.NumberTheory.Chebyshev Mathlib.Data.Nat.Prime.Int Mathlib.NumberTheory.Padics.PadicNumbers Mathlib.LinearAlgebra.Matrix.Trace Mathlib.MeasureTheory.Measure.Haar.Basic Mathlib.NumberTheory.Padics.ProperSpace Mathlib.Analysis.Analytic.Order Mathlib.Topology.Algebra.Support Mathlib.Topology.Homotopy.Basic Mathlib.MeasureTheory.Measure.Lebesgue.Basic Mathlib.Algebra.Polynomial.Derivative Mathlib.LinearAlgebra.Matrix.Determinant.Basic Mathlib.Algebra.QuadraticAlgebra.Basic Mathlib.RingTheory.Trace.Defs Mathlib.MeasureTheory.Integral.Bochner.Set Mathlib.LinearAlgebra.Trace Mathlib.LinearAlgebra.Quotient.Basic Mathlib.Data.Nat.Factorization.Basic Mathlib.GroupTheory.OrderOfElement Mathlib.Order.Filter.Germ.Basic Mathlib.Data.Set.Card Mathlib.Order.Interval.Finset.Nat Mathlib.Topology.Constructions Mathlib.Algebra.BigOperators.Group.Finset.Piecewise Mathlib.Data.ZMod.Basic
+lake exe cache get Mathlib.Analysis.Complex.Basic Mathlib.Data.Nat.Prime.Infinite Mathlib.NumberTheory.EulerProduct.DirichletLSeries Mathlib.NumberTheory.LSeries.ZetaZeros Mathlib.NumberTheory.Chebyshev Mathlib.Data.Nat.Prime.Int Mathlib.NumberTheory.Padics.PadicNumbers Mathlib.LinearAlgebra.Matrix.Trace Mathlib.MeasureTheory.Measure.Haar.Basic Mathlib.NumberTheory.Padics.ProperSpace Mathlib.Analysis.Analytic.Order Mathlib.Topology.Algebra.Support Mathlib.Topology.Homotopy.Basic Mathlib.MeasureTheory.Measure.Lebesgue.Basic Mathlib.Algebra.Polynomial.Derivative Mathlib.LinearAlgebra.Matrix.Determinant.Basic Mathlib.Algebra.QuadraticAlgebra.Basic Mathlib.RingTheory.Trace.Defs Mathlib.MeasureTheory.Integral.Bochner.Set Mathlib.LinearAlgebra.Trace Mathlib.LinearAlgebra.Quotient.Basic Mathlib.Data.Nat.Factorization.Basic Mathlib.GroupTheory.OrderOfElement Mathlib.Order.Filter.Germ.Basic Mathlib.Data.Set.Card Mathlib.Order.Interval.Finset.Nat Mathlib.Topology.Constructions Mathlib.Algebra.BigOperators.Group.Finset.Piecewise Mathlib.Data.ZMod.Basic Mathlib.Data.ZMod.Units Mathlib.Topology.LocallyConstant.Algebra Mathlib.Analysis.Fourier.PoissonSummation Mathlib.Analysis.PSeries Mathlib.NumberTheory.LSeries.Dirichlet Mathlib.NumberTheory.LSeries.Injectivity
 lake build
 ```
 
@@ -331,49 +351,11 @@ signal 11 on the expanded project. The individual module checks use
 separate processes. Run the following from the repository root.
 
 ```sh
-lake env leanchecker Curvy.ArithmeticWindows
-lake env leanchecker Curvy.CompactPrimeTests
-lake env leanchecker Curvy.DensityComparison
-lake env leanchecker Curvy.DyadicCylinder
-lake env leanchecker Curvy.DyadicResidues
-lake env leanchecker Curvy.ZeroMultiplicity
-lake env leanchecker Curvy.LocalDilation
-lake env leanchecker Curvy.KummerClasses
-lake env leanchecker Curvy.KummerReturn
-lake env leanchecker Curvy.PinchedObservations
-lake env leanchecker Curvy.RadicalAverage
-lake env leanchecker Curvy.RealReturn
-lake env leanchecker Curvy.RelativeComplex
-lake env leanchecker Curvy.RamifiedRoot
-lake env leanchecker Curvy.RootTowerCoefficients
-lake env leanchecker Curvy.RootTowerTrace
-lake env leanchecker Curvy.RootTowerOrbitTrace
-lake env leanchecker Curvy.RootTowerLimit
-lake env leanchecker Curvy.RootTowerShells
-lake env leanchecker Curvy.PacketAveraging
-lake env leanchecker Curvy.Scattering
-lake env leanchecker Curvy.TwoLabelComplex
-lake env leanchecker Curvy.IndependentKummerAlgebra
-lake env leanchecker Curvy.IndependentPhaseCounts
-lake env leanchecker Curvy.IndependentTowerTrace
-lake env leanchecker Curvy.IndependentTowerDescent
-lake env leanchecker Curvy.ArithmeticSpecialization
-lake env leanchecker Curvy.BranchObstruction
-lake env leanchecker Curvy.BranchPeriodicity
-lake env leanchecker Curvy.BranchSupport
-lake env leanchecker Curvy.BranchWeights
-lake env leanchecker Curvy.CountingLaw
-lake env leanchecker Curvy.OddDescent
-lake env leanchecker Curvy.ReturnComparison
-lake env leanchecker Curvy.ReversibleQuotient
-lake env leanchecker Curvy.CohomologySupport
-lake env leanchecker Curvy.CohomologyTrace
-lake env leanchecker Curvy.DiagonalBoundary
-lake env leanchecker Curvy.FrobeniusWitness
-lake env leanchecker Curvy.HeightBoundary
-lake env leanchecker Curvy.KoszulReduction
-lake env leanchecker Curvy.OddCohomology
-lake env leanchecker Curvy.SectorCutoffs
+for file in Curvy/*.lean; do
+  name=$(basename "$file" .lean)
+  lake env leanchecker "Curvy.$name"
+done
+lake env lean scripts/audit_packet_trace.lean
 lake env lean scripts/audit_cohomology.lean
 python3 scripts/check_cohomology.py
 lake env lean scripts/audit_specialization.lean
