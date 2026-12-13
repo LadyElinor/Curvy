@@ -76,6 +76,21 @@ $\limsup |A_m|^{1/m}\le\sqrt{1.07}$ unconditionally. Moving absolute
 values inside the same sum gives root limsup **two**. The remaining
 estimate is $\limsup |A_m|^{1/m}\le 1$.
 
+[Arithmetic relations and spectral positivity](docs/arithmetic-relations.md)
+follows the symbol of 3 and 5 through the dyadic quotients. It has order
+four in the inverse limit, yet doubling both phase digits kills the
+symbol assigned to them. For the primes 5 and 41, the third primes
+61 and 241 give identical pairwise quadratic signs and different
+splitting of the last square root.
+
+On $\mathbb Z_p^r$, Haar mass forces the energy-preserving forward
+amplitude $p^{mr/2}$. In rank one the adjoint acts by the existing
+transfer matrices on residue observables. On the graded zero spectrum
+the energy of the all-ones vector after one step is **at least** its
+initial energy on every whole height window. Proving the reverse
+inequality would prove RH. This test is equivalent to positivity of
+the trace matrices built from integer time differences.
+
 ## Lean theorems
 
 Import [Curvy](Curvy.lean) for all declarations below. Each theorem is in the `Curvy` namespace.
@@ -399,7 +414,8 @@ python3 scripts/verify.py
 ```
 
 [verify.py](scripts/verify.py) stops at the first failure. It runs the
-cohomology, independent-tower, Möbius and specialization controls, checks that
+arithmetic geometry, cohomology, independent-tower, Möbius and
+specialization controls, checks that
 each refuses optimized Python, builds Curvy, runs the
 [project-wide axiom audit](scripts/audit_all.lean) and checks each
 topic report in `scripts/audit_*.lean`.

@@ -19,6 +19,12 @@ These equivalences take no external proof as an axiom. Applying them in the forw
 
 [Return growth and Möbius cancellation](return-growth.md) replaces uniform boundedness by subexponential growth on arbitrarily late blocks. A separate finite arithmetic criterion uses one real sum per order and quantifies how its growth bounds each window. The unconditional estimate still allows a base above one.
 
+## A single vector at time one
+
+On each whole height window, [WindowEnergy](../Curvy/WindowEnergy.lean) identifies the energy of the evolved unit with $E_N=\sum d_\rho |e^{\rho-1/2}|^2$. Its initial value is the total multiplicity $M_N$. Reflection expresses $2(E_N-M_N)$ as a sum of squares. The excess is nonnegative and nondecreasing. An arbitrarily small absolute excess along arbitrarily large cutoffs is equivalent to RH.
+
+[LayerEnergy](../Curvy/LayerEnergy.lean) proves that the one-step upper bound $E_N\le M_N$ is equivalent, window by window, to isometry of the graded flow for all vectors and real times. [TracePositivity](../Curvy/TracePositivity.lean) gives an equivalent criterion using only the aggregate traces. [The proof guide](arithmetic-relations.md#4-one-step-on-whole-spectral-windows) explains the two-time test and why the upper bound remains open.
+
 ## Positive weights versus invariance
 
 [SpectralEnergy](../Curvy/SpectralEnergy.lean) constructs the algebra character $\chi_z([f])=f(z)$ and the finite-window energy
