@@ -13,6 +13,10 @@ For the converse, one must account for zeros outside the strip because Mathlib q
 
 These equivalences take no external proof as an axiom. Applying them in the forward direction requires a proof of the proposition `RiemannHypothesis`.
 
+## Whole height windows at integer times
+
+[WindowTrace](../Curvy/WindowTrace.lean) gives a second test using the sum of graded traces at every positive integer time. For each integer height cutoff, one constant must bound the magnitude of that sum over all those times. The [finite-window argument](return-rigidity.md#application-to-the-zeta-spectrum) proves equivalence with RH without needing individual zero measurements or a uniform bound across cutoffs. The proof uses positivity of the multiplicities when sampled exponentials coincide.
+
 ## Positive weights versus invariance
 
 [SpectralEnergy](../Curvy/SpectralEnergy.lean) constructs the algebra character $\chi_z([f])=f(z)$ and the finite-window energy

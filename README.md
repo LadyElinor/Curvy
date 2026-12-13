@@ -59,6 +59,15 @@ quotient requires, and follows from, RH together with simplicity of the
 nontrivial zeros. These are equivalences. Curvy assumes neither statement
 as an axiom.
 
+[Finite returns and spectral bounds](docs/return-rigidity.md) gives a
+sample count for comparing two finite traces. For the normalized inverse
+tower matrices, a matching finite expansion must have net weight one at
+$2^{-r}$ for $r$ independent coordinates. Unit weights give multiplicity
+one there. The [height-window criterion](Curvy/WindowTrace.lean) proves
+that RH is equivalent to boundedness of the **sum** of graded traces in
+each fixed height window over all positive integer times. An independent
+proof of those bounds remains open in this project.
+
 ## Lean theorems
 
 Import [Curvy](Curvy.lean) for all declarations below. Each theorem is in the `Curvy` namespace.

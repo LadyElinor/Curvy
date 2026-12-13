@@ -68,6 +68,7 @@ public import Curvy.ResidualPeriods
 public import Curvy.ResiduePencil
 public import Curvy.ResidueTransfer
 public import Curvy.ReturnComparison
+public import Curvy.ReturnRigidity
 public import Curvy.ReversibleQuotient
 public import Curvy.RiemannBridge
 public import Curvy.RootTowerCoefficients
@@ -78,6 +79,7 @@ public import Curvy.RootTowerTrace
 public import Curvy.Scattering
 public import Curvy.SectorCutoffs
 public import Curvy.SpectralEnergy
+public import Curvy.SpectralSupport
 public import Curvy.SpectralTests
 public import Curvy.SpectralTransform
 public import Curvy.StripDecay
@@ -85,9 +87,11 @@ public import Curvy.ThetaLayers
 public import Curvy.ThetaSpace
 public import Curvy.ThetaTrace
 public import Curvy.TimeCircleTrace
+public import Curvy.TowerSpectrum
 public import Curvy.TraceSymmetry
 public import Curvy.TwoLabelComplex
 public import Curvy.VerticalComparison
+public import Curvy.WindowTrace
 public import Curvy.ZeroMultiplicity
 public import Curvy.ZeroTail
 public import Curvy.ZetaGrowth
