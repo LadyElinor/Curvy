@@ -6,7 +6,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-CONTROLS = ("cohomology", "independent_towers", "specialization")
+CONTROLS = ("cohomology", "independent_towers", "moebius", "specialization")
 ROOT_REPLAY = """import LeanChecker
 #eval do Lean.initSearchPath (← Lean.findSysroot); replayFromImports `Curvy
 """

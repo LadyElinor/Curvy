@@ -68,6 +68,14 @@ that RH is equivalent to boundedness of the **sum** of graded traces in
 each fixed height window over all positive integer times. An independent
 proof of those bounds remains open in this project.
 
+[Return growth and Möbius cancellation](docs/return-growth.md) gives the
+exact exponential rate in every nonempty window. It also reduces RH to
+one sequence of finite real sums $A_m$ computed without a list of zeros.
+Lean proves
+$\limsup |A_m|^{1/m}\le\sqrt{1.07}$ unconditionally. Moving absolute
+values inside the same sum gives root limsup **two**. The remaining
+estimate is $\limsup |A_m|^{1/m}\le 1$.
+
 ## Lean theorems
 
 Import [Curvy](Curvy.lean) for all declarations below. Each theorem is in the `Curvy` namespace.
@@ -391,7 +399,7 @@ python3 scripts/verify.py
 ```
 
 [verify.py](scripts/verify.py) stops at the first failure. It runs the
-cohomology, independent-tower and specialization controls, checks that
+cohomology, independent-tower, Möbius and specialization controls, checks that
 each refuses optimized Python, builds Curvy, runs the
 [project-wide axiom audit](scripts/audit_all.lean) and checks each
 topic report in `scripts/audit_*.lean`.

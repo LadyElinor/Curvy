@@ -66,6 +66,8 @@ Under RH one can use the total multiplicity in each window. Conversely, differen
 
 This [RH criterion](rh-bridge.md) permits a different constant at every height. It requires a bound for arbitrarily large times at each fixed height. The tower calculation does not supply that bound. A further argument would have to control these same aggregate sums independently.
 
+[Return growth and Möbius cancellation](return-growth.md) computes the exact root limsup, proves that arbitrarily late blocks suffice and gives a finite arithmetic formulation of the missing bound.
+
 ## Check the results
 
 Run `python3 scripts/verify.py` at the repository root. The suite includes the [axiom report](../scripts/audit_return_rigidity.lean). For separate kernel replay of the four modules after the build, run

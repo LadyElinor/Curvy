@@ -1,5 +1,6 @@
 module
 
+public import Curvy.AbsoluteMoebius
 public import Curvy.AbsorbingDescent
 public import Curvy.ArchimedeanFactor
 public import Curvy.ArithmeticSpecialization
@@ -19,6 +20,7 @@ public import Curvy.CoveredFiltration
 public import Curvy.DensityComparison
 public import Curvy.DiagonalBoundary
 public import Curvy.DigammaGrowth
+public import Curvy.DiskContinuation
 public import Curvy.DiskEstimate
 public import Curvy.DyadicCylinder
 public import Curvy.DyadicResidues
@@ -32,6 +34,7 @@ public import Curvy.ExteriorControl
 public import Curvy.ExteriorReturns
 public import Curvy.ExteriorTrace
 public import Curvy.FiniteContour
+public import Curvy.FiniteMoebius
 public import Curvy.FrobeniusWitness
 public import Curvy.GammaVertical
 public import Curvy.GaussianPhase
@@ -47,6 +50,8 @@ public import Curvy.KoszulReduction
 public import Curvy.KummerClasses
 public import Curvy.KummerReturn
 public import Curvy.LocalDilation
+public import Curvy.MoebiusDisk
+public import Curvy.MoebiusRecurrence
 public import Curvy.OddCohomology
 public import Curvy.OddDescent
 public import Curvy.PacketAveraging
@@ -68,6 +73,7 @@ public import Curvy.ResidualPeriods
 public import Curvy.ResiduePencil
 public import Curvy.ResidueTransfer
 public import Curvy.ReturnComparison
+public import Curvy.ReturnGrowth
 public import Curvy.ReturnRigidity
 public import Curvy.ReversibleQuotient
 public import Curvy.RiemannBridge
@@ -83,6 +89,7 @@ public import Curvy.SpectralSupport
 public import Curvy.SpectralTests
 public import Curvy.SpectralTransform
 public import Curvy.StripDecay
+public import Curvy.ThetaHeight
 public import Curvy.ThetaLayers
 public import Curvy.ThetaSpace
 public import Curvy.ThetaTrace
@@ -91,6 +98,7 @@ public import Curvy.TowerSpectrum
 public import Curvy.TraceSymmetry
 public import Curvy.TwoLabelComplex
 public import Curvy.VerticalComparison
+public import Curvy.WindowGrowth
 public import Curvy.WindowTrace
 public import Curvy.ZeroMultiplicity
 public import Curvy.ZeroTail

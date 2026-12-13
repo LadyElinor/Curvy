@@ -47,36 +47,55 @@ private theorem weight_re (r : ℝ) {x : ℝ} (hx : 0 < x) :
   rw [weight, he, smul_eq_mul, ← ofReal_one, ← ofReal_sub, ← ofReal_cpow hx.le,
     ← ofReal_mul, ofReal_re, norm_real, Real.norm_of_nonneg (by positivity)]
 
-theorem strip {s : ℂ} {R : ℝ} (hl : 1 - R ≤ s.re) (hu : s.re ≤ R) :
-    ‖completedRiemannZeta₀ s‖ ≤ 2 * ‖completedRiemannZeta₀ R‖ := by
+private theorem paired_powers {x a b u v : ℝ} (hx : 0 < x)
+    (hu : u ≤ b) (hv : v ≤ b) (he : u + v = a + b) :
+    x^u + x^v ≤ x^a + x^b := by
+  have h : 0 ≤ (x^b - x^u) * (x^b - x^v) := by
+    rcases le_total x 1 with hx' | hx'
+    · exact mul_nonneg_of_nonpos_of_nonpos
+        (sub_nonpos.mpr (Real.rpow_le_rpow_of_exponent_ge hx hx' hu))
+        (sub_nonpos.mpr (Real.rpow_le_rpow_of_exponent_ge hx hx' hv))
+    exact mul_nonneg (sub_nonneg.mpr (Real.rpow_le_rpow_of_exponent_le hx' hu))
+      (sub_nonneg.mpr (Real.rpow_le_rpow_of_exponent_le hx' hv))
+  have hp : x^u * x^v = x^a * x^b := by rw [← Real.rpow_add hx, he, Real.rpow_add hx]
+  apply le_of_mul_le_mul_right _ (Real.rpow_pos_of_pos hx b)
+  linarith
+
+/-- Pair the Mellin integrands for s and 1-s before taking the norm.
+Their combined mass is bounded by the two real endpoints, which have
+equal integrals by reflection. -/
+theorem strip_sharp {s : ℂ} {R : ℝ} (hl : 1 - R ≤ s.re) (hu : s.re ≤ R) :
+    ‖completedRiemannZeta₀ s‖ ≤ ‖completedRiemannZeta₀ R‖ := by
   let a := (1 - R) / 2
   let b := R / 2
-  have h : ‖P.Λ₀ (s/2)‖ ≤ (P.Λ₀ a).re + (P.Λ₀ b).re := by
+  have h : ‖P.Λ₀ (s/2) + P.Λ₀ ((1-s)/2)‖ ≤ (P.Λ₀ a).re + (P.Λ₀ b).re := by
     have he (r : ℝ) : (P.Λ₀ r).re = ∫ x in Ioi (0 : ℝ), RCLike.re (weight r x) :=
       (integral_re (weight_int r)).symm
-    rw [he, he, ← integral_add (weight_int a).re (weight_int b).re]
+    have hi (z : ℂ) : P.Λ₀ z = ∫ x in Ioi (0 : ℝ), weight z x := rfl
+    rw [he, he, ← integral_add (weight_int a).re (weight_int b).re,
+      hi, hi, ← integral_add (weight_int _) (weight_int _)]
     apply norm_integral_le_of_norm_le ((weight_int a).re.add (weight_int b).re)
     filter_upwards [ae_restrict_mem measurableSet_Ioi] with x hx
     change 0 < x at hx
-    change ‖weight (s / 2) x‖ ≤ (weight a x).re + (weight b x).re
+    change ‖weight (s / 2) x + weight ((1-s)/2) x‖ ≤ (weight a x).re + (weight b x).re
+    apply (norm_add_le _ _).trans
     rw [weight_re a hx, weight_re b hx]
     simp only [weight, norm_smul, norm_cpow_eq_rpow_re_of_pos hx, sub_re, one_re, ofReal_re]
-    rcases le_total x 1 with ht | ht
-    · apply le_add_of_le_of_nonneg _ (by positivity)
-      apply mul_le_mul_of_nonneg_right _ (norm_nonneg _)
-      apply Real.rpow_le_rpow_of_exponent_ge hx ht
-      simp [a]; linarith
-    · apply le_add_of_nonneg_of_le (by positivity)
-      apply mul_le_mul_of_nonneg_right _ (norm_nonneg _)
-      apply Real.rpow_le_rpow_of_exponent_le ht
-      simp [b]; linarith
+    rw [← add_mul, ← add_mul]
+    apply mul_le_mul_of_nonneg_right _ (norm_nonneg _)
+    apply paired_powers hx <;> simp [a, b] <;> linarith
   have he (z : ℂ) : P.Λ₀ (z / 2) = completedRiemannZeta₀ z * 2 :=
     (div_mul_cancel₀ _ (by norm_num : (2 : ℂ) ≠ 0)).symm
   unfold a b at h
   rw [ofReal_div, ofReal_sub, ofReal_one, ofReal_ofNat, ofReal_div, ofReal_ofNat,
-    he, he, he, completedRiemannZeta₀_one_sub, norm_mul] at h
+    he, he, he, he, completedRiemannZeta₀_one_sub, completedRiemannZeta₀_one_sub,
+    ← two_mul, norm_mul, norm_mul] at h
   simp at h
   linarith [re_le_norm (completedRiemannZeta₀ R)]
+
+theorem strip {s : ℂ} {R : ℝ} (hl : 1 - R ≤ s.re) (hu : s.re ≤ R) :
+    ‖completedRiemannZeta₀ s‖ ≤ 2 * ‖completedRiemannZeta₀ R‖ :=
+  (strip_sharp hl hu).trans (le_mul_of_one_le_left (norm_nonneg _) (by norm_num))
 
 def seriesBound := ∑' n : ℕ, 1 / (n : ℝ) ^ 2
 

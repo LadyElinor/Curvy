@@ -17,6 +17,8 @@ These equivalences take no external proof as an axiom. Applying them in the forw
 
 [WindowTrace](../Curvy/WindowTrace.lean) gives a second test using the sum of graded traces at every positive integer time. For each integer height cutoff, one constant must bound the magnitude of that sum over all those times. The [finite-window argument](return-rigidity.md#application-to-the-zeta-spectrum) proves equivalence with RH without needing individual zero measurements or a uniform bound across cutoffs. The proof uses positivity of the multiplicities when sampled exponentials coincide.
 
+[Return growth and Möbius cancellation](return-growth.md) replaces uniform boundedness by subexponential growth on arbitrarily late blocks. A separate finite arithmetic criterion uses one real sum per order and quantifies how its growth bounds each window. The unconditional estimate still allows a base above one.
+
 ## Positive weights versus invariance
 
 [SpectralEnergy](../Curvy/SpectralEnergy.lean) constructs the algebra character $\chi_z([f])=f(z)$ and the finite-window energy
