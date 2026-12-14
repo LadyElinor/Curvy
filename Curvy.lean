@@ -78,6 +78,9 @@ public import Curvy.ResidualCompletion
 public import Curvy.ResidualPeriods
 public import Curvy.ResiduePencil
 public import Curvy.ResidueTransfer
+public import Curvy.ReturnClasses.Pencils
+public import Curvy.ReturnClasses.Projection
+public import Curvy.ReturnClasses.Repeated
 public import Curvy.ReturnComparison
 public import Curvy.ReturnGrowth
 public import Curvy.ReturnRigidity

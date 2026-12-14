@@ -107,6 +107,18 @@ feasibility. For the inputs $(1,31,3)$, letting the inner multipliers
 differ lowers the optimal end-to-end gap from $98/3$ to $2/3$.
 Run `python3 scripts/companion_search.py 1 31 3` to see both witnesses.
 
+[Additive classes and mixed return traces](docs/return-classes.md) uses
+the same finite matrices for a second test. The ordinary tensor trace
+determines $D=\operatorname{rad}(abc)$ at the specified depths. Pairing
+the return with its transpose gives $abc/D$. With two input translations
+the pairing tests companion reuse, including across four relations.
+The separate exterior determinants forget these translations.
+
+For $(1,2^n-1,1)$ with $n\ge1$, every positive compatible assignment
+forces $z-x\ge2^{n-1}$ even at independent levels. Equal labels here
+occupy different positions. The six-distinct-label case with independent
+levels remains open.
+
 ## Lean theorems
 
 Import [Curvy](Curvy.lean) for all declarations below. Each theorem is in the `Curvy` namespace.
@@ -431,7 +443,7 @@ python3 scripts/verify.py
 
 [verify.py](scripts/verify.py) stops at the first failure. It runs the
 arithmetic geometry, cohomology, companion, gluing, independent-tower,
-Möbius and specialization controls, checks that each refuses optimized
+Möbius, return-class and specialization controls, checks that each refuses optimized
 Python, builds Curvy, runs the
 [project-wide axiom audit](scripts/audit_all.lean) and checks each
 topic report in `scripts/audit_*.lean`.

@@ -84,6 +84,10 @@ This example separates two claims. The specified Gaussian and determinant produc
 
 The construction combines local complexes through their reciprocal determinants. The choice of determinant convention, centered weight and real-place input remains explicit. Constructing a geometric coefficient theory that selects them, or a positive Hilbert realization, remains open. No claim about RH follows.
 
+## Do the two determinants retain relative residue positions?
+
+[Marked residue returns](return-classes.md) translate the inputs of the forward and reflected matrices independently. Both determinants and the resulting section equations are unchanged. At positive residual depth the trace of the product of the two operator parts distinguishes markings that the separate determinants cannot distinguish. This additional pairing tests a finite additive constraint. Passing to the exterior sections loses it.
+
 ## Reproduce
 
 Run `lake build` and `lake env lean scripts/audit_exterior.lean`. The [README](../README.md) lists separate kernel replays. All declarations are under `Curvy.Descent`.

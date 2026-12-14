@@ -125,6 +125,12 @@ $$
 
 One can always attain $r=2BEF$ by taking $k=EF$ and $\ell=F(Q-2)$. Thus the least possible span is at least two, and it equals two **if and only if** $b,b+3,b+4$ are all squarefree. In that case the least shared level is $2b$. This is a criterion for each $n$. No claim about infinitely many squarefree cases is needed.
 
+## Repeated labels at independent levels
+
+The [mixed return calculation](return-classes.md) gives a single tensor trace that tests all four reuse conditions. For $(1,2^n-1,1)$, the two middle sums are $2^n$. Their shared return forces $2^{n-1}\mid z-x$. Positive orientation then gives $z-x>\sqrt{\Delta/8}$ for every compatible choice of levels. The endpoint coordinates belong to distinct positions.
+
+For unequal endpoints, the shared congruences alone allow a positive normalized gap below one. The other compatibility conditions still have to hold. This leaves the question for six distinct labels and arbitrary independent levels open.
+
 ## Verification and scope
 
 Run `python3 scripts/verify.py` after the [standard setup](../README.md#reproduce). See the [theorem report](../scripts/audit_gluing.lean) and [integer checks](../scripts/check_gluing.py). The enumeration includes both orders of the two end positions and allows repeated values.
