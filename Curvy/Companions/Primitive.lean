@@ -2,7 +2,6 @@ module
 
 public import Curvy.Companions.Reuse
 public import Curvy.Companions.Sieve
-public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 
 /-!
 # Primitive representatives at the exact determinant
@@ -106,36 +105,13 @@ open Finset
 fixed positive power of D, up to a uniform constant depending on the exponent. -/
 theorem shift_bound (ε : ℝ) (hε : 0 < ε) :
     ∃ C : ℝ, 0 < C ∧ ∀ u : Triple, (CompanionSieve.length u.M:ℝ) ≤ C * (u.D:ℝ)^ε := by
-  obtain ⟨B,hB⟩ := exists_nat_gt ((4:ℝ)^ε⁻¹)
-  refine ⟨(4:ℝ)^B,by positivity,fun u => ?_⟩
-  let s := u.N.primeFactors
+  obtain ⟨C,hC,h⟩ := support_bound 4 (by norm_num) ε hε
+  refine ⟨C,hC,fun u => ?_⟩
   have div : u.M ∣ u.N := ⟨u.D, by rw [mul_comm,u.factor]⟩
-  have hsub : u.M.primeFactors ⊆ s := Nat.primeFactors_mono div u.hN.ne'
-  have small : (s.filter (· < B)).card ≤ B := by
-    apply le_trans (b := (range B).card) _ (by simp)
-    exact card_le_card fun i h => mem_range.mpr (mem_filter.mp h).2
-  have loc (p : ℕ) (hp : p ∈ s) :
-      (4:ℝ) ≤ (if p < B then (4:ℝ) else 1) * (p:ℝ)^ε := by
-    split
-    · exact le_mul_of_one_le_right (by norm_num) (Real.one_le_rpow
-        (by exact_mod_cast (Nat.prime_of_mem_primeFactors hp).pos) hε.le)
-    · rw [one_mul]
-      have hb : (4:ℝ)^ε⁻¹ ≤ (p:ℝ) :=
-        hB.le.trans (by exact_mod_cast (show B ≤ p by omega))
-      exact (Real.rpow_inv_le_iff_of_pos (by norm_num) (by positivity) hε).mp hb
-  calc
-    _ ≤ (4:ℝ)^s.card := by
-      unfold CompanionSieve.length
-      push_cast
-      exact pow_le_pow_right₀ (by norm_num) (card_le_card hsub)
-    _ = ∏ _p ∈ s, (4:ℝ) := by rw [prod_const]
-    _ ≤ ∏ p ∈ s, (if p < B then (4:ℝ) else 1) * (p:ℝ)^ε :=
-      prod_le_prod₀ (by intros;norm_num) loc
-    _ = (4:ℝ)^(s.filter (· < B)).card * (u.D:ℝ)^ε := by
-      rw [prod_mul_distrib, ← prod_filter (· < B) (fun _ => (4:ℝ)), prod_const,
-        Real.finsetProd_rpow _ (fun p : ℕ => (p:ℝ)) (by intros; positivity)]
-      simp only [D, radical, Nat.cast_prod, s]
-    _ ≤ _ := mul_le_mul_of_nonneg_right (pow_le_pow_right₀ (by norm_num) small) (by positivity)
+  have hsub := Nat.primeFactors_mono div u.hN.ne'
+  unfold CompanionSieve.length
+  push_cast
+  exact (pow_le_pow_right₀ (by norm_num) (card_le_card hsub)).trans (h u.N)
 
 /-- A primitive minimizer exists with controlled first coordinate.
 The second coordinate differs by the exact step c/D. -/

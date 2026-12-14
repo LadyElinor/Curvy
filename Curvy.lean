@@ -12,7 +12,9 @@ public import Curvy.CoefficientComparison
 public import Curvy.CohomologySupport
 public import Curvy.CohomologyTrace
 public import Curvy.CompactPrimeTests
+public import Curvy.Companions.Flexible
 public import Curvy.Companions.Normalization
+public import Curvy.Companions.Search
 public import Curvy.Companions.Symbols
 public import Curvy.CongruenceTime
 public import Curvy.ContourBoundary

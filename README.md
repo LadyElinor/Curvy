@@ -99,6 +99,14 @@ Controlling their normalized second coordinates with linear growth in
 the index is equivalent to the abc bound at the same exponent.
 The calculation supplies no independent bound on $c/D$.
 
+[Sharing a companion across four sums](docs/companion-gluing.md) tests
+both ways of adding three inputs. Two balance equations and common
+determinant parity characterize simultaneous primitive minima. If the
+outer levels can adjust, one congruence and a parity check decide
+feasibility. For the inputs $(1,31,3)$, letting the inner multipliers
+differ lowers the optimal end-to-end gap from $98/3$ to $2/3$.
+Run `python3 scripts/companion_search.py 1 31 3` to see both witnesses.
+
 ## Lean theorems
 
 Import [Curvy](Curvy.lean) for all declarations below. Each theorem is in the `Curvy` namespace.
@@ -422,9 +430,9 @@ python3 scripts/verify.py
 ```
 
 [verify.py](scripts/verify.py) stops at the first failure. It runs the
-arithmetic geometry, cohomology, companion, independent-tower, Möbius and
-specialization controls, checks that
-each refuses optimized Python, builds Curvy, runs the
+arithmetic geometry, cohomology, companion, gluing, independent-tower,
+Möbius and specialization controls, checks that each refuses optimized
+Python, builds Curvy, runs the
 [project-wide axiom audit](scripts/audit_all.lean) and checks each
 topic report in `scripts/audit_*.lean`.
 

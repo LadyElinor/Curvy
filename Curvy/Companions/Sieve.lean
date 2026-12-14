@@ -1,6 +1,7 @@
 module
 
 public import Curvy.Companions.ThreeSites
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 public import Mathlib.Algebra.BigOperators.Associated
 public import Mathlib.Data.Nat.Cast.Order.Field
 
@@ -122,6 +123,35 @@ theorem short_interval {m : ℕ} (hm : 0 < m) (A : ℕ) :
   have h := discrepancy hs A (length m)
   rw [zero, zero_sub, abs_neg] at h
   exact h.not_ge (he.trans (le_abs_self _))
+
+/-- Shared conversion of exponential-in-support search lengths to subpower bounds. -/
+theorem support_bound (base : ℝ) (hb : 1 ≤ base) (ε : ℝ) (hε : 0 < ε) :
+    ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, base^n.primeFactors.card ≤ C * (ThreeSites.radical n:ℝ)^ε := by
+  have hb0 : 0 < base := lt_of_lt_of_le zero_lt_one hb
+  obtain ⟨B,hB⟩ := exists_nat_gt (base^ε⁻¹)
+  refine ⟨base^B,by positivity,fun n => ?_⟩
+  let s := n.primeFactors
+  have small : (s.filter (· < B)).card ≤ B := by
+    apply le_trans (b := (range B).card) _ (by simp)
+    exact card_le_card fun i h => mem_range.mpr (mem_filter.mp h).2
+  have loc (p : ℕ) (hp : p ∈ s) :
+      base ≤ (if p < B then base else 1) * (p:ℝ)^ε := by
+    split
+    · exact le_mul_of_one_le_right hb0.le (Real.one_le_rpow
+        (by exact_mod_cast (Nat.prime_of_mem_primeFactors hp).pos) hε.le)
+    · rw [one_mul]
+      have hb : base^ε⁻¹ ≤ (p:ℝ) :=
+        hB.le.trans (by exact_mod_cast (show B ≤ p by omega))
+      exact (Real.rpow_inv_le_iff_of_pos hb0.le (by positivity) hε).mp hb
+  calc
+    _ = ∏ _p ∈ s, base := by rw [prod_const]
+    _ ≤ ∏ p ∈ s, (if p < B then base else 1) * (p:ℝ)^ε :=
+      prod_le_prod₀ (by intros;exact hb0.le) loc
+    _ = base^(s.filter (· < B)).card * (ThreeSites.radical n:ℝ)^ε := by
+      rw [prod_mul_distrib, ← prod_filter (· < B) (fun _ => base), prod_const,
+        Real.finsetProd_rpow _ (fun p : ℕ => (p:ℝ)) (by intros; positivity)]
+      simp only [ThreeSites.radical, Nat.cast_prod, s]
+    _ ≤ _ := mul_le_mul_of_nonneg_right (pow_le_pow_right₀ hb small) (by positivity)
 
 end
 end Curvy.CompanionSieve

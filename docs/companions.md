@@ -52,7 +52,7 @@ $$
 iaL<X_i\le(i+1)aL,\qquad aY_i-bX_i=M,\qquad i=0,1,2,\ldots
 $$
 
-For $i<j$, $a(X_jY_i-X_iY_j)=M(X_j-X_i)>0$. The vectors are pairwise nonparallel. All lie on one affine line. This result imposes no compatibility between different base triples.
+For $i<j$, $a(X_jY_i-X_iY_j)=M(X_j-X_i)>0$. The vectors are pairwise nonparallel. All lie on one affine line. This result imposes no compatibility between different base triples. The [four-sum study](companion-gluing.md) adds a shared assignment across both parenthesizations of a three-term sum.
 
 For each $\varepsilon>0$, splitting small and large primes gives $L\le K_\varepsilon D^\varepsilon$ uniformly. Thus $X_i/a$ is bounded by $(i+1)K_\varepsilon D^\varepsilon$. Since $Y_i/b=X_i/a+c/D$, the theorem `family_iff` proves the equivalence
 
