@@ -1,5 +1,11 @@
 # Roadmap for the spectral side
 
+The [repository roadmap](../ROADMAP.md) tracks release, arithmetic and
+spectral work together. The two outstanding spectral benchmarks here
+are the real-place input and the precise zero count. In parallel, the
+[joint determinant experiment](joint-determinant.md) tests what must
+be retained before forming the two exterior determinant products.
+
 **Stages 1–4 are proved for the test class below.** [The contour comparison](contour-comparison.md) establishes the classical formula with multiplicities. Stage 5 now has a [verified algebraic candidate](theta-trace.md) built without a zero list. Its lattice relation equals twice the entire xi function. The [exterior complex](exterior-complex.md) derives this relation from local determinants and a Gaussian. The choice of real-place input matters.
 
 The [primitive packet calculation](primitive-packet-trace.md) gives mass $\log p$ at each positive repetition. Its Laplace transform is $-\zeta'/\zeta$ for $\Re s>1$. Within this return model, agreement on a real tail forces every forward multiplier to equal one. This fixes the arithmetic input. Several choices of transverse measure still agree on time tests, and the inverse returns and real place need their own geometric derivations.
@@ -44,7 +50,7 @@ The [exterior complex](exterior-complex.md) implements the two orientations usin
 
 **Next objective.** Characterize the real-place input by a local condition that can be checked before comparing spectra. The [symmetric multiplier test](../Curvy/ExteriorControl.lean) preserves the central phase, reflection and endpoint normalizations while adding a spectral point at 2. Any proposed uniqueness criterion must explain why it excludes this example. Test a normalized local Gaussian differential equation and derive its normalization from the proposed real-place dynamics. A geometric construction of the local coefficients and positivity remain open.
 
-## First Lean work package
+## Completed first Lean work package
 
 [Signed returns and convergence](spectral-tests.md) and the [contour comparison](contour-comparison.md) record the completed work.
 
@@ -91,6 +97,12 @@ For each candidate, specify the coefficient functor, support condition, maps bet
 Reject an ordinary discrete spectral model with infinitely many distinct frequencies in a bounded window, or a counting function of only linear growth. Reject a candidate that changes the verified forward weights, gives an incorrect inverse factor, or adds a contribution at $\log 6$. For a proposed spectral determinant, prove the trace-to-determinant relation and identify its divisor with the completed zero divisor including orders. Check possible cancellations between graded components. Even tests see only the symmetrized distribution, so prove the relevant symmetry or extend to general tests before claiming full spectral identification.
 
 ## Positivity and the RH boundary
+
+The [one-step energy calculation](arithmetic-relations.md#the-open-direction)
+proves that the excess over the initial energy is nonnegative and
+nondecreasing. Arbitrarily small absolute excess on arbitrarily large
+whole height windows is equivalent to RH. The [finite signed sums](return-growth.md)
+give another equivalent target without a list of zeros.
 
 The [RH interface](rh-bridge.md) proves the finite-window isometry criterion and a simplicity obstruction for the full algebraic quotient. Separate two goals. Oscillation on every character amounts to RH. Separating all cohomology classes by positive forms satisfying the generator adjoint identity also requires simple zeros. A natural next target is the space of evaluations modulo their common kernel, with multiplicity carried separately by the associated graded layers. Construct and check any completion before asserting self-adjointness.
 

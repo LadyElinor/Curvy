@@ -18,6 +18,11 @@ The [original exercise](https://github.com/LadyElinor/Curvy/blob/213a7406d61bbf7
 covers the Euler product, distinct zero heights and the finite-circle count.
 The additional modules test the algebraic consequences of specific trace models.
 
+The [completion roadmap](ROADMAP.md) separates the first release checklist
+from the open research questions. The next proposed Lean task is a
+[two-variable determinant](docs/joint-determinant.md) that keeps both
+spectral factors and tests additive compatibility in one matrix.
+
 The [specialization test](#arithmetic-specialization-at-2) found extra
 invariant classes at 2. The [higher cohomology calculation](#higher-cohomology-and-supports)
 shows how the finite cancellations depend on cutoffs and supports. The

@@ -125,6 +125,10 @@ The theorem **mixed_gluing** uses the product of these pairings to test the four
 
 The finite complex therefore detects a compatibility cost using the matrices that supply Curvy's local spectral factors. The existing global trace still uses the separate determinants. A further construction would have to retain the relative marking through the passage to global coefficients and explain why the arithmetic depths and marks are required. The calculations give neither such a coefficient theory nor a new estimate toward abc or RH.
 
+The next [joint determinant experiment](joint-determinant.md) proposes a
+way to keep both axes and the mixed coefficient. The exact finite checks
+there are separate from the Lean theorems on this page.
+
 ## Reproduce
 
 Run the [usual verification suite](../README.md#reproduce). The [topic audit](../scripts/audit_return_classes.lean) lists the main results. The [integer checks](../scripts/check_return_classes.py) compare 1,639 local pairs, 17,604 triple assignments and 14,375 diagram assignments. They also enumerate the full tensor basis for two markings of $(1,3,1)$ and test twenty optimized repeated-label diagrams. These finite checks exercise the implementation independently of the Lean proofs.

@@ -131,6 +131,48 @@ The [mixed return calculation](return-classes.md) gives a single tensor trace th
 
 For unequal endpoints, the shared congruences alone allow a positive normalized gap below one. The other compatibility conditions still have to hold. This leaves the question for six distinct labels and arbitrary independent levels open.
 
+## A six-label benchmark for the roadmap
+
+**Finite experiment and written proof.** Among the 29,691 ordered diagrams through total 100, 28,074 have six distinct labels. Each of these has a primitive witness with gap at most $120/17$. The diagram $(1,63,17)$ attains this bound even when the levels vary freely. This gives the [unrestricted search](../ROADMAP.md#3a-resolve-the-unrestricted-six-label-question) a specific case to formalize.
+
+Here $c=64,e=80,f=81$. The determinant minima are $(96,24,864,216)$. Set $u=96k$ and $v=24\ell$ for positive integers $k,\ell$. The outer condition $216\mid t$ and the score identity give
+
+$$
+t=\frac{24(320k+\ell)}{63},\qquad
+567\mid 320k+\ell,\qquad
+\frac{z}{17}-x=\frac{24(68k+\ell)}{63\cdot17}.
+$$
+
+A smaller gap would require $68k+\ell<315$, hence $k\le4$. At $k=1,2,3,4$ the least positive residues of $-320k$ modulo 567 are $247,494,174,421$. None gives a score below the threshold. The witness $(x,y,z)=(1,159,137)$ has levels $(1,247,7,1)$ and gap $120/17$. This proves optimality for that input without needing an assumption on the ratio of the multipliers.
+
+For the finite upper bound, the following check uses the [optimizer](../scripts/companion_search.py) only to supply witnesses. It checks the four original reuse conditions directly, so it needs no optimality claim for the other diagrams. Run from the repository root.
+
+~~~sh
+PYTHONPATH=scripts python3 - <<'PY'
+from companion_search import primitive, radical, solve
+from check_gluing import edges
+
+count = 0
+for f in range(3, 101):
+    for a in range(1, f-1):
+        for b in range(1, f-a):
+            d = f-a-b
+            if len({a,b,d,a+b,b+d,f}) < 6 or not primitive(a,b,d):
+                continue
+            x,y,z = solve(a,b,d)["minimum_gap"]["witness"]
+            if min(x,y,z) < 1 or not primitive(x,y,z) or 17*(a*z-d*x) > 120*a*d:
+                raise ValueError((a,b,d))
+            for (i,j),(r,s) in zip(edges(a,b,d), edges(x,y,z)):
+                D = radical(i*j*(i+j))
+                if i*s <= j*r or D*r % i or D*s % j or D*(r+s) % (i+j):
+                    raise ValueError((a,b,d,x,y,z))
+            count += 1
+print("Six distinct labels", count)
+PY
+~~~
+
+The cutoff is $f\le100$. The computation gives no uniform estimate as $f$ grows.
+
 ## Verification and scope
 
 Run `python3 scripts/verify.py` after the [standard setup](../README.md#reproduce). See the [theorem report](../scripts/audit_gluing.lean) and [integer checks](../scripts/check_gluing.py). The enumeration includes both orders of the two end positions and allows repeated values.
