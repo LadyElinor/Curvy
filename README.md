@@ -91,6 +91,14 @@ initial energy on every whole height window. Proving the reverse
 inequality would prove RH. This test is equivalent to positivity of
 the trace matrices built from integer time differences.
 
+[Exact sums and primitive companions](docs/companions.md) tests how much
+information prime-orbit lengths retain about addition. For coprime
+$a+b=c$ and $D=\operatorname{rad}(abc)$, infinitely many primitive
+companions with distinct slopes attain the same minimum gap $c/D$.
+Controlling their normalized second coordinates with linear growth in
+the index is equivalent to the abc bound at the same exponent.
+The calculation supplies no independent bound on $c/D$.
+
 ## Lean theorems
 
 Import [Curvy](Curvy.lean) for all declarations below. Each theorem is in the `Curvy` namespace.
@@ -405,7 +413,7 @@ structure used by the orbitwise trace. [Verification record](docs/packet-trace-v
 ## Reproduce
 
 Use [elan](https://lean-lang.org/install/), the checked-in toolchain and
-Lake manifest, and Python 3. From the repository root, fetch the Mathlib
+Lake manifest, and Python 3.8 or later. From the repository root, fetch the Mathlib
 cache and run the local verification suite.
 
 ```sh
@@ -414,7 +422,7 @@ python3 scripts/verify.py
 ```
 
 [verify.py](scripts/verify.py) stops at the first failure. It runs the
-arithmetic geometry, cohomology, independent-tower, Möbius and
+arithmetic geometry, cohomology, companion, independent-tower, Möbius and
 specialization controls, checks that
 each refuses optimized Python, builds Curvy, runs the
 [project-wide axiom audit](scripts/audit_all.lean) and checks each
