@@ -12,8 +12,8 @@ $$
 | --- | --- |
 | The number and depths of contacts | Arithmetic of the fibre over $\overline{\mathbb Q}_p$ |
 | The optimal integral and its sharp uniform increment | The explicit two-layer minimum with the prescribed contact and derivative floor |
-| First-order bounds in the flag chart | Two error laws for coefficients and normalization at $p$ |
-| Bound on two outputs | The coefficient hypotheses, coordinate error bounds and a kernel equation |
+| First-order bounds in the flag chart | The [Witt construction](period-lifts.md), normalized at $p$, and a controlled unit denominator |
+| Sharp product of two isolated readings | The completed image and a kernel equation, with independent input choices for the two pivots |
 | The strengthened height inequality | A global upper estimate on the isolated tests and the other cover readings |
 
 The definitions follow §§3–5 of the [December 14 manuscript](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex). The [original comparison](prime-orders.md) keeps its rounded rates. The calculation here optimizes the isolated integral directly and studies what happens when $p$ divides $m$. No external proof is imported.
@@ -81,7 +81,7 @@ $$
  |D(x+y)-D(x)-D(y)|_p\le1\quad (|x|_p,|y|_p\le1).
 $$
 
-These error laws are inputs. In particular the normalization excludes the zero map. Lean derives $|\ell(n)|_p\le p$ for every positive integer $n$. When $p\mid v_p(n)$ the bound improves to one. Indeed the prime-to-$p$ part contributes an integral logarithmic coefficient, and the remaining term is $v_p(n)\ell(p)$ up to an integral error.
+These laws are hypotheses of the abstract calculation. The [period-ring proof](period-lifts.md#where-the-lifts-come-from) constructs a coefficient satisfying them on $\mathbb C_p$ and restricts it to the algebraic closure. In particular the normalization excludes the zero map. Lean derives $|\ell(n)|_p\le p$ for every positive integer $n$. When $p\mid v_p(n)$ the bound improves to one. Indeed the prime-to-$p$ part contributes an integral logarithmic coefficient, and the remaining term is $v_p(n)\ell(p)$ up to an integral error.
 
 [TameRoots](../Curvy/PrimeOrders/TameRoots.lean) and [FlagBounds](../Curvy/PrimeOrders/FlagBounds.lean) factor the displacement at each stage. For example, $r-1=(b_0-1)/((r+1)(r^2+1))$. The denominator is a unit with integral coefficient. Transferring the logarithmic bound through the fractional linear map, the cube difference and the determinant yields the following bound for a chart coordinate $s$, given a unit denominator with integral coefficient.
 
@@ -108,7 +108,7 @@ $$
  \le p^{-\min(z,e,2m-z)}.
 $$
 
-Taking negative logarithms in base $p$ for nonzero outputs gives the three affine terms of the integrated minimum. The columns may differ, so the estimate holds for independent first and second pivot choices. The theorem still needs a realization of the lifts and their errors for the actual columns. In particular, the algebraic coordinates in this proof do not cover every element of the completed field.
+Taking negative logarithms in base $p$ for nonzero outputs gives the three affine terms of the integrated minimum. The columns may differ, so the estimate holds for independent first and second pivot choices. The [completed calculation](period-lifts.md#from-the-image-to-a-sharp-product) now proves both directions of the error test for actual Witt inputs at a fixed bracket scale. At the measured marks the predicted upper bound on the product is sharp for the order-dependent $e$. For a general real radius this is a supremum. The calculation does not transfer independent maximizers to slots sharing one input.
 
 ## When the prime divides its order
 
@@ -169,4 +169,4 @@ lake env lean scripts/audit_local_x.lean
 python3 scripts/check_local_x.py
 ~~~
 
-The [report](../scripts/audit_local_x.lean) prints theorem types and axiom lists. The [independent control](../scripts/check_local_x.py) lifts visible flags modulo prime powers, tests rational columns with $D(x)=x v_p(x)/p$ for nonzero $x$, and integrates the minimum numerically without supplying the breakpoints. The rational check does not construct the required algebraic lift. See the [verification record](verification.md) for the complete run.
+The [report](../scripts/audit_local_x.lean) prints theorem types and axiom lists. The [independent control](../scripts/check_local_x.py) lifts visible flags modulo prime powers, tests rational columns with $D(x)=x v_p(x)/p$ for nonzero $x$, and integrates the minimum numerically without supplying the breakpoints. The [separate lift check](../scripts/check_lifts.py) tests polynomial Witt inputs at two or more slots. See the [verification record](verification.md) for the complete run.

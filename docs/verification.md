@@ -1,37 +1,33 @@
-# Verification record for local tests on X
+# Verification record for period lifts and shared readings
 
-The [source commit](https://github.com/LadyElinor/Curvy/commit/8e24c7a4008c8fc0f4e9f2dacb43f2e968e737a1) for [draft PR #1](https://github.com/LadyElinor/Curvy/pull/1) has Git tree `8ec5e12f286247dc02d1140798e497190648da4e`. The follow-up changes only Markdown. The [previous record](https://github.com/LadyElinor/Curvy/blob/90ef384469c430e6dad163206143d133cdbf3afd/docs/verification.md) covers the exact orders, height reductions and bounded search.
+The [source commit](https://github.com/LadyElinor/Curvy/commit/ae78fd0d72e5ca8c96696db50f488f7fc1e7e2d4) for [draft PR #1](https://github.com/LadyElinor/Curvy/pull/1) has Git tree `46e8e7b1cd6e1fbabb3de645e977688466e9c207`. The follow-up changes only Markdown. The [previous record](https://github.com/LadyElinor/Curvy/blob/96ae224354d40a7eb307336466779392bbd7bf23/docs/verification.md) covers the first isolated tests on X.
 
 ## Scope and inputs
 
 The build used Lean 4.36.0 at `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`, [Mathlib `fc4f59e`](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842) and Python 3.12.16 on Linux. The [manifest](../lake-manifest.json) and [toolchain](../lean-toolchain) are unchanged. The optional power search used GCC 14.2.0 in C++17 mode.
 
-The clean build started with tree `aaa40393da470a0eb709f1db6c96ab85d53df06b` and no Curvy build products. All nine dependency checkouts matched their pins and had clean tracked files. The [new control](../scripts/check_local_x.py) and [its registration](../scripts/verify.py) were the only changes to this export during the build. All 310 files in the final source index matched the export by Git blob hash. Every Lean source was present before the clean build and unchanged thereafter.
+A fresh export of the source tree started without Curvy build products. Its clean build and axiom audit used the same nine pinned, tracked-clean dependency checkouts as the suite. For the suite and kernel replays, an independent working export built the existing project and the first ten new modules, then added the remaining eight modules and the root import. The tests and their registration were added before the suite. All 331 tracked source files matched the Git index byte for byte. The two exports used distinct project build directories.
 
 | Check | Result |
 | --- | --- |
-| [Local suite](../scripts/verify.py) | All 15 Python controls passed and each refused `-O`. Both builds completed with 8,392 jobs. |
-| [Axiom and reachability audit](../scripts/audit_all.lean) | 4,641 declarations in 226 Curvy modules including the root. Every module is reachable. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. |
-| Topic reports | All 24 passed. The [local X report](../scripts/audit_local_x.lean) prints eight theorem types and 60 axiom lists. |
-| Component kernel replays | 225 separate processes succeeded. The sorted names matched the complete module list, including the 16 additions. |
-| Root kernel replay | `replayFromImports` succeeded for `Curvy` with its imports loaded. |
+| [Verification script](../scripts/verify.py) | All 16 controls passed and each refused optimized Python. The build completed with 8,646 jobs. |
+| [Axioms and reachability](../scripts/audit_all.lean) | All 4,991 declarations across 244 modules including the root. No unreachable source modules or axioms outside `propext`, `Classical.choice` and `Quot.sound`. |
+| Topic reports | All 25 passed. The [new report](../scripts/audit_lifts.lean) prints 12 theorem or definition types and 41 axiom lists. |
+| Component kernel replays | 243 individual processes passed. The sorted replay names matched the full list of component modules, including the 18 additions. |
+| Root replay | `replayFromImports` passed for `Curvy`. |
 
-The [proof guide](local-x.md) distinguishes the optimized test from a realization of the first-order coefficients. The latter needs two error laws, normalization at the prime and bounds on the coordinates of the columns. The strengthened height consequence also requires `LocalX.Upper` and `OtherReadings`. These are theorem arguments and do not appear in an axiom list.
+The [proof guide](period-lifts.md) separates the exact isolated profile from the two common-kernel bounds. The latter take chart data as arguments. The axiom audit cannot discharge a theorem hypothesis. The global height estimate and power exclusions still require independent proofs.
 
-## New finite checks
+## Additional checks
 
-- Lifting the cleared equation gave 1,080 marks over eight primes from 5 to 97, for orders three through seven, both choices of the square root of minus one and three unit multipliers. For each visible sixth root of unity the control checked the displacement and the inverse fourth-root branch modulo $p^{m+2}$. It checks only roots already visible in the prime field. Lean works over the algebraic closure.
-- The rational-column check used four primes, 19 orders from 3 to 21 and all integer half-weights from 0 to twice the order. It solved the kernel equation and compared the pivot sum to the predicted minimum in all 1,900 cases.
-- Adaptive Simpson quadrature independently evaluated 16 fibre means with two derivative bounds and both flag heights. The checks use nearby weights on both sides of each optimum and a tolerance of $10^{-10}$ on the mean. The script also compared the retained margins at every order from 4 through 1,000.
-- The optional [bounded search](../scripts/prime_order_search.cpp) again tested both signs on 271,433,350 pairs below $2^{57}$. It found 167 sum hits, 258 difference hits and zero coprime hits. This computational check does not discharge the Lean hypothesis `Bounded`.
-
-An additional Lean check instantiated the [example at 5](local-x.md#when-the-prime-divides-its-order) for $1+624=625$ and $1+3124=3125$. It used only the three allowed axioms and ran separately from the project count.
-
-Separately, the new Python control refused `-OO` and parsed with Python’s 3.8 grammar. Python 3.8 itself was not run. Ten in-memory mutations each triggered an assertion failure. They changed the inverse sign, cleared polynomial, contact depth, kernel sign, first-order coefficient, divisibility exception, weight, profile mass, fibre share or retained fifth-order margin.
+- The [new control](../scripts/check_lifts.py) works with polynomials in a bracket whose evaluation squares to $p$. It checks primes 2, 3, 5 and 7, exponents 0 through 12 and each allowed integer power of that bracket as a scale. It checked 196 isolated maxima and 1,960 upper readings. Of those, 1,927 had finite valuation and 33 were zero outputs. It also checked 52 cases with both upper readings. The script uses exact rational arithmetic for all finite valuations. This matters at the boundary $-1/2+1/3=-1/6$, where floating-point rounding caused a false failure during development.
+- The control also refused `-OO` and parsed with the Python 3.8 grammar. Python 3.8 itself was outside this check. Ten in-memory mutations each triggered assertion failures. The mutations changed the inverse scale, slot action on the flag, kernel sign, derivative denominator, Frobenius exponent, half-integral valuation (two variants), contact gap, cancellation sign or upper root.
+- The [dyadic example](period-lifts.md#a-dyadic-example) was elaborated separately. Lean checked the existence of a root of $s^2=8$ with the required first coefficient and the resulting bound using the three allowed axioms. This example is outside the module and declaration counts.
+- The optional [bounded search](../scripts/prime_order_search.cpp) tested both signs on 271,433,350 pairs below $2^{57}$. The 167 sum hits and 258 difference hits included zero coprime hits. This computational check leaves `Bounded` as an explicit Lean premise.
 
 ## Command log
 
-For a fresh checkout, `lake exe cache get` followed by `python3 scripts/verify.py --replay` runs the main suite and kernel replays serially. The optional bounded search runs separately and requires a C++17 compiler. The clean pass ran the suite and up to four replay processes in parallel after the Lake build. The selected output combines the final suite with the clean kernel replays. The commands below reproduce the checks in sequence from the candidate root. The list comparison is sensitive to both missing and duplicate names.
+For a fresh checkout, `lake exe cache get` followed by `python3 scripts/verify.py --replay` runs the main suite and kernel replays serially. The optional bounded search runs separately and requires a C++17 compiler. The verification run used up to four replay processes in parallel with the suite. The selected output below normalizes the path of the Python executable. The commands below reproduce the checks in sequence from the candidate root. The list comparison is sensitive to both missing and duplicate names.
 
 ~~~bash
 set -euo pipefail
@@ -54,25 +50,24 @@ python3 scripts/check_prime_orders.py --bounded
 + python3 scripts/check_cohomology.py
 + python3 scripts/check_companions.py
 + python3 scripts/check_four_faces.py
-PASS four faces: 375 block pairs, 38 full determinants, 204 diagrams, 20404 endpoint pairs
 + python3 scripts/check_gluing.py
 + python3 scripts/check_independent_towers.py
 + python3 scripts/check_joint_determinant.py
 + python3 scripts/check_layers.py
-PASS layers: 3480 adjacent splits, 64 cube samples, 12 direct LCM products, 9 expected quarter-power violations
++ python3 scripts/check_lifts.py
+PASS lifts: 196 isolated maxima, 1927/1960 finite upper readings, 52 double tests
 + python3 scripts/check_local_x.py
 PASS local X: 1080 lifted marks, 1900 kernel cases, 16 integrated means
 + python3 scripts/check_moebius.py
 + python3 scripts/check_prime_orders.py
-PASS prime orders: 282 shared rows, 542 fibres, 5670 pivot tests, 1 primitive 3-full triple through 10^9
 + python3 scripts/check_prime_window.py
 + python3 scripts/check_resolution.py
 + python3 scripts/check_return_classes.py
 + python3 scripts/check_specialization.py
 + lake build
-Build completed successfully (8392 jobs).
+Build completed successfully (8646 jobs).
 + lake env lean scripts/audit_all.lean
-Checked axiom dependencies of 4641 declarations in 226 Curvy modules
+Checked axiom dependencies of 4991 declarations in 244 Curvy modules
 + lake env lean scripts/audit_arithmetic_geometry.lean
 + lake env lean scripts/audit_cohomology.lean
 + lake env lean scripts/audit_companions.lean
@@ -86,11 +81,15 @@ Checked axiom dependencies of 4641 declarations in 226 Curvy modules
 + lake env lean scripts/audit_independent_towers.lean
 + lake env lean scripts/audit_joint_determinant.lean
 + lake env lean scripts/audit_layers.lean
++ lake env lean scripts/audit_lifts.lean
+'Curvy.PrimeOrders.LocalX.Periods.two_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Curvy.PrimeOrders.LocalX.Periods.column_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Curvy.PrimeOrders.LocalX.Periods.real_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Curvy.PrimeOrders.LocalX.Periods.measured_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Curvy.PrimeOrders.LocalX.Periods.shared_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Curvy.PrimeOrders.LocalX.Periods.shared_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Curvy.PrimeOrders.LocalX.Periods.dyadic_double' depends on axioms: [propext, Classical.choice, Quot.sound]
 + lake env lean scripts/audit_local_x.lean
-'Curvy.PrimeOrders.Isolated.five_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Curvy.PrimeOrders.LocalX.step_four_five' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Curvy.PrimeOrders.LocalX.height' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Curvy.PrimeOrders.LocalX.Coefficients.measured_readings' depends on axioms: [propext, Classical.choice, Quot.sound]
 + lake env lean scripts/audit_packet_trace.lean
 + lake env lean scripts/audit_prime_orders.lean
 + lake env lean scripts/audit_prime_window.lean
@@ -101,7 +100,7 @@ Checked axiom dependencies of 4641 declarations in 226 Curvy modules
 + lake env lean scripts/audit_shared.lean
 + lake env lean scripts/audit_specialization.lean
 + lake env lean scripts/audit_spectral_tests.lean
-Replayed 225 components
+Replayed 243 components
 + lake env lean --stdin
 + python3 scripts/check_prime_orders.py --bounded
 PASS bounded powers: 23299 546773 271433350 167 258 0

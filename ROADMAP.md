@@ -24,7 +24,9 @@
 
 **Local cost on X.** The [new calculation](docs/local-x.md) proves the contact counts over the algebraic closure of $\mathbb Q_p$, evaluates the isolated integral and proves the sharp uniform slope for the data $c=m,d=m-1$. At $p=5$, keeping an extra unit of depth at order five changes the next two increments in opposite directions.
 
-**Next Lean task.** Derive the [column error bounds](Curvy/PrimeOrders/Readings.lean) from a first-order lift. Prove compatibility with completion and show that the same input supplies the required readings at every tested frequency. The [global upper bound](Curvy/PrimeOrders/Integrated.lean) remains independent.
+**Period lifts.** The [first-order construction](docs/period-lifts.md) now produces the coefficients and both completed column ranges. The two-layer isolated formula at the measured flags is exact with the order-dependent floor. The shared bounds use the same Witt input at the lower and upper slots.
+
+**Next Lean task.** Derive the local chart data on D and at 2 and 3. Use a single mark throughout each group of slots. The [global upper bound](Curvy/PrimeOrders/Integrated.lean) remains independent.
 
 **Parallel spectral task.** Compute the change in the prime sum from $n$ to $n+1$, keeping the new layer separate. Test whether estimates on these changes can control the positive deficit across a whole block. The required bound is $n^{2+\varepsilon}$ for every positive $\varepsilon$ on arbitrarily late blocks.
 
@@ -45,7 +47,8 @@
 | 5 · open | Arithmetic lower estimate | Prime-only blocks | Produce passing blocks for every positive allowance beyond every threshold. |
 | 6 · proved | Exact orders, finite rows, covers and counterfamily | Stages 2 and 4, the three sites | Determine the fourth-resolution product and exhibit arbitrarily high multiplicity with empty selected support. |
 | 6 · proved | Local fibres and isolated integral on X | Good primes, prescribed contact and derivative data | Prove the three-plus-three contact count, the sharp limiting increment, the loss on the other sites and the finite sum lower bound. |
-| 6 · conditional | Local first-order readings | Two coefficient error laws, bounds on algebraic columns | Recover the three affine pieces on the kernel and identify when the measured flag can retain full depth. |
+| 6 · proved | Isolated first-order readings | Integral Fontaine map and completed columns | Realize the rational scales and compute the exact real supremum at measured flags. |
+| 6 · proved for given chart data | Shared slots | Contact, coefficient floor and common lower kernel | Derive the four-term bound and the two-layer bound at zero weight directly on Witt inputs. |
 | 6 · conditional | Height bounds and refined cost | Normalized measurements on both covers | Recover the three numerical bounds and retain a quarter of the extra saving at the largest term. |
 | 6 · open | Independent comparison | Local readings and a global height inequality | Prove the measurement hypotheses for 3-full primitive sums. Verify the remaining power exclusions separately. |
 
@@ -198,10 +201,18 @@ The [proof guide](docs/prime-orders.md) gives the statements and test commands. 
 - [x] Keep the [full-depth test](Curvy/PrimeOrders/FullDepth.lean) separate. At $p=5$ its four-to-five increase exceeds $0.152218164\log 5$, but the five-to-six increase is below $0.09254\log 5$.
 - [x] Sum the ordinary optimized tests and [retain the fifth-order contribution](Curvy/PrimeOrders/Integrated.lean). The lower bound is unconditional on 3-full sums. The height consequence needs §7 estimates and an upper bound on the sum.
 
+### First-order lifts and transport
+
+- [x] Construct compatible roots and identify [the integral kernel](Curvy/PrimeOrders/ThetaKernel.lean). Prove the [first-order quotient](Curvy/PrimeOrders/DualLift.lean) is a dual number ring and recover the [coefficient laws](Curvy/PrimeOrders/BracketLaws.lean) over the completion.
+- [x] Characterize the [column image](Curvy/PrimeOrders/ColumnImage.lean) in both directions. Prove the [isolated maximum](Curvy/PrimeOrders/SharpReadings.lean) and the [real-radius supremum](Curvy/PrimeOrders/RealReadings.lean).
+- [x] Prove the leading term survives the [unit factors](Curvy/PrimeOrders/ExactFlag.lean) when $p\nmid m$. Obtain the [exact envelope](Curvy/PrimeOrders/MeasuredPeak.lean) at every measured mark with the prescribed chart conditions.
+- [x] Realize nonnegative rational base weights and [transport the input by Frobenius](Curvy/PrimeOrders/FrobeniusSlots.lean). Derive the [first upper bound](Curvy/PrimeOrders/SharedReadings.lean) for $x\le c$ and the [second at zero weight](Curvy/PrimeOrders/DoubleReading.lean). The shared inequalities allow a zero derivative.
+- [x] Test the two lifts, independent maxima and common kernels in [exact quadratic examples](scripts/check_lifts.py). Audit the [theorem types and dependencies](scripts/audit_lifts.lean).
+
 ### Remaining estimates in dependency order
 
-1. **Realize the isolated readings.** Construct the two lifts and verify the error laws and normalization for their coefficients. Establish the two coordinate bounds in §4 at rational weights. Extend the kernel estimate from algebraic coordinates to the completed field and pass to real weights. The isolated optimum concerns a lower test and gives no upper bound on the actual pivots.
-2. **Local transport.** Supply the valuation inequalities in §4 of the [manuscript](docs/prime-orders.md#source-and-scope) for genuine common inputs. Derive the corresponding estimates on D, then handle the overlaps at two and three. Preserve the same mark across the tested frequencies.
+1. **Supply the chart data.** At primes of D derive the local flags, contact bounds and first coefficients from the fibre equations. Treat the wild branches at 2 and 3 on both covers. Produce a controlled change of basis and a single mark for the entire frequency range. Test the dyadic half-depth hypothesis on those marks.
+2. **Integrate the shared estimates.** Restrict successive higher readings to the common kernels, including the third slot at 2 on D. Justify passage from rational weights to the actual shared measurements, track the slot weights and prove the local rates in §§5–6 of the [manuscript](docs/prime-orders.md#source-and-scope). The continuity proof for isolated suprema alone does not establish this step.
 3. **Global comparison.** Derive the mean height, archimedean bounds and spectral inequality with their constants. Construct `Measurements` from [Height.lean](Curvy/PrimeOrders/Height.lean). For the strengthened comparison prove `LocalX.Upper` in [Integrated.lean](Curvy/PrimeOrders/Integrated.lean). That estimate now implies `Rated` for a 3-full triple. For the total bound alone the sparse range $P(N)^8<N$ suffices. The pair bounds require their own full domain.
 4. **Power exclusions.** Check `Bounded` by a kernel-verifiable certificate or a proof and discharge `TwoCubes` independently. A successful executable search cannot supply a Lean proof term. The [toolchain comparison](docs/prime-orders.md#source-and-scope) records why the external proof is separate.
 

@@ -56,10 +56,16 @@ bound when the selected product is sufficiently large.
 
 On the [degree-twelve cover](docs/local-x.md), Lean counts the six
 positive contacts over the algebraic closure of $\mathbb Q_p$ for
-$p\ge5$. Optimizing the isolated integrals gives a gain between
-$0.123634815\log p$ and $0.123634817\log p$ from order four to five.
-The first-order calculation states its lift assumptions explicitly.
-A global upper bound on the resulting sum remains open here.
+$p\ge5$. Optimizing the ordinary test with derivative floor $m-1$
+gives a gain between $0.123634815\log p$ and $0.123634817\log p$
+from order four to five.
+
+The [two lifts](docs/period-lifts.md) now come from the first-order
+quotient of Fontaine’s Witt ring. At contact order $m$ the measured
+isolated exponent is exactly $\min(z,e,2m-z)$, where $e=m$ if $p\mid m$
+and $e=m-1$ otherwise. Lean also proves two bounds for readings that
+share a column across frequencies. Applying them at the remaining
+arithmetic marks and proving the global upper estimate are open here.
 
 The [completion roadmap](ROADMAP.md) separates the first release checklist
 from the open research questions. A [two-variable determinant](docs/joint-determinant.md)
@@ -549,7 +555,7 @@ python3 scripts/verify.py
 arithmetic geometry, cohomology, companion, [four-face](scripts/check_four_faces.py),
 [gluing](scripts/check_gluing.py), independent-tower,
 [joint determinant](scripts/check_joint_determinant.py), [LCM layer](scripts/check_layers.py),
-[local X](scripts/check_local_x.py), Möbius,
+[period lifts](scripts/check_lifts.py), [local X](scripts/check_local_x.py), Möbius,
 [prime-order](scripts/check_prime_orders.py), [prime-window](scripts/check_prime_window.py), [resolution](scripts/check_resolution.py), return-class and specialization
 controls, checks that each refuses optimized Python, builds Curvy, runs the
 [project-wide axiom audit](scripts/audit_all.lean) and checks each
