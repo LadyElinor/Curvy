@@ -1,6 +1,7 @@
 module
 
 public import Curvy.Companions.Gluing
+public import Mathlib.Data.Nat.Squarefree
 
 /-! # One congruence controls the two outer divisibilities
 
@@ -18,6 +19,14 @@ def layer (n : ℕ) := n / radical n
 
 lemma layer_factor (n : ℕ) : radical n * layer n = n :=
   Nat.mul_div_cancel' (Nat.prod_primeFactors_dvd n)
+
+lemma layer_eq_one {m : ℕ} (hm : 0 < m) : layer m = 1 ↔ Squarefree m := by
+  constructor
+  · intro he
+    have h : radical m = m := by simpa only [he, mul_one] using layer_factor m
+    exact h ▸ (show Squarefree (radical m) from Nat.squarefree_prod_primeFactors m)
+  · intro h
+    rw [layer, radical, Nat.prod_primeFactors_of_squarefree h, Nat.div_self hm]
 
 lemma layer_pos {n : ℕ} (hn : 0 < n) : 0 < layer n := by
   have h := layer_factor n

@@ -93,7 +93,8 @@ public import Curvy.ReturnClasses.ArithmeticSupport
 public import Curvy.ReturnClasses.DetectedGaps
 public import Curvy.ReturnClasses.Projection
 public import Curvy.ReturnClasses.Repeated
-public import Curvy.ReturnClasses.SharedExamples
+public import Curvy.ReturnClasses.FourExamples
+public import Curvy.ReturnClasses.SpectralLoss
 public import Curvy.ReturnComparison
 public import Curvy.ReturnGrowth
 public import Curvy.ReturnRigidity

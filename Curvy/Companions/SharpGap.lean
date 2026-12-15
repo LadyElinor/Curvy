@@ -1,7 +1,6 @@
 module
 
 public import Curvy.Companions.Distinct
-public import Mathlib.Data.Nat.Squarefree
 
 /-! # Equality in the six-label lower bound
 
@@ -14,14 +13,6 @@ root of the total is required.
 namespace Curvy.Companions.Distinct
 open ThreeSites
 noncomputable section
-
-private lemma clean {m : ℕ} (hm : 0 < m) : layer m = 1 ↔ Squarefree m := by
-  constructor
-  · intro he
-    have h : radical m = m := by simpa only [he, mul_one] using layer_factor m
-    exact h ▸ (show Squarefree (radical m) from Nat.squarefree_prod_primeFactors m)
-  · intro h
-    rw [layer, radical, Nat.prod_primeFactors_of_squarefree h, Nat.div_self hm]
 
 private lemma equality_forces (n : ℕ) (he : (chain n).gap = ((scale n:ℝ)+2)/4) :
     layer (scale n^2+1) = 1 ∧ layer (1+2*scale n) = 1 := by
@@ -100,7 +91,7 @@ private lemma equality_witness (n : ℕ) (hc : layer (scale n^2+1) = 1)
 theorem equality_iff (n : ℕ) :
     (chain n).gap = ((scale n:ℝ)+2)/4 ↔
       Squarefree (scale n^2+1) ∧ Squarefree (1+2*scale n) := by
-  rw [← clean (by omega : 0 < scale n^2+1), ← clean (by omega : 0 < 1+2*scale n)]
+  rw [← layer_eq_one (by omega : 0 < scale n^2+1), ← layer_eq_one (by omega : 0 < 1+2*scale n)]
   exact ⟨equality_forces n, fun ⟨hc,he⟩ =>
     le_antisymm ((chain n).gap_isLeast.2 (equality_witness n hc he)) (minimum_bound n)⟩
 
