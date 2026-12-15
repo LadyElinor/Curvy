@@ -133,6 +133,8 @@ The [joint determinant](joint-determinant.md) retains the relative marking in on
 
 The [two-face calculation](shared-label.md) sums a product of mixed scores over a common middle residue. Changing that residue changes both congruences by the same differential. The trace vanishes if the endpoint class in the cokernel is nonzero. Otherwise it counts every lift in one period, including the factor from the kernel. This distinction already matters with only the primes 2 and 3.
 
+The [four-face extension](four-faces.md) groups all incidences at the same prime. It eliminates the middle variable without unit assumptions and distinguishes residue lifts from positive primitive lifts. For every resolved diagram with a repeated prime power in a label, the two axes, exterior sections and all signed coefficients together still lose the distinction between some passing and failing primitive candidates.
+
 ## Reproduce
 
 Run the [usual verification suite](../README.md#reproduce). The [topic audit](../scripts/audit_return_classes.lean) lists the main results. The [integer checks](../scripts/check_return_classes.py) compare 1,639 local pairs, 17,604 triple assignments and 14,375 diagram assignments. They also enumerate the full tensor basis for two markings of $(1,3,1)$ and test twenty optimized repeated-label diagrams. These finite checks exercise the implementation independently of the Lean proofs.

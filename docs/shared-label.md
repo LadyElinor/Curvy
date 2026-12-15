@@ -160,9 +160,9 @@ for a, b, d, period, right in [(1, 8, 19, 36, [(2, 8), (3, 27), (19, 19)]),
 
 The [Lean report](../scripts/audit_shared.lean) covers these results.
 The two endpoint coefficients, arithmetic products and marking rule come
-from a supplied chain and its oriented minors. The construction glues
-two finite tests. It does not supply the chain from a global theory,
-impose the other two faces, or bound a minimal positive lift. A global
-comparison must still explain why ignoring the marks gives one spectral
-factor per **prime**, even when that prime is incident to several faces.
-See [stage 4](../ROADMAP.md#4-test-one-global-construction).
+from a supplied chain and its oriented minors. The [four-face extension](four-faces.md)
+imposes the other two sums, handles nonunit endpoints and compares
+positive primitive lifts with the exact optimizer. A simultaneous
+return gives one spectral factor per prime. Deriving the chain and
+marks from a global theory remains open in
+[stage 4](../ROADMAP.md#4-test-one-global-construction).

@@ -39,6 +39,15 @@ $8+19=27$ with outer coordinates $1,113$, separate middle values
 $20,40$ work. No common value works. The trace on the shared basis
 vanishes. Changing 113 to 109 admits the common value 44.
 
+The [four-face construction](docs/four-faces.md) makes one return at
+each prime act on all four residues. Its determinant gives one Euler
+factor in each direction. Its mixed coefficient tests all four sums.
+At fixed endpoints $1,109$, both $9$ and $44$ are positive primitive
+middle candidates with the same spectral data. Only $44$ passes.
+Lean proves that the two axes, exterior sections and all signed returns
+can decide the test on positive primitive candidates exactly when every
+label is squarefree. Then the test accepts every such candidate.
+
 The [specialization test](#arithmetic-specialization-at-2) found extra
 invariant classes at 2. The [higher cohomology calculation](#higher-cohomology-and-supports)
 shows how the finite cancellations depend on cutoffs and supports. The
@@ -181,6 +190,11 @@ Import [Curvy](Curvy.lean) for all declarations below. Each theorem is in the `C
 | [SpectralCounting](Curvy/SpectralCounting.lean) · `Descent.spectralCount_eq` | Summing the filtration lengths at positive-height nonunits of the exterior quotient through $T$ gives `zetaZeroCount T` exactly. |
 | [Shared](Curvy/ReturnClasses/Shared.lean) · `ReturnClasses.Shared.trace_eq`, `common_label` | The product trace on a shared residue basis detects a common lift and counts its kernel multiplicity at every sufficient pair of precisions. |
 | [SharedCRT](Curvy/ReturnClasses/SharedCRT.lean) · `ReturnClasses.Shared.quotient`, `trace_crt` | With invertible endpoint coefficients, the obstruction group is cyclic of order $\gcd(m,n)$ and a single congruence determines the trace. |
+| [PrimeBlock](Curvy/ReturnClasses/PrimeBlock.lean) · `ReturnClasses.PrimeBlock.power_trace`, `x_axis`, `y_axis`, `recover` | On a product of residue spaces each positive iterate has trace one, and the normalized mixed coefficient recovers every incidence. |
+| [BlockExterior](Curvy/ReturnClasses/BlockExterior.lean) · `ReturnClasses.Marked.simultaneous`, `quotient`, `trace` | Independent prime and precision refinements recover the two exterior products and stabilize the mixed test. The exterior quotient and signed trace agree with the earlier calculation. |
+| [Endpoints](Curvy/ReturnClasses/Endpoints.lean) · `ReturnClasses.Four.eliminate`, `trace_passes` | Two divisibilities and two gcd conditions decide if a common middle residue exists on all four faces. |
+| [PrimitiveTrace](Curvy/ReturnClasses/PrimitiveTrace.lean) · `ReturnClasses.Four.profile_iff`, `spans_eq`, `bounded` | Filtering actual integer lifts recovers the common parity condition, all allowed gaps and the exact bounded optimization. |
+| [SpectralLoss](Curvy/ReturnClasses/SpectralLoss.lean) · `ReturnClasses.Four.decodes_iff`, `collision` | For each resolved diagram with a nonsquarefree label, two positive primitive candidates agree on the specified spectral observations and disagree on the arithmetic test. |
 | [RealGluing](Curvy/RealGluing.lean) · `RealStationary.glues_iff`, `RealStationary.consequences` | Normalized differentiable profiles with rotation-invariant products and nonzero common output yield the Gaussian and exclude the twist with an extra spectral point at 2. |
 | `exists_harmonic_in_window`, `harmonicFrequencies_infinite_in_window`, `harmonic_window_mismatch` | Every open interval (a,b) with 0 ≤ a < b contains infinitely many distinct positive harmonics absent from the set of zeta heights. |
 | `prime_period_multiples_ne` | Distinct prime periods have no common positive integer multiple. |
@@ -493,7 +507,8 @@ python3 scripts/verify.py
 ```
 
 [verify.py](scripts/verify.py) stops at the first failure. It runs the
-arithmetic geometry, cohomology, companion, [gluing](scripts/check_gluing.py), independent-tower,
+arithmetic geometry, cohomology, companion, [four-face](scripts/check_four_faces.py),
+[gluing](scripts/check_gluing.py), independent-tower,
 [joint determinant](scripts/check_joint_determinant.py), Möbius,
 [resolution](scripts/check_resolution.py), return-class and specialization
 controls, checks that each refuses optimized Python, builds Curvy, runs the

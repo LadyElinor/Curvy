@@ -12,7 +12,9 @@
 
 **First result in stage 4.** [A shared coordinate](docs/shared-label.md) gives an exact finite obstruction. With unit endpoint coefficients, the cokernel has order $\gcd(m,n)$ for residual moduli $m,n$. Testing the two faces independently can miss this obstruction.
 
-**Next Lean task.** Extend the shared-coordinate calculation to all four faces. Track a prime that occurs on more than one face. The arithmetic comparison counts its incidences, while the exterior product must use a single spectral factor. A global source of the marks and of the local rotation action remains open.
+**Four faces.** The [simultaneous return](docs/four-faces.md) supplies one spectral factor per prime and a mixed coefficient that detects all four congruences. The primitive trace gives exactly the optimizer's gap set. The unmarked data can decide the test for all positive primitive candidates only in the squarefree case, when every candidate passes.
+
+**Next Lean task.** Retain the relative residue of the marks when passing between levels. Construct a family of mixed pairings indexed by residue shifts. Prove a reconstruction formula for the relative residue, then show that averaging over finer shifts commutes with restriction on the four-face diagram. Use the [fixed-endpoint example](Curvy/ReturnClasses/FourExamples.lean) to reject any construction that loses this distinction.
 
 ## Work order
 
@@ -23,9 +25,10 @@
 | 2 · proved | Compatible reduction and arithmetic support | Existing additive quotient, then 1 for the determinant comparison | The same marked observation survives changes of resolution with a proved normalization. |
 | 3A · disproved | Subpower estimate for six distinct labels at independent levels | Companion optimizer, then 1 and 2 for detection | A counterfamily defeats every exponent through $1/4$ after minimization. |
 | 3B · proved for the stated dynamics | Zero counting and real-place normalization | Contour and exterior modules | Prove the unconditional count and distinguish the Gaussian from the twist under a specified local symmetry. |
-| 4 · finite test proved | Global marked coefficients | 1 and 2, plus the real-place work for an intrinsic construction | A single construction passes both comparisons, with justified support and limits. |
+| 4 · proved for supplied diagrams | Four-face comparison | 1, 2, 3A and 3B | One return per prime gives the exterior comparison and mixed test with independent refinements. |
+| 4 · open | Intrinsic marked coefficients | Four-face comparison and real-place work | Derive the marks, support and real action. Retain the relative residues through global restriction. |
 
-Continue the release review alongside research. Test the finite construction in 4 against the lower bounds in 3A and the spectral comparisons in 3B.
+Continue the release review alongside research. Keep the two comparisons in stage 4 separate from any claim that their common inputs arise intrinsically.
 
 ## 0. Finish the first release
 
@@ -107,10 +110,13 @@ Follow the [spectral plan](docs/spectral-roadmap.md) for the analytic details.
 
 - [x] Build the [two-face complex](Curvy/ReturnClasses/Shared.lean) on a single middle residue. Prove that translating it changes both restrictions by one coboundary. Compute the trace of the two diagonal operators on this common basis, including the kernel multiplier. Prove stability under independent increases of precision.
 - [x] [Identify the cokernel](Curvy/ReturnClasses/SharedCRT.lean) at unit endpoints and test [two examples](docs/shared-label.md). For $(1,8,19)$ the two separate tests can succeed while the shared one fails. For $(8,1,8)$ the two primes 2 and 3 give four lifts per successful period.
-- [ ] Eliminate the shared coordinates in the four-face diagram. Compare the resulting residue classes with the positivity, parity and primitivity constraints in the [companion optimizer](Curvy/Companions/Search.lean).
-- [ ] Account for repeated incidences before forming the unmarked spectral product. Verify one Euler factor per prime while retaining the mixed arithmetic test.
+- [x] [Eliminate the middle coordinate](Curvy/ReturnClasses/Endpoints.lean) in all four congruences, including nonunit cases. Compute the kernel and cokernel orders. Recover [all positive primitive gaps](Curvy/ReturnClasses/PrimitiveTrace.lean), the parity criterion, finite optimum and both lower bounds.
+- [x] Group incidences in a [single block at each prime](Curvy/ReturnClasses/PrimeBlock.lean). Prove one spectral factor per axis and recover the full mixed test. Check [exterior cohomology, asymmetric tests, the blank window and simultaneous limits](Curvy/ReturnClasses/BlockExterior.lean).
+- [x] [Classify loss of information](Curvy/ReturnClasses/SpectralLoss.lean) on positive primitive candidates and verify a collision with fixed endpoints.
+- [ ] Reconstruct the relative marks by shifting one input of the mixed pairing and prove compatibility under changes of precision. Specify the normalization when a face has depth zero.
+- [ ] Construct the global restriction maps that retain these data. Derive the local marks and real symmetry from the proposed source and check the three requirements below.
 
-Advance to a global claim only when the same construction passes all three tests.
+The checks above start with a supplied diagram. An intrinsic global claim requires three further checks.
 
 - **Arithmetic.** The finite restriction gives the four-face test, including the [repeated-label lower bound](Curvy/ReturnClasses/Repeated.lean) and the [six-distinct-label obstruction](Curvy/ReturnClasses/DetectedGaps.lean). Prove where the marks and depth rule come from.
 - **Spectral.** Forgetting the marks recovers the [exterior quotient](Curvy/ExteriorCohomology.lean) and [signed trace](Curvy/ExteriorTrace.lean), including both boundary terms, the real place and analytic orders. Test asymmetric smooth compact inputs and the blank prime window around $\log 6$.

@@ -54,7 +54,9 @@ The [exterior complex](exterior-complex.md) implements the two orientations usin
 
 [Two-copy rotations](../Curvy/RealStationary.lean) force a normalized differentiable profile to have Gaussian shape. [Gluing](../Curvy/RealGluing.lean) the two exterior equations with nonzero output fixes the width, implies Fourier self-duality and excludes the [symmetric multiplier](../Curvy/ExteriorControl.lean) that adds a spectral point at 2. The right exterior equation alone permits any positive width.
 
-**Next objective.** The [two-face test](shared-label.md) now gives a finite trace on a shared residue basis. Extend it to the [four-face diagram](../ROADMAP.md#4-test-one-global-construction) while recovering a single unmarked exterior factor per prime. A global theory must also justify the rotation symmetry at the real place. A Hilbert completion and positivity remain open.
+**Four-face comparison.** [One simultaneous return per prime](four-faces.md) now gives both exterior Euler products, the same theta quotient, the signed trace for asymmetric tests and the mixed four-face test. Independent refinements of prime sets and precision work for a fixed diagram. Forgetting the mixed data loses the arithmetic test whenever one label has a repeated prime factor.
+
+**Next objective.** [Retain the relative residues](../ROADMAP.md#4-test-one-global-construction) through refinement and global restriction. The source of the marks, the rotation symmetry at the real place, a Hilbert completion and positivity remain open.
 
 ## Completed first Lean work package
 
