@@ -71,6 +71,7 @@ public import Curvy.PacketPrimeTrace
 public import Curvy.PacketTopology
 public import Curvy.PinchedObservations
 public import Curvy.PositiveForms
+public import Curvy.PrimeOrders.DoubleReading
 public import Curvy.PrimeOrders.Flags
 public import Curvy.PrimeOrders.Frequencies
 public import Curvy.PrimeOrders.FullDepth
