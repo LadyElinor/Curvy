@@ -72,6 +72,8 @@ public import Curvy.PacketTopology
 public import Curvy.PinchedObservations
 public import Curvy.PositiveForms
 public import Curvy.PrimeVertical
+public import Curvy.PrimeWindow.Companion
+public import Curvy.PrimeWindow.Grid
 public import Curvy.PrimitiveAverage
 public import Curvy.PrimitivePacketTrace
 public import Curvy.RadicalAverage
