@@ -4,6 +4,8 @@
 
 The arithmetic normalization comes from [Levent Alpöge’s announcement, page 3](https://alpo.ge/remark.pdf). Curvy proves the implication in its pinned Mathlib environment. It imports no external RH result. The integral lifts below are elementary affine maps. The development makes no claim about theta lifts between unitary groups, Galois cohomology or Dirichlet characters. The [separate external comparison](rh-bridge.md) has its own version and verification record.
 
+[The integer-block extension](layer-blocks.md) reduces the same premise to prime-only samples. It proves a uniform sublinear estimate for signed LCM layers and computes the leading cost of discarding repeated powers.
+
 ## The exact statement
 
 Write $\gamma$ for the Euler–Mascheroni constant and $\Lambda$ for the von Mangoldt function. Set
@@ -27,6 +29,7 @@ One window must work for **every real argument** in the interval. The window can
 | [`window_iff`](../Curvy/PrimeWindow/Test.lean) | `Upper` iff the corresponding lower bound for the signed marked trace, for any supplied diagram, marks and caps |
 | [`upper_iff_layers` and `upper_iff_certificate`](../Curvy/PrimeWindow/Determinant.lean) | `Upper` iff the factorial and LCM bound on windows, also iff an integer matrix certificate on windows |
 | [`upper_iff_grid`](../Curvy/PrimeWindow/Grid.lean) | `Upper` iff a finite list of LCM comparisons passes on arbitrarily late windows for each allowance |
+| [`upper_iff_primes`](../Curvy/PrimeWindow/PrimeBlocks.lean) | `Upper` iff the prime-only test passes on arbitrarily late integer blocks for every positive allowance |
 | [`rh_of_grid`](../Curvy/PrimeWindow/Grid.lean) | Passing the quantified grid criterion implies Mathlib’s `RiemannHypothesis` |
 | [`energy_of_marked`](../Curvy/PrimeWindow/Criterion.lean) | The marked inequality on the arithmetic windows implies the one-step energy upper bound at every spectral height cutoff |
 

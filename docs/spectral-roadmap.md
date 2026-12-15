@@ -66,7 +66,9 @@ The [exterior complex](exterior-complex.md) implements the two orientations usin
 2. [`upper_iff_grid`](../Curvy/PrimeWindow/Grid.lean) reduces that arithmetic input to a finite set of real comparisons for each window. The proof handles the loss from flooring the weights by decreasing the allowance and moving to a later window.
 3. [`squeeze` and `auxiliary_cost`](../Curvy/PrimeWindow/Determinant.lean) show that the prescribed divisor already attains the minimum ordinary cost in the tested class of integer matrices.
 
-**Next objective.** [Control the LCM layers](../ROADMAP.md#next-arithmetic-checks) uniformly. The analytic implication is complete for zeta. The window estimate, a character-family extension and any derivation of the finite weights from a global construction remain outside that result.
+[Signed LCM layers](layer-blocks.md) extend this comparison to integer samples alone. For every positive cap $m$, the centered sum $E_m(N)$ is $o(N)$ uniformly as $N/m$ grows. The proof uses the ordinary prime number theorem at bounded caps. At $N=n^3$ and cap $n$, prime squares cost $(2+o(1))n^2$ and higher powers together cost $o(n^2)$. Lean proves the resulting [prime-only condition](../Curvy/PrimeWindow/PrimeBlocks.lean) equivalent to the original arithmetic premise, after quantifying over allowances and thresholds.
+
+**Next objective.** [Control the change in the prime deficit](../ROADMAP.md#next-experiment-on-prime-increments) across adjacent samples. The one-sided $n^{2+\varepsilon}$ bound on arbitrarily late whole blocks remains open here. Extensions to Dirichlet characters and a global derivation of the weights are separate research questions.
 
 ## Completed first Lean work package
 

@@ -18,7 +18,9 @@
 
 **Prime windows.** The [one-sided criterion](docs/prime-window.md) now links the signed trace to Mathlib’s RH. At a proposed window it is enough to check a finite grid of factorial and LCM comparisons with real thresholds, allowing a smaller exponent allowance and later windows. The proof that suitable windows exist for every allowance remains open.
 
-**Next Lean task.** Bound the change in the LCM product between adjacent grid cells and separate the deterministic main term from the signed error. Use the exact factorial split as a control. Retain the independent problem of constructing the global source of the marks.
+**Integer blocks.** [The LCM layer calculation](docs/layer-blocks.md) reduces the same arithmetic premise to a sum over primes at integer indices. Removing repetitions from the layers of $(n^3)!$ costs $(2+o(1))n^2$ in the logarithm. Squares account for the leading term. The uniform estimate obtained here is $o(n^3)$.
+
+**Next Lean task.** Compute the change in the prime sum from $n$ to $n+1$, keeping the new layer separate. Test whether estimates on these changes can control the positive deficit across a whole block. The required bound is $n^{2+\varepsilon}$ for every positive $\varepsilon$ on arbitrarily late blocks.
 
 ## Work order
 
@@ -33,7 +35,8 @@
 | 4 · proved locally | Relative residues | Simultaneous mixed coefficient | Recover the shift and commute with independent cap refinements. |
 | 4 · open | Intrinsic marked coefficients | Four-face comparison and real-place work | Derive the marks, support and real action. Retain the relative residues through global restriction. |
 | 5 · proved | One-sided criterion and determinant comparisons | Signed returns, disk estimates and the additive lattice | Prove the implication to RH, the finite grid reduction and the limitation of matrix powers. |
-| 5 · open | Arithmetic lower estimate | Factorial split and uniform rounding | Produce passing windows for every positive allowance beyond every threshold. |
+| 5 · proved | Layer updates, uniform comparison and integer blocks | Factorial split, rounding and the prime number theorem | Account for all four corrections, derive the prime-only test and compute the cost of repeats. |
+| 5 · open | Arithmetic lower estimate | Prime-only blocks | Produce passing blocks for every positive allowance beyond every threshold. |
 
 Continue the release review alongside research. Keep the two comparisons in stage 4 separate from any claim that their common inputs arise intrinsically.
 
@@ -49,7 +52,7 @@ Review the draft in five passes. For each pass check that the public claim follo
 | [Contour comparison](docs/contour-comparison.md) and [exterior complex](docs/exterior-complex.md) | The explicit formula, theta quotient, algebraic spectral multiplicities and graded trace | The local rotation symmetry is supplied. A Hilbert completion and trace-class evolution have separate proof obligations. |
 | [Companions](docs/companions.md) and [four sums](docs/companion-gluing.md) | Exact addition, primitive determinant spectrum, common shifts, finite optimization and the [six-label obstruction](docs/six-label-gap.md) | Controlling the first coordinate leaves the minimum relative gap $c/D$ unchanged. |
 | [Return classes](docs/return-classes.md) and [energy](docs/arithmetic-relations.md) | The joint determinant detects reuse. Its extracted product stabilizes for fixed arithmetic data. Reflection gives a lower bound on energy. | The two separate determinants forget the marks. The matching energy upper bound is RH-equivalent. |
-| [Prime windows](docs/prime-window.md) | The arithmetic premise implies RH. A finite grid per window suffices after quantifying over allowances and thresholds. | The existence of such windows is open here. The proof covers zeta alone. |
+| [Prime windows](docs/prime-window.md) and [integer blocks](docs/layer-blocks.md) | The arithmetic premise implies RH. The quantified prime-only test is equivalent to that premise. | Keep $o(n^3)$ separate from the open one-sided $n^{2+\varepsilon}$ estimate. The proof covers zeta alone. |
 
 ### Release checklist
 
@@ -142,11 +145,25 @@ The [prime-window guide](docs/prime-window.md) has the exact quantifiers, sign c
 
 ### Next arithmetic checks
 
-Keep $m$ fixed across the window. Write $L(n)=\operatorname{lcm}(1,\dots,n)$, $J(n)=L(n)/L(n-1)$ and $P_m(N)=\prod_{j=1}^m L(\lfloor N/j\rfloor)$.
+- [x] Prove the [adjacent update](Curvy/PrimeWindow/Adjacent.lean) on both sides of the factorial split, including empty and saturated caps and the exact exponent at a prime power.
+- [x] Separate [the smooth term](Curvy/PrimeWindow/Centering.lean) from the signed Chebyshev error. Prove [uniform bounds](Curvy/PrimeWindow/LayerComparison.lean) for the factorial, harmonic, endpoint and rounding corrections.
+- [x] Derive [$E_m(N)=o(N)$](Curvy/PrimeWindow/Uniform.lean) as $N/m$ tends to infinity, with one threshold for all positive $m$. Use the ordinary prime number theorem at a fixed cap, then change caps.
+- [x] Replace the real grid by [integer blocks](Curvy/PrimeWindow/CubeWindows.lean). Compute the [quadratic contribution of squares](Curvy/PrimeWindow/Repetitions.lean) and prove the [prime-only criterion](Curvy/PrimeWindow/PrimeBlocks.lean). Test passing and failing finite blocks with [outward rounding](scripts/check_layers.py).
+- [ ] Establish the required one-sided bound independently, or identify a specific obstruction to the proposed estimate. A finite sample or an identity with `Upper` does not settle the estimate.
 
-1. Prove $P_m(N+1)=P_m(N)\prod_{j\mid N+1,\ j\le m}J((N+1)/j)$. Check $m=0$, $m>N$ and a change at a perfect power. Use the complementary product for $j>m$ to check the factorial recurrence.
-2. Separate the smooth part of $\log P_m(N)$ from $\sum_{j=1}^m(\psi(N/j)-N/j)$. Quantify the factorial, harmonic-number and endpoint errors at the actual sample $x_N=\max(Y,N/m)$. Check that the errors fit inside the allowance uniformly in the window.
-3. Seek a lower estimate on this signed sum across the entire grid. Require an argument independent of RH, `Upper`, the matching energy bound or any equivalent input. If the estimate fails for a proposed model, record the precise hypothesis that fails.
+### Next experiment on prime increments
+
+Put $A(n)=n^3 H_n-\sum_{j=1}^n\theta(n^3/j)$, with $H_n$ the harmonic number. The new target is $A(n)\le n^{2+\varepsilon}$ throughout arbitrarily late integer blocks. The following steps are proposed.
+
+1. Derive the adjacent-index identity below in Lean and check it against direct primorial products. Separate the new layer at $(n+1)^2$ from the existing $n$ layers.
+
+$$
+A(n+1)-A(n)=((n+1)^3-n^3)H_n+(n+1)^2-\theta((n+1)^2)
+-\sum_{j=1}^{n}\big(\theta((n+1)^3/j)-\theta(n^3/j)\big).
+$$
+
+2. Measure repeated contributions from the same prime across these short intervals. Keep their signs and multiplicities. Use the observed pass at 24, failure at 25 and pass at 26 with $\varepsilon=1/4$ to reject tests based on monotone success.
+3. Seek a lower bound for the cumulative signed increments of the prime sum together with a bound at the first index. Give explicit losses for both. A proof must work for every requested allowance and every starting threshold. Keep the independent source of the marks in stage 4 open.
 
 An arbitrary nonzero integer determinant divisible by the prescribed product has absolute value at least that product. The diagonal experiment attains equality for every mark. Any new estimate based on matrices needs an independent bound on their ordinary size. The arithmetic grid and the global coefficient problem in stage 4 can be investigated independently.
 

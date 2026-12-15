@@ -33,10 +33,18 @@ every $\theta=1/2+\varepsilon$ implies RH. The
 [arithmetic premise](Curvy/PrimeWindow/Criterion.lean) remains open here.
 
 Each proposed window admits a [finite test](Curvy/PrimeWindow/Grid.lean)
-using factorials and least common multiples. The same integral return
+using factorials and least common multiples. A further
+[reduction to integer blocks](docs/layer-blocks.md) uses primes alone.
+Removing higher powers costs $(2+o(1))n^2$ in the logarithm of the first
+$n$ layers of $(n^3)!$. Prime squares account for the leading term.
+The prime deficit is $o(n^3)$ unconditionally. The required one-sided
+$n^{2+\varepsilon}$ bound on arbitrarily late blocks remains open.
+
+The same integral return
 map detects [repeated factors](Curvy/PrimeWindow/Companion.lean) in a
 primitive sum. Powering a companion preserves the original height
-inequality with the same constant. Neither uniform bound is proved.
+inequality with the same constant. The bounds needed for abc and RH
+remain open here.
 
 The [completion roadmap](ROADMAP.md) separates the first release checklist
 from the open research questions. A [two-variable determinant](docs/joint-determinant.md)
@@ -525,7 +533,7 @@ python3 scripts/verify.py
 [verify.py](scripts/verify.py) stops at the first failure. It runs the
 arithmetic geometry, cohomology, companion, [four-face](scripts/check_four_faces.py),
 [gluing](scripts/check_gluing.py), independent-tower,
-[joint determinant](scripts/check_joint_determinant.py), Möbius,
+[joint determinant](scripts/check_joint_determinant.py), [LCM layer](scripts/check_layers.py), Möbius,
 [prime-window](scripts/check_prime_window.py), [resolution](scripts/check_resolution.py), return-class and specialization
 controls, checks that each refuses optimized Python, builds Curvy, runs the
 [project-wide axiom audit](scripts/audit_all.lean) and checks each
