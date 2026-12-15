@@ -13,6 +13,7 @@ public import Curvy.CohomologySupport
 public import Curvy.CohomologyTrace
 public import Curvy.CompactPrimeTests
 public import Curvy.Companions.Flexible
+public import Curvy.Companions.GapExamples
 public import Curvy.Companions.Normalization
 public import Curvy.Companions.Search
 public import Curvy.Companions.Symbols
@@ -81,6 +82,7 @@ public import Curvy.ResidueTransfer
 public import Curvy.ReturnClasses.Pencils
 public import Curvy.ReturnClasses.JointDepthZero
 public import Curvy.ReturnClasses.ArithmeticSupport
+public import Curvy.ReturnClasses.DetectedGaps
 public import Curvy.ReturnClasses.Projection
 public import Curvy.ReturnClasses.Repeated
 public import Curvy.ReturnComparison

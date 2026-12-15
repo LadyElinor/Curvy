@@ -1,0 +1,274 @@
+{
+  "checkpoints": [
+    {
+      "total": 16,
+      "distinct": 80,
+      "max_gap": 2,
+      "max_ratio": 2
+    },
+    {
+      "total": 32,
+      "distinct": 896,
+      "max_gap": 4,
+      "max_ratio": 5
+    },
+    {
+      "total": 64,
+      "distinct": 7340,
+      "max_gap": 4,
+      "max_ratio": 5
+    },
+    {
+      "total": 81,
+      "distinct": 15122,
+      "max_gap": 7,
+      "max_ratio": 7
+    },
+    {
+      "total": 100,
+      "distinct": 28074,
+      "max_gap": 7,
+      "max_ratio": 7
+    },
+    {
+      "total": 128,
+      "distinct": 60760,
+      "max_gap": 8,
+      "max_ratio": 7
+    },
+    {
+      "total": 192,
+      "distinct": 205076,
+      "max_gap": 9,
+      "max_ratio": 9
+    },
+    {
+      "total": 256,
+      "distinct": 488518,
+      "max_gap": 9,
+      "max_ratio": 9
+    }
+  ],
+  "records": [
+    {
+      "total": 7,
+      "inputs": [
+        2,
+        1,
+        4
+      ],
+      "delta": 210,
+      "gap": "3/2",
+      "gap8_over_delta": "2187/17920",
+      "levels": [
+        2,
+        1,
+        7,
+        14
+      ],
+      "witness": [
+        8,
+        5,
+        22
+      ]
+    },
+    {
+      "total": 9,
+      "inputs": [
+        1,
+        3,
+        5
+      ],
+      "delta": 30,
+      "gap": "8/5",
+      "gap8_over_delta": "8388608/5859375",
+      "levels": [
+        2,
+        1,
+        2,
+        1
+      ],
+      "witness": [
+        1,
+        7,
+        13
+      ]
+    },
+    {
+      "total": 11,
+      "inputs": [
+        2,
+        1,
+        8
+      ],
+      "delta": 66,
+      "gap": "5/2",
+      "gap8_over_delta": "390625/16896",
+      "levels": [
+        2,
+        1,
+        13,
+        14
+      ],
+      "witness": [
+        20,
+        11,
+        100
+      ]
+    },
+    {
+      "total": 25,
+      "inputs": [
+        8,
+        1,
+        16
+      ],
+      "delta": 510,
+      "gap": "7/2",
+      "gap8_over_delta": "5764801/130560",
+      "levels": [
+        1,
+        4,
+        4,
+        23
+      ],
+      "witness": [
+        28,
+        5,
+        112
+      ]
+    },
+    {
+      "total": 27,
+      "inputs": [
+        2,
+        9,
+        16
+      ],
+      "delta": 330,
+      "gap": "9/2",
+      "gap8_over_delta": "14348907/28160",
+      "levels": [
+        12,
+        3,
+        7,
+        4
+      ],
+      "witness": [
+        2,
+        27,
+        88
+      ]
+    },
+    {
+      "total": 32,
+      "inputs": [
+        5,
+        2,
+        25
+      ],
+      "delta": 210,
+      "gap": "22/5",
+      "gap8_over_delta": "27437936768/41015625",
+      "levels": [
+        26,
+        2,
+        8,
+        4
+      ],
+      "witness": [
+        67,
+        32,
+        445
+      ]
+    },
+    {
+      "total": 81,
+      "inputs": [
+        1,
+        49,
+        31
+      ],
+      "delta": 6510,
+      "gap": "146/31",
+      "gap8_over_delta": "103226891762442368/2776160326870455",
+      "levels": [
+        2,
+        89,
+        38,
+        1
+      ],
+      "witness": [
+        11,
+        609,
+        487
+      ]
+    },
+    {
+      "total": 81,
+      "inputs": [
+        1,
+        63,
+        17
+      ],
+      "delta": 3570,
+      "gap": "120/17",
+      "gap8_over_delta": "1433272320000000/830115135479",
+      "levels": [
+        1,
+        247,
+        7,
+        1
+      ],
+      "witness": [
+        1,
+        159,
+        137
+      ]
+    },
+    {
+      "total": 128,
+      "inputs": [
+        3,
+        98,
+        27
+      ],
+      "delta": 21210,
+      "gap": "8",
+      "gap8_over_delta": "8388608/10605",
+      "levels": [
+        136,
+        8,
+        23,
+        1
+      ],
+      "witness": [
+        13,
+        742,
+        333
+      ]
+    },
+    {
+      "total": 169,
+      "inputs": [
+        7,
+        121,
+        41
+      ],
+      "delta": 246246,
+      "gap": "4874/287",
+      "gap8_over_delta": "159240745873931606985206722688/5667536983437051022583283",
+      "levels": [
+        20,
+        6,
+        8,
+        54
+      ],
+      "witness": [
+        79,
+        3377,
+        1159
+      ]
+    }
+  ]
+}

@@ -1,12 +1,15 @@
 """Exact controls for the four sums in Curvy.Companions. Python 3.8+."""
 
 from collections import Counter
+import json
+from pathlib import Path
 from fractions import Fraction
 from functools import lru_cache
 from math import gcd, prod
 
 from check_companions import strip, support
 from companion_search import solve
+from gap_records import CUTOFFS, Records, delta, extend, labels
 
 
 @lru_cache(maxsize=None)
@@ -93,7 +96,7 @@ def check_search(base, counts, bound, shared):
     assert cost <= common
     counts["improved"] += int(cost < common)
     if a+b+d > 32:
-        return
+        return best
     # Independent exhaustive search in the full positive residue box.
     # Compute both outer targets directly, with no modular inverse or pruning.
     options = []
@@ -108,6 +111,7 @@ def check_search(base, counts, bound, shared):
     assert (k, l) == best["levels"][:2]
     assert cost == Fraction(score, a*b*d)
     counts["exhaustive"] += 1
+    return best
 
 
 def check_chain(base, counts):
@@ -139,7 +143,7 @@ def check_chain(base, counts):
     basic = (period*U, period*V, period*(d*U+c*V)//b, period*(e*U+a*V)//b)
     factor = 1 if len({m % 2 for m in basic}) == 1 else 2
     counts["doubled"] += int(factor == 2)
-    check_search(base, counts, 2*P, factor*period)
+    best = check_search(base, counts, 2*P, factor*period)
     for k, l in [(i, j) for i in range(1, 4) for j in range(1, 4)] + [
             (period, period), (2*period, 2*period)]:
         u, v = k*U, l*V
@@ -156,6 +160,7 @@ def check_chain(base, counts):
             start = lift(base, target)
             assert start
             check_lift(base, target, start, parity)
+    return best
 
 
 def separated_cases():
@@ -191,6 +196,53 @@ def separated_cases():
             assert primitive(1, 3*Q-1, 5)
 
 
+def check_record(row):
+    """Independently exhaust the entire positive triangle up to the recorded score."""
+    a, b, d = base = row["inputs"]
+    U, V, W, T = minima(*base)
+    k, l, i, j = row["levels"]
+    best = d*k*U + a*l*V
+    assert Fraction(best, a*b*d) == Fraction(row["gap"])
+    assert delta(*base) == row["delta"]
+    assert all(level > 0 for level in row["levels"])
+    assert primitive(*base) and primitive(*row["witness"])
+    for (r, s), (x, y), m in zip(edges(*base), edges(*row["witness"]), (k*U, l*V, i*W, j*T)):
+        assert r*y-s*x == m
+    found = []
+    for m in range(1, (best-a*V)//(d*U)+1):
+        for n in range(1, (best-d*m*U)//(a*V)+1):
+            u, v = m*U, n*V
+            w, rw = divmod(d*u+(a+b)*v, b)
+            t, rt = divmod((b+d)*u+a*v, b)
+            if rw or rt or w % W or t % T:
+                continue
+            if len({value % 2 for value in (u, v, w, t)}) == 1:
+                found.append((d*u+a*v, m, n))
+    assert min(found) == (best, k, l)
+
+
+def distinct_cases():
+    for n in range(2, 15):
+        t = 2**n
+        base = t*t, 1, 2*t
+        c, e, f = t*t+1, 2*t+1, (t+1)**2
+        assert primitive(*base) and len(set(labels(*base))) == 6
+        assert delta(*base) == radical(2*c*e*(t+1)) <= 24*t**4
+        best = solve(*base)["minimum_gap"]
+        u, v, w, _ = best["determinants"]
+        h, r = divmod(2*u, t*t)
+        j, s = divmod(v, t)
+        assert r == s == 0 and min(h, j) > 0
+        assert w == 2*t*u+c*v and w % (t+1) == (h+2*j) % (t+1) == 0
+        gap = Fraction(best["end_gap"])
+        assert gap == Fraction(h+j, 2) >= Fraction(t+2, 4)
+        assert (4*gap == t+2) == (layer(c) == layer(e) == 1)
+        assert primitive(*best["witness"]) and f == sum(base)
+    # The fourth-root obstruction needs no factorization of these enormous inputs.
+    for k in range(25):
+        assert pow(2, 3**k, 3**(k+1)) == 3**(k+1)-1
+
+
 def main():
     if not __debug__:
         raise SystemExit("Run without -O to keep assertions enabled")
@@ -203,17 +255,33 @@ def main():
     example = solve(1, 31, 3)
     assert example["least_shared"]["end_gap"] == "98/3"
     assert example["minimum_gap"]["witness"] == (1, 47, 5)
+    assert example["minimum_gap"]["end_gap"] == "2/3"
+    assert solve(1, 31, 1)["minimum_gap"]["end_gap"] == "16"
+    assert solve(1, 63, 17)["minimum_gap"]["end_gap"] == "120/17"
     counts = Counter()
+    results = Records()
     for f in range(3, 101):
         for a in range(1, f-1):
             for b in range(1, f-a):
                 d = f-a-b
                 if primitive(a, b, d):
-                    check_chain((a, b, d), counts)
+                    row = check_chain((a, b, d), counts)
+                    if len(set(labels(a, b, d))) == 6:
+                        results.observe((a, b, d), row)
+        results.checkpoint(f)
     assert counts == {"chains": 29691, "doubled": 14122, "improved": 22629,
                       "exhaustive": 1085, "balanced": 723, "distinct": 718,
                       "primitive": 388, "shifted": 207}, counts
     print(dict(counts))
+    assert results.count == 28074
+    extend(results, 101, max(CUTOFFS))
+    fixture = Path(__file__).resolve().parents[1] / "docs" / "gap-records.json"
+    assert results.data() == json.loads(fixture.read_text(encoding="utf-8"))
+    assert results.count == 488518
+    for row in results.records:
+        check_record(row)
+    print(f"PASS: {results.count} six-label diagrams, {len(results.records)} record certificates")
+    distinct_cases()
     separated_cases()
     print("PASS: four-face compatibility, shared periods and flexible levels")
 
