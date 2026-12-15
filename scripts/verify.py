@@ -8,7 +8,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 CONTROLS = (
     "arithmetic_geometry", "cohomology", "companions", "four_faces", "gluing",
-    "independent_towers", "joint_determinant", "layers", "moebius", "prime_orders",
+    "independent_towers", "joint_determinant", "layers", "local_x", "moebius", "prime_orders",
     "prime_window", "resolution",
     "return_classes", "specialization",
 )

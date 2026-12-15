@@ -73,9 +73,13 @@ public import Curvy.PinchedObservations
 public import Curvy.PositiveForms
 public import Curvy.PrimeOrders.Flags
 public import Curvy.PrimeOrders.Frequencies
+public import Curvy.PrimeOrders.FullDepth
+public import Curvy.PrimeOrders.Integrated
 public import Curvy.PrimeOrders.Obstruction
+public import Curvy.PrimeOrders.Readings
 public import Curvy.PrimeOrders.Reduction
 public import Curvy.PrimeOrders.SharedInput
+public import Curvy.PrimeOrders.ZeroWeights
 public import Curvy.PrimeVertical
 public import Curvy.PrimeWindow.Companion
 public import Curvy.PrimeWindow.Grid
