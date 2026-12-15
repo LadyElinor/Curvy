@@ -2,9 +2,12 @@
 
 The [repository roadmap](../ROADMAP.md) tracks release, arithmetic and
 spectral work together. The two outstanding spectral benchmarks here
-are the real-place input and the precise zero count. In parallel, the
-[joint determinant experiment](joint-determinant.md) tests what must
-be retained before forming the two exterior determinant products.
+are the real-place input and the precise zero count. The verified
+[joint determinant](joint-determinant.md) retains the mixed trace before
+the two exterior products are formed. Simultaneous substitution at
+residual depth zero gives a vanishing product in the open strip.
+[Finite arithmetic support](resolution.md) gives a stable extracted
+product for a supplied triple. A global coefficient construction remains open.
 
 **Stages 1–4 are proved for the test class below.** [The contour comparison](contour-comparison.md) establishes the classical formula with multiplicities. Stage 5 now has a [verified algebraic candidate](theta-trace.md) built without a zero list. Its lattice relation equals twice the entire xi function. The [exterior complex](exterior-complex.md) derives this relation from local determinants and a Gaussian. The choice of real-place input matters.
 

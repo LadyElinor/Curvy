@@ -11,7 +11,7 @@ At each prime dividing $N$, use the valuation $v_p(N)$ for the residue depth. Ta
 
 The last test is exactly [companion reuse](companions.md). The distinction is **when we pair the two directions**. Taking the determinants separately loses the relative positions of the marks. When $M>1$, even the values of both determinant functions at every complex parameter cannot reconstruct the third row for arbitrary marks.
 
-The model takes the full valuations of $N$ as input depths. Its trace calculation recovers a cost already present in that input. It supplies no bound on $M/(ab)=c/D$.
+The original model specifies the full valuations of $N$ as input depths. The [quotient construction](resolution.md) now recovers those depths from the supplied $N$, with a stopping test using successive quotient sizes. It supplies no bound on $M/(ab)=c/D$.
 
 ## A local complex from a return
 
@@ -125,9 +125,7 @@ The theorem **mixed_gluing** uses the product of these pairings to test the four
 
 The finite complex therefore detects a compatibility cost using the matrices that supply Curvy's local spectral factors. The existing global trace still uses the separate determinants. A further construction would have to retain the relative marking through the passage to global coefficients and explain why the arithmetic depths and marks are required. The calculations give neither such a coefficient theory nor a new estimate toward abc or RH.
 
-The next [joint determinant experiment](joint-determinant.md) proposes a
-way to keep both axes and the mixed coefficient. The exact finite checks
-there are separate from the Lean theorems on this page.
+The [joint determinant](joint-determinant.md) retains the relative marking in one coefficient. Its two axes specialize to the separate determinants. [Averaging over lifts](resolution.md#refining-a-mark) recovers the pairing at any coarser level. For a fixed triple the locally extracted product stabilizes under joint refinement of precision and prime support. At depth zero, simultaneously evaluating and multiplying the full factors gives zero in the open strip.
 
 ## Reproduce
 

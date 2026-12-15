@@ -19,9 +19,10 @@ covers the Euler product, distinct zero heights and the finite-circle count.
 The additional modules test the algebraic consequences of specific trace models.
 
 The [completion roadmap](ROADMAP.md) separates the first release checklist
-from the open research questions. The next proposed Lean task is a
-[two-variable determinant](docs/joint-determinant.md) that keeps both
-spectral factors and tests additive compatibility in one matrix.
+from the open research questions. A [two-variable determinant](docs/joint-determinant.md)
+now recovers both local spectral factors on its axes. Its mixed coefficient
+tests additive compatibility. [Resolution and support](docs/resolution.md)
+explain how to recover the arithmetic depths from a supplied integer.
 
 The [specialization test](#arithmetic-specialization-at-2) found extra
 invariant classes at 2. The [higher cohomology calculation](#higher-cohomology-and-supports)
@@ -118,6 +119,16 @@ determines $D=\operatorname{rad}(abc)$ at the specified depths. Pairing
 the return with its transpose gives $abc/D$. With two input translations
 the pairing tests companion reuse, including across four relations.
 The separate exterior determinants forget these translations.
+
+[JointDeterminant](Curvy/ReturnClasses/JointDeterminant.lean) keeps the
+relative translation in $[XY]\det(I-XR_u-YR_v^{\mathsf T})$. Extracting
+the local values before multiplication gives the exact score for a
+fixed triple once the precision and prime set are sufficient. At
+$1+8=9$ the marks $(8,20)$ and $(8,9)$ give 12 and 0 at every precision
+$k\ge3$. [Simultaneous evaluation](Curvy/ReturnClasses/JointDepthZero.lean)
+of the unmodified depth-zero factors gives a product converging to zero
+throughout the open strip. The existing exterior products use separate
+half-planes.
 
 For $(1,2^n-1,1)$ with $n\ge1$, every positive compatible assignment
 forces $z-x\ge2^{n-1}$ even at independent levels. Equal labels here
@@ -448,8 +459,9 @@ python3 scripts/verify.py
 
 [verify.py](scripts/verify.py) stops at the first failure. It runs the
 arithmetic geometry, cohomology, companion, gluing, independent-tower,
-Möbius, return-class and specialization controls, checks that each refuses optimized
-Python, builds Curvy, runs the
+[joint determinant](scripts/check_joint_determinant.py), Möbius,
+[resolution](scripts/check_resolution.py), return-class and specialization
+controls, checks that each refuses optimized Python, builds Curvy, runs the
 [project-wide axiom audit](scripts/audit_all.lean) and checks each
 topic report in `scripts/audit_*.lean`.
 
@@ -466,6 +478,10 @@ ordinary verification run.
 ```sh
 python3 scripts/verify.py --replay
 ```
+
+The [verification record](docs/verification.md) identifies the source commit,
+dependency revisions, clean build and kernel replay results for the marked
+return comparison.
 
 The grouped command `lake env leanchecker Curvy` previously exited with
 signal 11 on Lean 4.36.0. The runner checks each component in a separate
