@@ -20,10 +20,16 @@ public import Curvy.Companions.Symbols
 public import Curvy.CongruenceTime
 public import Curvy.ContourBoundary
 public import Curvy.ContourTest
+public import Curvy.CountingEuler
+public import Curvy.CountingGamma
+public import Curvy.CountingJensen
 public import Curvy.CountingLaw
+public import Curvy.CountingRectangle
+public import Curvy.CountingTurns
 public import Curvy.CoveredFiltration
 public import Curvy.DensityComparison
 public import Curvy.DiagonalBoundary
+public import Curvy.DigammaAsymptotic
 public import Curvy.DigammaGrowth
 public import Curvy.DiskContinuation
 public import Curvy.DiskEstimate
@@ -70,7 +76,9 @@ public import Curvy.PrimitiveAverage
 public import Curvy.PrimitivePacketTrace
 public import Curvy.RadicalAverage
 public import Curvy.RamifiedRoot
+public import Curvy.RealGluing
 public import Curvy.RealReturn
+public import Curvy.RealStationary
 public import Curvy.RectangleKernel
 public import Curvy.RectangleResidues
 public import Curvy.Redei
@@ -90,6 +98,7 @@ public import Curvy.ReturnGrowth
 public import Curvy.ReturnRigidity
 public import Curvy.ReversibleQuotient
 public import Curvy.RiemannBridge
+public import Curvy.RiemannVonMangoldt
 public import Curvy.RootTowerCoefficients
 public import Curvy.RootTowerLimit
 public import Curvy.RootTowerOrbitTrace
@@ -97,6 +106,7 @@ public import Curvy.RootTowerShells
 public import Curvy.RootTowerTrace
 public import Curvy.Scattering
 public import Curvy.SectorCutoffs
+public import Curvy.SpectralCounting
 public import Curvy.SpectralEnergy
 public import Curvy.SpectralSupport
 public import Curvy.SpectralTests
@@ -125,6 +135,7 @@ public import Curvy.WindowTrace
 public import Curvy.ZeroMultiplicity
 public import Curvy.ZeroTail
 public import Curvy.ZetaGrowth
+public import Curvy.ZetaHalfPlane
 public import Mathlib.Analysis.Complex.Basic
 import Mathlib.Data.Nat.Prime.Int
 import Mathlib.Data.Nat.Prime.Infinite
@@ -318,6 +329,29 @@ theorem finite_circles_below_smooth (P : Finset Nat.Primes) (c : ℝ) (hc : 0 �
     _ ≤ smoothCount T := by
       change _ ≤ u * (Real.log u - 1) + 7 / 8
       linarith
+
+/-- Every fixed finite collection, even after constant rescaling, eventually
+falls below the actual count of strip zeros with multiplicities. -/
+theorem finite_circles_below_count (P : Finset Nat.Primes) (c : ℝ) (hc : 0 ≤ c) :
+    ∀ᶠ T in Filter.atTop, c * (finiteModeCount P T : ℝ) < (zetaZeroCount T : ℝ) := by
+  let L := ∑ p ∈ P, period p
+  let K := c * (1/(2*Real.pi) * L)
+  have hM : Asymptotics.IsBigO Filter.atTop (fun T : ℝ => K*T) (fun T : ℝ => T) :=
+    (Asymptotics.isBigO_refl _ _).const_mul_left K
+  filter_upwards [linear_below_actual_count hM Counting.off_bound,
+    Filter.eventually_ge_atTop (0:ℝ)] with T h ht
+  calc
+    _ ≤ c * (T/(2*Real.pi) * L) :=
+      mul_le_mul_of_nonneg_left (finiteModeCount_le P ht) hc
+    _ = K*T := by unfold K; ring
+    _ ≤ |K*T| := le_abs_self _
+    _ < _ := h
+
+theorem finite_circles_below_spectrum (D : Descent.Levels) (P : Finset Nat.Primes)
+    (c : ℝ) (hc : 0 ≤ c) :
+    ∀ᶠ T in Filter.atTop, c * (finiteModeCount P T : ℝ) < (Descent.spectralCount D T : ℝ) := by
+  simp_rw [Descent.spectralCount_eq]
+  exact finite_circles_below_count P c hc
 
 end
 

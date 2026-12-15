@@ -106,13 +106,16 @@ theorem pole_principal (p : ℂ) (hp : p = 0 ∨ p = 1) :
 
 def Clear (R : ℝ) := ∀ z : ZeroTail.Zero, height z ≠ R
 
-theorem finite_formula {g : ℝ → ℂ} (hg : Continuous g) (hc : HasCompactSupport g)
-    {R : ℝ} (hr : 0 < R) (hR : Clear R) : FiniteFormula g R := by
+/-- The same residue calculation admits the constant test for counting. -/
+theorem entire_formula {H : ℂ → ℂ} (ha : Differentiable ℂ H)
+    {R : ℝ} (hr : 0 < R) (hR : Clear R) :
+    boundary (fun t => logDeriv completedRiemannZeta t * H t) (-1/2) (3/2) R =
+      2 * π * I * ((∑ z ∈ below R, (order z : ℂ) * H z.val) - (H 0 + H 1)) := by
   classical
   let U := (below R).image (fun z => z.val)
   let S := insert (0 : ℂ) (insert 1 U)
   let w := fun p : ℂ => (if p = 0 ∨ p = 1 then (-1 : ℂ)
-    else (analyticOrderNatAt riemannZeta p : ℂ)) * test g p
+    else (analyticOrderNatAt riemannZeta p : ℂ)) * H p
   have away (z : ZeroTail.Zero) : z.val ≠ 0 ∧ z.val ≠ 1 :=
     ⟨fun e => by simpa [e] using z.property.2.1, fun e => by simpa [e] using z.property.2.2⟩
   have mem (p : ℂ) : p ∈ S ↔ p = 0 ∨ p = 1 ∨ ∃ z ∈ below R, z.val = p := by
@@ -124,9 +127,9 @@ theorem finite_formula {g : ℝ → ℂ} (hg : Continuous g) (hc : HasCompactSup
     · norm_num [inside, hr]
     · exact ⟨by linarith [z.property.2.1], by linarith [z.property.2.2],
         lt_of_le_of_ne (mem_below.mp hz) (hR z)⟩
-  have hpr : ∀ p ∈ S, principal (integrand g) p (w p) := by
+  have hpr : ∀ p ∈ S, principal (fun t => logDeriv completedRiemannZeta t * H t) p (w p) := by
     intro p hp
-    apply principal_weight _ ((entire hg hc).analyticAt p)
+    apply principal_weight _ (ha.analyticAt p)
     by_cases h : p = 0 ∨ p = 1
     · rw [ite_eq_left h]; exact pole_principal p h
     rw [ite_eq_right h]
@@ -134,33 +137,38 @@ theorem finite_formula {g : ℝ → ℂ} (hg : Continuous g) (hc : HasCompactSup
     · exact False.elim (h (Or.inl h0))
     · exact False.elim (h (Or.inr h1))
     · simpa only [order, ofReal_natCast] using zero_principal z
-  have hd : ∀ z, box R z → (∀ p ∈ S, z ≠ p) → DifferentiableAt ℂ (integrand g) z := by
+  have hd : ∀ z, box R z → (∀ p ∈ S, z ≠ p) → DifferentiableAt ℂ (fun t => logDeriv completedRiemannZeta t * H t) z := by
     intro z hz hn
     have h : regular z ≠ 0 := by
       intro h0
       let u : ZeroTail.Zero := ⟨z, regular_zero_strip h0⟩
       exact hn z ((mem z).mpr (Or.inr (Or.inr ⟨u, mem_below.mpr hz.2.2, rfl⟩))) rfl
-    exact (completed_diff (hn 0 (by simp [S])) (hn 1 (by simp [S])) h).mul (entire hg hc z)
-  have hv : ∑ p ∈ U, w p = ∑ z ∈ below R, term g z := by
+    exact (completed_diff (hn 0 (by simp [S])) (hn 1 (by simp [S])) h).mul (ha z)
+  have hv : ∑ p ∈ U, w p = ∑ z ∈ below R, (order z : ℂ) * H z.val := by
     unfold U
     rw [Finset.sum_image (g := fun z : ZeroTail.Zero => z.val) (fun _ _ _ _ e => Subtype.ext e)]
     apply Finset.sum_congr rfl
     intro z _
-    simp [w, (away z).1, (away z).2, term, order, argument, test]
+    simp [w, (away z).1, (away z).2, order]
   have hn : 0 ∉ U ∧ 1 ∉ U := by
     simp only [U, Finset.mem_image]
     constructor
     · rintro ⟨z,_,hz⟩; exact (away z).1 hz
     · rintro ⟨z,_,hz⟩; exact (away z).2 hz
+  rw [residues hr S id Function.injective_id w hi hpr hd]
+  unfold S
+  rw [Finset.sum_insert (by simp [hn.1]), Finset.sum_insert hn.2, hv]
+  simp only [w, true_or, or_true, ite_true]
+  ring
+
+theorem finite_formula {g : ℝ → ℂ} (hg : Continuous g) (hc : HasCompactSupport g)
+    {R : ℝ} (hr : 0 < R) (hR : Clear R) : FiniteFormula g R := by
   have h0 : test g 0 = zeroPole g := by simp [test, zeroPole, div_eq_mul_inv]; ring_nf
   have h1 : test g 1 = onePole g := by
     rw [test, onePole, show ((1 : ℂ) - 1/2) / I = -I/2 by rw [div_eq_mul_inv, inv_I]; ring]
-  unfold FiniteFormula
-  rw [residues hr S id Function.injective_id w hi hpr hd]
-  unfold S
-  rw [Finset.sum_insert (by simp [hn.1]), Finset.sum_insert hn.2, hv, poleSum]
-  simp only [w, h0, h1, true_or, or_true, ite_true]
-  ring
+  have h := entire_formula (entire hg hc) hr hR
+  rw [h0,h1] at h
+  exact h
 
 end
 end Curvy.Contour

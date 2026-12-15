@@ -10,7 +10,7 @@ namespace Curvy.DigammaGrowth
 open Complex Filter Topology Set
 noncomputable section
 
-private theorem power_bound {s : ℂ} (hs : 2 ≤ s.re) {x : ℝ} (hx : x ∈ Ioc (0 : ℝ) 1) :
+theorem power_bound {s : ℂ} (hs : 2 ≤ s.re) {x : ℝ} (hx : x ∈ Ioc (0 : ℝ) 1) :
     ‖(x : ℂ) ^ (s - 1) - 1‖ ≤ ‖s - 1‖ * (1 - x) := by
   let f := fun t : ℝ => (t : ℂ) ^ (s - 1)
   let d := fun t : ℝ => (s - 1) * (t : ℂ) ^ (s - 1 - 1)
@@ -54,9 +54,9 @@ private theorem avoid {s : ℂ} (hs : 0 < s.re) : ∀ n : ℕ, s ≠ -(n : ℂ) 
   simp at hs
   exact (Nat.cast_nonneg n).not_gt hs
 
-theorem digamma_difference {s : ℂ} (hs : 2 ≤ s.re) :
-    ‖digamma 1 - digamma s‖ ≤ ‖s - 1‖ := by
-  have hp : 0 < s.re := by linarith
+theorem beta_limit {s : ℂ} (hp : 0 < s.re) :
+    Tendsto (fun t : ℝ => betaIntegral s t - 1 / (t : ℂ)) (𝓝[>] 0)
+      (𝓝 (digamma 1 - digamma s)) := by
   have hn := Gamma_ne_zero_of_re_pos hp
   let F := fun t : ℂ => Gamma s * Gamma (t + 1) / Gamma (s + t)
   have h0 : F 0 = 1 := by simp [F, hn]
@@ -74,7 +74,7 @@ theorem digamma_difference {s : ℂ} (hs : 2 ≤ s.re) :
     field_simp
   have hr : HasDerivAt (fun t : ℝ => F t) (digamma 1 - digamma s) 0 :=
     (show HasDerivAt F (digamma 1 - digamma s) ((0 : ℝ) : ℂ) by simpa using hd).comp_ofReal
-  apply le_of_tendsto (hr.tendsto_slope_zero.norm.mono_left (nhdsGT_le_nhdsNE 0))
+  apply (hr.tendsto_slope_zero.mono_left (nhdsGT_le_nhdsNE 0)).congr'
   filter_upwards [self_mem_nhdsWithin] with t ht
   have ht' : 0 < (t : ℂ).re := ht
   have ht0 : (t : ℂ) ≠ 0 := ofReal_ne_zero.mpr (ne_of_gt ht)
@@ -85,7 +85,12 @@ theorem digamma_difference {s : ℂ} (hs : 2 ≤ s.re) :
     field_simp
   rw [zero_add, ofReal_zero, h0, he, real_smul, ofReal_inv,
     show (t : ℂ)⁻¹ * ((t : ℂ) * betaIntegral s t - 1) = betaIntegral s t - 1 / t by field_simp]
-  exact beta_difference hs ht'
+
+theorem digamma_difference {s : ℂ} (hs : 2 ≤ s.re) :
+    ‖digamma 1 - digamma s‖ ≤ ‖s - 1‖ := by
+  apply le_of_tendsto (beta_limit (by linarith : 0 < s.re)).norm
+  filter_upwards [self_mem_nhdsWithin] with t ht
+  exact beta_difference hs ht
 
 theorem digamma_bound {z : ℂ} (hz : 1 / 4 ≤ z.re) :
     ‖digamma z‖ ≤ ‖digamma 1‖ + ‖z‖ + 9 := by

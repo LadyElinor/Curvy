@@ -5,8 +5,8 @@ public import Curvy.ZeroMultiplicity
 
 /-! # From an off-ordinate estimate to both terms of the zero density
 
-The logarithmic error estimate is an analytic input. The right-limit step
-here uses actual zeros, so the input only needs heights away from zeros.
+The right-limit step only needs estimates at heights away from zeros.
+Curvy.RiemannVonMangoldt supplies them unconditionally.
 -/
 
 @[expose] public section
@@ -61,24 +61,30 @@ theorem zeroCount_right (T : ℝ) :
 def offOrdinateBound : Prop := ∃ C : ℝ, ∀ᶠ T in atTop, offOrdinate T →
     |(zetaZeroCount T : ℝ) - smoothCount T| ≤ C * Real.log T
 
+/-- Transfer a bound on a right neighborhood at the same constant. -/
+theorem inclusive_at {T C : ℝ} (hp : 0 < T)
+    (h : ∀ t : ℝ, T < t → offOrdinate t →
+      |(zetaZeroCount t : ℝ) - smoothCount t| ≤ C * Real.log t) :
+    |(zetaZeroCount T : ℝ) - smoothCount T| ≤ C * Real.log T := by
+  have hlog : ContinuousAt (fun t : ℝ => Real.log (t / (2*Real.pi))) T :=
+    (continuousAt_id.div_const _).log (div_pos hp (by positivity)).ne'
+  have hs : ContinuousAt smoothCount T :=
+    ((continuousAt_id.div_const _).mul (hlog.sub continuousAt_const)).add continuousAt_const
+  apply le_of_tendsto_of_tendsto (b := 𝓝[>] T)
+    ((tendsto_const_nhds (x := (zetaZeroCount T : ℝ))).sub hs.continuousWithinAt.tendsto).abs
+    ((Real.continuousAt_log hp.ne').continuousWithinAt.tendsto.const_mul C)
+  filter_upwards [zeroCount_right T, self_mem_nhdsWithin] with t ht hgt
+  rw [← ht.1]
+  exact h t hgt ht.2
+
 theorem inclusive_error (h : offOrdinateBound) :
     (fun T => (zetaZeroCount T : ℝ) - smoothCount T) =O[atTop] Real.log := by
   obtain ⟨C, hc⟩ := h
   obtain ⟨A, ha⟩ := eventually_atTop.1 hc
   refine isBigO_iff.mpr ⟨C, ?_⟩
   filter_upwards [eventually_ge_atTop A, eventually_gt_atTop (1 : ℝ)] with T hA hT
-  have hp : 0 < T := zero_lt_one.trans hT
-  have hlog : ContinuousAt (fun t : ℝ => Real.log (t / (2*Real.pi))) T :=
-    (continuousAt_id.div_const _).log (div_pos hp (by positivity)).ne'
-  have hs : ContinuousAt smoothCount T :=
-    ((continuousAt_id.div_const _).mul (hlog.sub continuousAt_const)).add continuousAt_const
   rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos (Real.log_pos hT)]
-  apply le_of_tendsto_of_tendsto (b := 𝓝[>] T)
-    ((tendsto_const_nhds (x := (zetaZeroCount T : ℝ))).sub hs.continuousWithinAt.tendsto).abs
-    ((Real.continuousAt_log hp.ne').continuousWithinAt.tendsto.const_mul C)
-  filter_upwards [zeroCount_right T, self_mem_nhdsWithin] with t ht hgt
-  rw [← ht.1]
-  exact ha t (hA.trans (le_of_lt (show T < t from hgt))) ht.2
+  exact inclusive_at (zero_lt_one.trans hT) fun t ht => ha t (hA.trans ht.le)
 
 noncomputable def linearCoefficient : ℝ := -(Real.log (2 * Real.pi) + 1) / (2 * Real.pi)
 
