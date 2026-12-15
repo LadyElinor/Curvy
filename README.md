@@ -54,6 +54,13 @@ For primitive sums of 3-full integers the [height calculation](Curvy/PrimeOrders
 has explicit spectral hypotheses. Curvy proves a separate elementary
 bound when the selected product is sufficiently large.
 
+On the [degree-twelve cover](docs/local-x.md), Lean counts the six
+positive contacts over the algebraic closure of $\mathbb Q_p$ for
+$p\ge5$. Optimizing the isolated integrals gives a gain between
+$0.123634815\log p$ and $0.123634817\log p$ from order four to five.
+The first-order calculation states its lift assumptions explicitly.
+A global upper bound on the resulting sum remains open here.
+
 The [completion roadmap](ROADMAP.md) separates the first release checklist
 from the open research questions. A [two-variable determinant](docs/joint-determinant.md)
 now recovers both local spectral factors on its axes. Its mixed coefficient
@@ -541,7 +548,8 @@ python3 scripts/verify.py
 [verify.py](scripts/verify.py) stops at the first failure. It runs the
 arithmetic geometry, cohomology, companion, [four-face](scripts/check_four_faces.py),
 [gluing](scripts/check_gluing.py), independent-tower,
-[joint determinant](scripts/check_joint_determinant.py), [LCM layer](scripts/check_layers.py), Möbius,
+[joint determinant](scripts/check_joint_determinant.py), [LCM layer](scripts/check_layers.py),
+[local X](scripts/check_local_x.py), Möbius,
 [prime-order](scripts/check_prime_orders.py), [prime-window](scripts/check_prime_window.py), [resolution](scripts/check_resolution.py), return-class and specialization
 controls, checks that each refuses optimized Python, builds Curvy, runs the
 [project-wide axiom audit](scripts/audit_all.lean) and checks each

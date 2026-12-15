@@ -22,7 +22,9 @@
 
 **Exact prime orders.** [Stage 6](#6-price-exact-prime-orders) recovers primes of order three, computes the two complex fibres and checks how the measured costs enter height bounds. A sieve gives primitive sums of unbounded height at selected product one. This rules out dropping the arithmetic domain restriction.
 
-**Next Lean task.** Derive a local lower bound on the degree-twelve cover at $p\ge5$, including the increase in cost beyond order four. The current calculation takes a bound on the sum of those costs as input.
+**Local cost on X.** The [new calculation](docs/local-x.md) proves the contact counts over the algebraic closure of $\mathbb Q_p$, evaluates the isolated integral and proves the sharp uniform slope for the data $c=m,d=m-1$. At $p=5$, keeping an extra unit of depth at order five changes the next two increments in opposite directions.
+
+**Next Lean task.** Derive the [column error bounds](Curvy/PrimeOrders/Readings.lean) from a first-order lift. Prove compatibility with completion and show that the same input supplies the required readings at every tested frequency. The [global upper bound](Curvy/PrimeOrders/Integrated.lean) remains independent.
 
 **Parallel spectral task.** Compute the change in the prime sum from $n$ to $n+1$, keeping the new layer separate. Test whether estimates on these changes can control the positive deficit across a whole block. The required bound is $n^{2+\varepsilon}$ for every positive $\varepsilon$ on arbitrarily late blocks.
 
@@ -42,6 +44,8 @@
 | 5 · proved | Layer updates, uniform comparison and integer blocks | Factorial split, rounding and the prime number theorem | Account for all four corrections, derive the prime-only test and compute the cost of repeats. |
 | 5 · open | Arithmetic lower estimate | Prime-only blocks | Produce passing blocks for every positive allowance beyond every threshold. |
 | 6 · proved | Exact orders, finite rows, covers and counterfamily | Stages 2 and 4, the three sites | Determine the fourth-resolution product and exhibit arbitrarily high multiplicity with empty selected support. |
+| 6 · proved | Local fibres and isolated integral on X | Good primes, prescribed contact and derivative data | Prove the three-plus-three contact count, the sharp limiting increment, the loss on the other sites and the finite sum lower bound. |
+| 6 · conditional | Local first-order readings | Two coefficient error laws, bounds on algebraic columns | Recover the three affine pieces on the kernel and identify when the measured flag can retain full depth. |
 | 6 · conditional | Height bounds and refined cost | Normalized measurements on both covers | Recover the three numerical bounds and retain a quarter of the extra saving at the largest term. |
 | 6 · open | Independent comparison | Local readings and a global height inequality | Prove the measurement hypotheses for 3-full primitive sums. Verify the remaining power exclusions separately. |
 
@@ -60,7 +64,7 @@ Review the draft in six passes. For each pass check that the public claim follow
 | [Companions](docs/companions.md) and [four sums](docs/companion-gluing.md) | Exact addition, primitive determinant spectrum, common shifts, finite optimization and the [six-label obstruction](docs/six-label-gap.md) | Controlling the first coordinate leaves the minimum relative gap $c/D$ unchanged. |
 | [Return classes](docs/return-classes.md) and [energy](docs/arithmetic-relations.md) | The joint determinant detects reuse. Its extracted product stabilizes for fixed arithmetic data. Reflection gives a lower bound on energy. | The two separate determinants forget the marks. The matching energy upper bound is RH-equivalent. |
 | [Prime windows](docs/prime-window.md) and [integer blocks](docs/layer-blocks.md) | The arithmetic premise implies RH. The quantified prime-only test is equivalent to that premise. | Keep $o(n^3)$ separate from the open one-sided $n^{2+\varepsilon}$ estimate. The proof covers zeta alone. |
-| [Prime orders](docs/prime-orders.md) | The selected product, shared finite kernel, fibre counts, dense case and obstruction are unconditional. The exact constants follow from named hypotheses. | Keep the external manuscript, the finite computation and Lean’s assumptions separate. Curvy supplies no proof of the full spectral height inequality or Beal’s conjecture. |
+| [Prime orders](docs/prime-orders.md) | The [local geometry and integration](docs/local-x.md) are unconditional. Check the explicit error laws and column bounds before interpreting the isolated integrals as gains in the arithmetic height inequality. | Keep the external manuscript, the finite computation and Lean’s assumptions separate. Curvy supplies no proof of the full spectral height inequality or Beal’s conjecture. |
 
 ### Release checklist
 
@@ -186,11 +190,19 @@ The [proof guide](docs/prime-orders.md) gives the statements and test commands. 
 - [x] Prove $c\le P(N)^4$ independently when $N\le P(N)^8$. Rule out a bound depending only on $P(N)$ for all primitive sums with the [two-residue sieve](Curvy/PrimeOrders/Sieve.lean) and [exact counterfamily](Curvy/PrimeOrders/Obstruction.lean).
 - [x] Separate the [three premises for Beal](Curvy/PrimeOrders/Reduction.lean) and run the [two-sign finite control](scripts/prime_order_search.cpp). Prove the implication from Beal to Fermat inside the pinned toolchain.
 
+### Good primes on X
+
+- [x] Lift the four branches over the algebraic closure of $\mathbb Q_p$. Prove the [determinant contact](Curvy/PrimeOrders/Contacts.lean) and [counts](Curvy/PrimeOrders/FibreMean.lean). Compute the [side loss](Curvy/PrimeOrders/SideBranches.lean) at orders three and above.
+- [x] Maximize the [isolated integral](Curvy/PrimeOrders/Optimum.lean) with $c=m,d=m-1$. Prove the [four-to-five step](Curvy/PrimeOrders/LocalArithmetic.lean) and the sharp [limiting increment](Curvy/PrimeOrders/Increments.lean). The increase exceeds $0.1162793130\log p$ at every step from order three.
+- [x] Under the [two error laws](Curvy/PrimeOrders/Coefficients.lean), prove the first-order bounds at [measured flags](Curvy/PrimeOrders/FlagBounds.lean) and [zero weights](Curvy/PrimeOrders/ZeroWeights.lean). Derive the [product bound](Curvy/PrimeOrders/Readings.lean) from the column bounds and kernel equation.
+- [x] Keep the [full-depth test](Curvy/PrimeOrders/FullDepth.lean) separate. At $p=5$ its four-to-five increase exceeds $0.152218164\log 5$, but the five-to-six increase is below $0.09254\log 5$.
+- [x] Sum the ordinary optimized tests and [retain the fifth-order contribution](Curvy/PrimeOrders/Integrated.lean). The lower bound is unconditional on 3-full sums. The height consequence needs §7 estimates and an upper bound on the sum.
+
 ### Remaining estimates in dependency order
 
-1. **Good primes on X.** For a measured term of order $m$ at $p\ge5$, lift the four branches and count the six contacts among twelve marks. Prove the integral bound for the four-to-five increment first. The target increase is at least $0.1162675\log p$ per later occurrence. Derive the unmeasured order-three loss $(\log p)/8$. Check the $m=3,4,5$ transitions separately.
+1. **Realize the isolated readings.** Construct the two lifts and verify the error laws and normalization for their coefficients. Establish the two coordinate bounds in §4 at rational weights. Extend the kernel estimate from algebraic coordinates to the completed field and pass to real weights. The isolated optimum concerns a lower test and gives no upper bound on the actual pivots.
 2. **Local transport.** Supply the valuation inequalities in §4 of the [manuscript](docs/prime-orders.md#source-and-scope) for genuine common inputs. Derive the corresponding estimates on D, then handle the overlaps at two and three. Preserve the same mark across the tested frequencies.
-3. **Global comparison.** Derive the mean height, archimedean bounds and spectral inequality with their constants. Construct `Measurements` from [Height.lean](Curvy/PrimeOrders/Height.lean) and, separately, `Rated` from [Total.lean](Curvy/PrimeOrders/Total.lean). For the total bound alone the sparse range $P(N)^8<N$ suffices. The pair bounds require their own full domain.
+3. **Global comparison.** Derive the mean height, archimedean bounds and spectral inequality with their constants. Construct `Measurements` from [Height.lean](Curvy/PrimeOrders/Height.lean). For the strengthened comparison prove `LocalX.Upper` in [Integrated.lean](Curvy/PrimeOrders/Integrated.lean). That estimate now implies `Rated` for a 3-full triple. For the total bound alone the sparse range $P(N)^8<N$ suffices. The pair bounds require their own full domain.
 4. **Power exclusions.** Check `Bounded` by a kernel-verifiable certificate or a proof and discharge `TwoCubes` independently. A successful executable search cannot supply a Lean proof term. The [toolchain comparison](docs/prime-orders.md#source-and-scope) records why the external proof is separate.
 
 ## What would count as a new inequality?

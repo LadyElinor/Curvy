@@ -18,6 +18,11 @@ The first statistic selects primes. The second measures their full log contribut
 | What if all three terms are 3-full? | [The three height bounds](../Curvy/PrimeOrders/Total.lean) follow under explicit measurement estimates. Deriving those estimates is open in Curvy. |
 | Can a further penalty survive? | [Yes, conditionally](../Curvy/PrimeOrders/Total.lean). An extra saving at $c$ contributes a quarter of its size to the final inequality. |
 
+The [local proof on X](local-x.md) now derives the order-four to order-five
+increase by evaluating the integral at the maximizing weights. The older
+comparison below uses the original rounded rates. Both versions require a
+global upper bound.
+
 ## Source and scope
 
 The reference is OpenAI’s [Beal’s conjecture and primes of order three](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf) in the December 14, 2026 edition. The [source](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex) gives the cover equations in §3, the frequency profiles in §4, rates in §§5–6 and the final inequalities in §7. The proofs here develop a comparison with Curvy’s existing [three sites](companions.md) and [finite support](resolution.md).
@@ -70,7 +75,7 @@ $$
 
 The inverse recovers $r$ from $U$, so distinct first roots give disjoint triples of cube roots. Lean proves the counts six and twelve over $\mathbb C$ and the equivalent equation $(U^3-\alpha)^m=b_0(U^3+\alpha)^m$.
 
-The [hexagon](../Curvy/PrimeOrders/Flags.lean) is $U^6=1$. On D its two triangles lie over zero and infinity. On X both lie over one. The cleared equation there factors as $-8i U^3(U^6-1)$, exposing the additional affine root at zero. For $\zeta^2+\zeta+1=0$, the row $(1-U,\zeta-\zeta^2U)$ sends the vertices to the six distinct rational lines represented by $(0,1),(1,-1),(1,0),(2,-1),(1,1),(1,-2)$. These complex calculations stop before local contact, ramification estimates and mean heights.
+The [hexagon](../Curvy/PrimeOrders/Flags.lean) is $U^6=1$. On D its two triangles lie over zero and infinity. On X both lie over one. The cleared equation there factors as $-8i U^3(U^6-1)$, exposing the additional affine root at zero. For $\zeta^2+\zeta+1=0$, the row $(1-U,\zeta-\zeta^2U)$ sends the vertices to the six distinct rational lines represented by $(0,1),(1,-1),(1,0),(2,-1),(1,1),(1,-2)$. The [local calculations](local-x.md#the-four-branches) treat contact separately over the algebraic closure of the p-adic field.
 
 ## Shared frequency estimates
 
@@ -78,7 +83,7 @@ The [frequency calculation](../Curvy/PrimeOrders/Frequencies.lean) uses two read
 
 Given nonnegative lower valuations $v,w$ obeying $x+w=\delta+v$, let $L=\min(x,\delta)$. The two lower bounds are $x-L$ for $v$ and $\delta-L$ for $w$. [`from_kernel`](../Curvy/PrimeOrders/Frequencies.lean) takes the transport rule $v'\ge\min(1,qv)$ and its analogue for $w$, plus the upper-reading inequality. It then derives the four-term minimum for the pair at $u,qu$. For three frequencies the two pair totals count the same lower input twice, so `three_slots` subtracts $L$ once.
 
-At zero weight and contact, with derivative bound $-1/2$, the isolated dyadic estimates are $-1/2$ on D and $-3/4$ on X. Both paired expressions evaluate to zero. The finite row model explains how a shared input can change the answer. The period-ring transport, the second upper pivot at zero weight and the integrated estimates still require proofs for the actual arithmetic objects.
+At zero weight and contact, with derivative bound $-1/2$, the isolated dyadic estimates are $-1/2$ on D and $-3/4$ on X. Both paired expressions evaluate to zero. The finite row model explains how a shared input can change the answer. The [isolated integrals](local-x.md#optimizing-the-integral) are evaluated on X for good primes. The period-ring transport, the second upper pivot at zero weight and the link to actual arithmetic readings still require proofs.
 
 ## What the height proof uses
 
@@ -114,7 +119,7 @@ H+0.002244375 E(c)
 <42\log 2+\frac{17550000}{4362877}\log P(N).
 $$
 
-[`gap_refined`](../Curvy/PrimeOrders/Total.lean) rewrites $H$ as $\log(c/D)+\log D$, so the new term appears next to the minimum companion gap. No claim of optimality is made for the fraction $1/4$.
+[`gap_refined`](../Curvy/PrimeOrders/Total.lean) rewrites $H$ as $\log(c/D)+\log D$, so the new term appears next to the minimum companion gap. No claim of optimality is made for the fraction $1/4$. The [stronger conditional calculation](local-x.md#what-enters-the-height-bound) keeps this fraction while improving the local input.
 
 ## Power exclusions and reproducibility
 

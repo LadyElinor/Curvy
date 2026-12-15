@@ -23,8 +23,13 @@ arithmetic quotient that detects exact orders. The [real calculation](../Curvy/P
 propagates valuation bounds through paired slots, with the common lower
 readings counted once. The transport and initial valuation estimates are inputs.
 
-The [next arithmetic work](../ROADMAP.md#6-price-exact-prime-orders) is to
-derive those inputs on the actual covers, starting with good primes on $X$.
+For $p\ge5$, the [local calculation on X](local-x.md) now counts the
+contacts, evaluates the two-layer integral and optimizes the weight for
+each flag. The [column estimate](../Curvy/PrimeOrders/Readings.lean)
+uses algebraic coordinates, bounds on the errors of the two lifts and
+a kernel equation. The [next arithmetic work](../ROADMAP.md#remaining-estimates-in-dependency-order)
+is to derive those bounds for the actual columns and pass to completed
+coordinates. The two small primes with overlapping slots remain separate.
 The previous [prime-window criterion](prime-window.md) concerns zeta zeros.
 An estimate for the cover measurements would need a separate argument to
 control the signed prime deficit in that criterion.
