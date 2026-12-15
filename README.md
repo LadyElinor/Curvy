@@ -24,6 +24,20 @@ The [original exercise](https://github.com/LadyElinor/Curvy/blob/213a7406d61bbf7
 covers the Euler product, distinct zero heights and the finite-circle count.
 The additional modules test the algebraic consequences of specific trace models.
 
+The [one-sided prime-window theorem](docs/prime-window.md) gives a route
+back from prime powers to zeros. Lean proves that a zero with real part
+greater than $\theta>0$ forces a smoothed prime remainder to exceed
+$y^\theta$ somewhere in every sufficiently late $[Y,Y^{3/2}]$.
+Consequently a suitable upper bound on arbitrarily late windows for
+every $\theta=1/2+\varepsilon$ implies RH. The
+[arithmetic premise](Curvy/PrimeWindow/Criterion.lean) remains open here.
+
+Each proposed window admits a [finite test](Curvy/PrimeWindow/Grid.lean)
+using factorials and least common multiples. The same integral return
+map detects [repeated factors](Curvy/PrimeWindow/Companion.lean) in a
+primitive sum. Powering a companion preserves the original height
+inequality with the same constant. Neither uniform bound is proved.
+
 The [completion roadmap](ROADMAP.md) separates the first release checklist
 from the open research questions. A [two-variable determinant](docs/joint-determinant.md)
 now recovers both local spectral factors on its axes. Its mixed coefficient
@@ -47,6 +61,8 @@ middle candidates with the same spectral data. Only $44$ passes.
 Lean proves that the two axes, exterior sections and all signed returns
 can decide the test on positive primitive candidates exactly when every
 label is squarefree. Then the test accepts every such candidate.
+[Shifting the second mark](Curvy/ReturnClasses/Shifts.lean) recovers
+the relative residues and preserves them under normalized refinement.
 
 The [specialization test](#arithmetic-specialization-at-2) found extra
 invariant classes at 2. The [higher cohomology calculation](#higher-cohomology-and-supports)
@@ -510,7 +526,7 @@ python3 scripts/verify.py
 arithmetic geometry, cohomology, companion, [four-face](scripts/check_four_faces.py),
 [gluing](scripts/check_gluing.py), independent-tower,
 [joint determinant](scripts/check_joint_determinant.py), Möbius,
-[resolution](scripts/check_resolution.py), return-class and specialization
+[prime-window](scripts/check_prime_window.py), [resolution](scripts/check_resolution.py), return-class and specialization
 controls, checks that each refuses optimized Python, builds Curvy, runs the
 [project-wide axiom audit](scripts/audit_all.lean) and checks each
 topic report in `scripts/audit_*.lean`.

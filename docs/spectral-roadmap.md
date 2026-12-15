@@ -56,7 +56,17 @@ The [exterior complex](exterior-complex.md) implements the two orientations usin
 
 **Four-face comparison.** [One simultaneous return per prime](four-faces.md) now gives both exterior Euler products, the same theta quotient, the signed trace for asymmetric tests and the mixed four-face test. Independent refinements of prime sets and precision work for a fixed diagram. Forgetting the mixed data loses the arithmetic test whenever one label has a repeated prime factor.
 
-**Next objective.** [Retain the relative residues](../ROADMAP.md#4-test-one-global-construction) through refinement and global restriction. The source of the marks, the rotation symmetry at the real place, a Hilbert completion and positivity remain open.
+**Relative residues.** [The shifted profile](../Curvy/ReturnClasses/Shifts.lean) reconstructs every relative residue and commutes with normalized averaging across cap refinements. The source of the marks, global restriction, the rotation symmetry at the real place, a Hilbert completion and positivity remain open.
+
+### One-sided arithmetic windows
+
+[The prime-window proof](prime-window.md) gives a second way to test spectral energy. It starts from a signed trace on a compact kernel with corners. It evaluates the prime sum directly and proves a Laplace identity in an absolute convergence region. This keeps the smooth contour theorem’s domain unchanged.
+
+1. [`violations`](../Curvy/PrimeWindow/Criterion.lean) proves that a zero to the right of $\theta>0$ forces $G(y)>y^\theta$ somewhere in every sufficiently late $[Y,Y^{3/2}]$. Thus the arithmetic upper bound for every $\theta=1/2+\varepsilon$ on arbitrarily late windows implies RH and the one-step energy upper bound at all spectral cutoffs.
+2. [`upper_iff_grid`](../Curvy/PrimeWindow/Grid.lean) reduces that arithmetic input to a finite set of real comparisons for each window. The proof handles the loss from flooring the weights by decreasing the allowance and moving to a later window.
+3. [`squeeze` and `auxiliary_cost`](../Curvy/PrimeWindow/Determinant.lean) show that the prescribed divisor already attains the minimum ordinary cost in the tested class of integer matrices.
+
+**Next objective.** [Control the LCM layers](../ROADMAP.md#next-arithmetic-checks) uniformly. The analytic implication is complete for zeta. The window estimate, a character-family extension and any derivation of the finite weights from a global construction remain outside that result.
 
 ## Completed first Lean work package
 

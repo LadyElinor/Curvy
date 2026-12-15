@@ -180,6 +180,14 @@ for the earlier single-coordinate model remains in force. An intrinsic
 construction must still produce the marks, the support rule and the real
 symmetry. These results give no independent upper bound toward abc or RH.
 
+## Recovering the relative marks
+
+[`PrimeBlock.reconstruct`](../Curvy/ReturnClasses/Shifts.lean) shifts the second marking before taking the mixed coefficient. Over a complete set of shifts the only nonzero value occurs at the relative residue vector. On a face of depth zero there is one shift and its factor is 1. `PrimeBlock.identifiable` says that equality of the profiles is exactly equality of the relative residues.
+
+When the four residual depths increase by $k_i$, `Marked.refinement` gives the original observation by averaging the refined one over the $\prod_i p^{k_i}$ possible lifts. This also covers a cap increase that introduces no new digit. `Marked.distinguish` proves that for the fixed endpoints $1,109$ and sufficient precision, at least one prime has distinct shift profiles at middle values 44 and 9.
+
+The [arithmetic window calculation](prime-window.md) uses the signed trace obtained from the same marked blocks. The individual trace retains its independence from the marks. Reconstructing relative residues requires the mixed data.
+
 ## Reproduce
 
 Run `python3 scripts/check_four_faces.py` for [the finite checks](../scripts/check_four_faces.py)

@@ -1,28 +1,26 @@
-# Verification record for the four-face comparison
+# Verification record for the prime-window criterion
 
-The [source candidate](https://github.com/LadyElinor/Curvy/commit/65d5cbe0c66652382bdf7007506fb44d2a14031f) for [draft PR #1](https://github.com/LadyElinor/Curvy/pull/1) has Git tree `68af1cb7175a4ab2ff3468ffbb12db523ee5b5f7`. The follow-up commit changes only Markdown. The [previous record](https://github.com/LadyElinor/Curvy/blob/841c724f3f0d7e5305b396fd53f3afc5e6a6ac68/docs/verification.md) covers spectral counting and shared labels.
+The [source commit](https://github.com/LadyElinor/Curvy/commit/c16eda9fbcf1396633649f1d0e310758b6b5b605) for [draft PR #1](https://github.com/LadyElinor/Curvy/pull/1) has Git tree `da314f2c24ce8beebe559cd003a4f2ba3c041823`. The follow-up changes only Markdown. The [previous record](https://github.com/LadyElinor/Curvy/blob/0bc80b40354ed0f2f20d3f574e36781e00008911/docs/verification.md) covers the four-face comparison.
 
 ## Scope and inputs
 
 The build used Lean 4.36.0 at `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`, [Mathlib `fc4f59e`](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842) and Python 3.12.16 on Linux. The [manifest](../lake-manifest.json) and [toolchain](../lean-toolchain) are unchanged.
 
-The clean build started from the staged tree `be95f17c976a5241d9786b1500834bc7f0a49a56` with no Curvy build artifacts. All 243 exported file hashes matched the index. The nine dependency checkouts matched the pins and had clean tracked files. Lake built all 171 components and the root. The ordinary suite and kernel replays ran against that build.
-
-The final candidate changed only [the four-face Python control](../scripts/check_four_faces.py) to retain Python 3.8 syntax and arithmetic support, check the sample counts and report a failed existence test explicitly. All 243 hashes matched the final index. The full ordinary suite ran again. The Lean sources were unchanged. All 688 compiled files across the `.olean`, `.olean.private`, `.olean.server` and `.ir` sets matched the replayed build byte for byte.
+The clean export started with tree `7aa3d9d710d7bf5778b5ef6df35d9a17f3f4d202` and no Curvy build products. All nine dependency checkouts matched the pins and had clean tracked files. The only addition to this export was [the new Python control](../scripts/check_prime_window.py), included before running the suite and replays. All 262 file hashes matched the final source index. Lake built 187 components and the root without warnings.
 
 | Check | Result |
 | --- | --- |
-| [Local suite](../scripts/verify.py) | All 11 Python controls passed. Each refused optimized Python. Both building from scratch and checking the final candidate with the same Lean artifacts succeeded. |
-| [Axiom and reachability audit](../scripts/audit_all.lean) | 3,718 declarations in 172 Curvy modules including the root. Every component is reachable. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. |
-| Topic reports | All 20 passed, including [the four-face report](../scripts/audit_four_faces.lean). These report selected declarations. The project-wide audit checks all declarations. |
-| Component kernel replays | 171 separate processes completed. The sorted list of replayed names exactly matched the component files. |
+| [Local suite](../scripts/verify.py) | All 12 Python controls passed and each refused `-O`. The clean build and the suite’s build both completed. |
+| [Axiom and reachability audit](../scripts/audit_all.lean) | 3,973 declarations in 188 Curvy modules including the root. All modules are reachable. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. |
+| Topic reports | All 21 passed, including the [window and shift report](../scripts/audit_prime_window.lean). The global audit checks all declarations. |
+| Component kernel replays | 187 separate processes succeeded. The sorted names matched the complete module list, including all 16 additions. |
 | Root kernel replay | `replayFromImports` succeeded for `Curvy` with its imports loaded. |
 
-The [new checks](four-faces.md#reproduce) covered 375 pairs of simultaneous return maps, 38 full determinant expansions, 204 diagrams and 20,404 endpoint pairs. They compared the endpoint conditions and predicted lift counts against direct congruence enumeration, then checked the optimizer witnesses and finite positive lifts. The same script passed under Python 3.13.5 and refused both `-O` and `-OO` there. Python 3.8 syntax was checked separately. The 3.8 runtime was not exercised.
+The [new comparisons](prime-window.md) cover 112 coarse shifts and their lifts, 3,483 factorial splits through 80 including empty products, 853 rational grid cells and 245 coprime triples through height 40. The Python control checks exact finite arithmetic. It does not numerically decide the logarithmic thresholds. The analytic implication and rounding inequalities are Lean theorems. Existence of arbitrarily late passing windows remains an assumption.
 
-In six additional in-memory trials, each individual change triggered a failed assertion. The changes used a single factor of `p` for the kernel, dropped either gcd test, capped positive lifts at the first period, skipped primitivity or forced one lift per successful period. These trials ran separately from the ordinary suite.
+The new control also refused `-OO` and parsed with the Python 3.8 grammar. Seven separate in-memory mutations each caused a failed assertion. They altered the mark in the affine step, changed the refinement denominator, added an iteration, removed the first-cell clipping, omitted the last cell, inverted the row selection or omitted the determinant power. These mutations ran outside the ordinary suite. Python 3.8 itself was not run.
 
-The [gluing control](../scripts/check_gluing.py) checked 488,518 ordered diagrams with six distinct labels through total 256 and verified the ten retained records. The [determinant control](../scripts/check_joint_determinant.py) expanded 199 polynomials on individual rings. The [resolution control](../scripts/check_resolution.py) tested 597 refinements and 220 quotient rings.
+The existing [gluing control](../scripts/check_gluing.py) checked 488,518 six-label diagrams through total 256. The [four-face control](../scripts/check_four_faces.py) checked 375 pairs of product transitions, 38 determinant expansions and 20,404 endpoint pairs across 204 diagrams.
 
 ## Command log
 
@@ -50,19 +48,18 @@ python3 -c 'import sys; sys.path.insert(0,"scripts"); import verify; verify.run(
 + python3 scripts/check_four_faces.py
 PASS four faces: 375 block pairs, 38 full determinants, 204 diagrams, 20404 endpoint pairs
 + python3 scripts/check_gluing.py
-PASS: 488518 six-label diagrams, 10 record certificates
 + python3 scripts/check_independent_towers.py
 + python3 scripts/check_joint_determinant.py
-PASS joint determinant: 199 ordered pairs on six rings, including eight-row table
 + python3 scripts/check_moebius.py
++ python3 scripts/check_prime_window.py
+PASS prime windows: 112 shifts, 3483 factorial splits, 853 cells, 245 triples
 + python3 scripts/check_resolution.py
-PASS resolution: 597 lift tests, 220 quotient rings, 1 + 8 = 9
 + python3 scripts/check_return_classes.py
 + python3 scripts/check_specialization.py
 + lake build
-Build completed successfully (7980 jobs).
+Build completed successfully (8012 jobs).
 + lake env lean scripts/audit_all.lean
-Checked axiom dependencies of 3718 declarations in 172 Curvy modules
+Checked axiom dependencies of 3973 declarations in 188 Curvy modules
 + lake env lean scripts/audit_arithmetic_geometry.lean
 + lake env lean scripts/audit_cohomology.lean
 + lake env lean scripts/audit_companions.lean
@@ -76,6 +73,7 @@ Checked axiom dependencies of 3718 declarations in 172 Curvy modules
 + lake env lean scripts/audit_independent_towers.lean
 + lake env lean scripts/audit_joint_determinant.lean
 + lake env lean scripts/audit_packet_trace.lean
++ lake env lean scripts/audit_prime_window.lean
 + lake env lean scripts/audit_resolution.lean
 + lake env lean scripts/audit_return_classes.lean
 + lake env lean scripts/audit_return_rigidity.lean
@@ -83,11 +81,9 @@ Checked axiom dependencies of 3718 declarations in 172 Curvy modules
 + lake env lean scripts/audit_shared.lean
 + lake env lean scripts/audit_specialization.lean
 + lake env lean scripts/audit_spectral_tests.lean
-+ lake env bash -ec 'xargs -n 1 -P 4 leanchecker -v < ../modules6'
-+ diff -u ../modules6 <(sed -n 's/^replaying //p' ../replay6.log | LC_ALL=C sort)
+'Curvy.PrimeWindow.rh_of_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replayed 187 components
 + lake env lean --stdin
-+ wc -l ../modules6
-171 ../modules6
 ~~~
 
 </details>
