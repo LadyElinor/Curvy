@@ -8,7 +8,8 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 CONTROLS = (
     "arithmetic_geometry", "cohomology", "companions", "gluing",
-    "independent_towers", "moebius", "return_classes", "specialization",
+    "independent_towers", "joint_determinant", "moebius", "resolution",
+    "return_classes", "specialization",
 )
 ROOT_REPLAY = """import LeanChecker
 #eval do Lean.initSearchPath (← Lean.findSysroot); replayFromImports `Curvy
