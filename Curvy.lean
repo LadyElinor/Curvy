@@ -71,6 +71,11 @@ public import Curvy.PacketPrimeTrace
 public import Curvy.PacketTopology
 public import Curvy.PinchedObservations
 public import Curvy.PositiveForms
+public import Curvy.PrimeOrders.Flags
+public import Curvy.PrimeOrders.Frequencies
+public import Curvy.PrimeOrders.Obstruction
+public import Curvy.PrimeOrders.Reduction
+public import Curvy.PrimeOrders.SharedInput
 public import Curvy.PrimeVertical
 public import Curvy.PrimeWindow.Companion
 public import Curvy.PrimeWindow.Grid
