@@ -23,6 +23,9 @@ from the open research questions. A [two-variable determinant](docs/joint-determ
 now recovers both local spectral factors on its axes. Its mixed coefficient
 tests additive compatibility. [Resolution and support](docs/resolution.md)
 explain how to recover the arithmetic depths from a supplied integer.
+The [six-label calculation](docs/six-label-gap.md) shows how much
+compatibility can cost even when all the labels differ and the levels
+can vary independently.
 
 The [specialization test](#arithmetic-specialization-at-2) found extra
 invariant classes at 2. The [higher cohomology calculation](#higher-cohomology-and-supports)
@@ -132,8 +135,17 @@ half-planes.
 
 For $(1,2^n-1,1)$ with $n\ge1$, every positive compatible assignment
 forces $z-x\ge2^{n-1}$ even at independent levels. Equal labels here
-occupy different positions. The six-distinct-label case with independent
-levels remains open.
+occupy different positions.
+
+Even with **six distinct labels**, the [least primitive gap](Curvy/Companions/MinimumGap.lean)
+$g=\min(z/d-x/a)$ can exceed any constant times the fourth root of the
+diagram radical $\Delta$. For $(a,b,d)=(t^2,1,2t)$ with $t$ a power of
+two at least four, [the total square](docs/six-label-gap.md) forces
+$g\ge(t+2)/4$. Extra factors of three in $t+1$ make $g/\Delta^{1/4}$
+unbounded along a subsequence. The [mixed determinant test](Curvy/ReturnClasses/DetectedGaps.lean)
+detects the same minimum at every sufficiently high precision for each
+diagram. The obstruction concerns four simultaneous sums. A single sum
+has no such shared assignment requirement.
 
 ## Lean theorems
 
@@ -458,7 +470,7 @@ python3 scripts/verify.py
 ```
 
 [verify.py](scripts/verify.py) stops at the first failure. It runs the
-arithmetic geometry, cohomology, companion, gluing, independent-tower,
+arithmetic geometry, cohomology, companion, [gluing](scripts/check_gluing.py), independent-tower,
 [joint determinant](scripts/check_joint_determinant.py), Möbius,
 [resolution](scripts/check_resolution.py), return-class and specialization
 controls, checks that each refuses optimized Python, builds Curvy, runs the
@@ -480,8 +492,9 @@ python3 scripts/verify.py --replay
 ```
 
 The [verification record](docs/verification.md) identifies the source commit,
-dependency revisions, clean build and kernel replay results for the marked
-return comparison.
+dependency revisions, clean build and kernel replay results. The
+[six-label search](docs/six-label-gap.md#finite-checks) explains how to
+regenerate the exact records and check their witnesses.
 
 The grouped command `lake env leanchecker Curvy` previously exited with
 signal 11 on Lean 4.36.0. The runner checks each component in a separate

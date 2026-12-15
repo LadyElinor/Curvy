@@ -6,7 +6,9 @@
 
 **Current position.** The [joint determinant](docs/joint-determinant.md) and [resolution and support](docs/resolution.md) results complete the two finite comparison stages. For fixed arithmetic data, extracting local coefficients gives an eventually exact product. Direct simultaneous evaluation of the unmodified depth-zero factors gives zero throughout the open strip.
 
-**Next Lean task.** Define the optimum for six distinct labels in 3A and verify the $120/17$ benchmark. In parallel, 3B isolates the outstanding zero count and real-place questions. Stage 4 still needs a construction that explains the marks themselves.
+**Six-label result.** [Stage 3A](docs/six-label-gap.md) has a negative answer. Even the least compatible gap can exceed every fixed multiple of $\Delta^{1/4}$ with all six labels distinct. At sufficient precision the mixed determinant recovers the same minimum.
+
+**Next Lean task.** In 3B, establish the off-ordinate counting estimate and use the existing right-limit argument to count zeros at the boundary. The real-place selection problem and the origin of the marks in stage 4 remain open.
 
 ## Work order
 
@@ -15,11 +17,11 @@
 | 0 | Review and release the verified comparison library | Current research branch | A clean checkout reproduces the release record and each major claim has a reviewed proof or scope note. |
 | 1 · proved | Joint determinant of two marked returns | Existing finite matrices | Both axes recover the original factors. The mixed coefficient recovers the companion test. |
 | 2 · proved | Compatible reduction and arithmetic support | Existing additive quotient, then 1 for the determinant comparison | The same marked observation survives changes of resolution with a proved normalization. |
-| 3A | Six distinct labels at independent levels | Existing companion optimizer | A uniform estimate or a counterfamily for the precise minimum below. |
+| 3A · disproved | Subpower estimate for six distinct labels at independent levels | Companion optimizer, then 1 and 2 for detection | A counterfamily defeats every exponent through $1/4$ after minimization. |
 | 3B | Zero counting and real-place normalization | Existing contour and exterior modules | Remove the outstanding counting hypothesis and distinguish the specified Gaussian from its verified alternative. |
 | 4 | Global marked coefficients | 1 and 2, plus the real-place work for an intrinsic construction | A single construction passes both comparisons, with justified support and limits. |
 
-Continue the release review alongside research. The two tasks under 3 can proceed independently. Neither the six-label bound nor a sharper zero count is a prerequisite for trying a finite-support construction in 4.
+Continue the release review alongside research. A finite-support construction in 4 can already be tested against the lower bounds in 3A while work continues on 3B.
 
 ## 0. Finish the first release
 
@@ -31,7 +33,7 @@ Review the draft in four passes. For each pass check that the public claim follo
 | --- | --- | --- |
 | [Prime circles](Curvy.lean), [packets](docs/primitive-packet-trace.md) and [radical towers](docs/independent-radical-towers.md) | Frequency mismatch, forward coefficients and obstructions for specific transverse models | The full arithmetic space and its support functor still require a construction. See the [formalization boundary](docs/cohomology-verification.md). |
 | [Contour comparison](docs/contour-comparison.md) and [exterior complex](docs/exterior-complex.md) | The explicit formula, theta quotient, algebraic spectral multiplicities and graded trace | The Gaussian is supplied. A Hilbert completion and trace-class evolution have separate proof obligations. |
-| [Companions](docs/companions.md) and [four sums](docs/companion-gluing.md) | Exact addition, primitive determinant spectrum, common shifts and finite optimization | Controlling the first coordinate leaves the minimum relative gap $c/D$ unchanged. |
+| [Companions](docs/companions.md) and [four sums](docs/companion-gluing.md) | Exact addition, primitive determinant spectrum, common shifts, finite optimization and the [six-label obstruction](docs/six-label-gap.md) | Controlling the first coordinate leaves the minimum relative gap $c/D$ unchanged. |
 | [Return classes](docs/return-classes.md) and [energy](docs/arithmetic-relations.md) | The joint determinant detects reuse. Its extracted product stabilizes for fixed arithmetic data. Reflection gives a lower bound on energy. | The two separate determinants forget the marks. The matching energy upper bound is RH-equivalent. |
 
 ### Release checklist
@@ -73,16 +75,19 @@ $$
 
 ## 3A. Resolve the unrestricted six-label question
 
-For a [chain](Curvy/Companions/Chain.lean) with six pairwise distinct values $a,b,d,c=a+b,e=b+d,f=a+b+d$, set $\Delta=\operatorname{rad}(abcdef)$. Let $g(q)$ minimize $z/d-x/a$ over positive, primitive, compatible assignments at independently chosen positive levels. Decide whether
+For a [chain](Curvy/Companions/Chain.lean) with six pairwise distinct values $a,b,d,c=a+b,e=b+d,f=a+b+d$, set $\Delta=\operatorname{rad}(abcdef)$. Let $g(q)$ minimize $z/d-x/a$ over positive, primitive, compatible assignments at independently chosen positive levels. The proposed bound was
 
 $$
 \forall\varepsilon>0\ \exists C_\varepsilon>0\ \forall q,\qquad
 g(q)\le C_\varepsilon\Delta(q)^\varepsilon.
 $$
 
-- [ ] Define the minimum using [bounded_optimum](Curvy/Companions/Search.lean) and prove that the optimal integer score divided by $abd$ gives $g(q)$. Use [levels_iff](Curvy/Companions/Completion.lean) to check both congruence and parity.
-- [ ] Formalize the [six-label benchmark](docs/companion-gluing.md#a-six-label-benchmark-for-the-roadmap) $g(1,63,17)=120/17$. Extend the [existing exhaustive checks](scripts/check_gluing.py) to track optimal gaps against $\Delta$ at increasing cutoffs. Retain the exact inputs, levels and witness for each record. Keep $(1,31,3)$ at $2/3$ and the repeated-label case $(1,31,1)$ at $16$ as controls.
-- [ ] Prove a uniform upper estimate or give one fixed positive exponent and a family on which the ratio is unbounded **after minimization**. A bound on comparable levels, an endpoint congruence without a middle lift, or a finite search leaves this question open.
+- [x] [Define the minimum](Curvy/Companions/MinimumGap.lean) using [bounded_optimum](Curvy/Companions/Search.lean) and prove that the optimal integer score divided by $abd$ gives $g(q)$. Use [levels_iff](Curvy/Companions/Completion.lean) to check both congruence and parity.
+- [x] Formalize the [six-label benchmark](Curvy/Companions/GapExamples.lean) $g(1,63,17)=120/17$. Extend the [existing exhaustive checks](scripts/check_gluing.py) to track optimal gaps against $\Delta$ at increasing cutoffs. Retain the exact inputs, levels and witness for [each record](docs/gap-records.json) through total 256. Keep $(1,31,3)$ at $2/3$ and the repeated-label case $(1,31,1)$ at $16$ as controls.
+- [x] [Disprove the estimate](Curvy/Companions/Distinct.lean) **after minimization**. For $(t^2,1,2t)$ with $t=2^{3^{k+1}}$, the minimum is at least $(t+2)/4$ while $3^k\Delta\le24t^4$. Thus $g^4/\Delta$ is unbounded. [Equality in the lower bound](Curvy/Companions/SharpGap.lean) holds exactly when both intermediate sums are squarefree.
+- [x] Transfer the counterexample to the [mixed determinant test](Curvy/ReturnClasses/DetectedGaps.lean) at every sufficiently high precision for each fixed diagram.
+
+The [proof and records](docs/six-label-gap.md) distinguish the theorem from the finite enumeration. The family shares a prime between the endpoints, as allowed by the four face conditions. Stronger coprimality assumptions and upper bounds for larger exponents are separate questions.
 
 ## 3B. Complete the spectral benchmarks
 
@@ -97,7 +102,7 @@ Start with two primes and two relations sharing a label. Specify the common basi
 
 Advance to a global claim only when the same construction passes all three tests.
 
-- **Arithmetic.** The finite restriction gives the four-face test, including the [repeated-label lower bound](Curvy/ReturnClasses/Repeated.lean). Prove where the marks and depth rule come from.
+- **Arithmetic.** The finite restriction gives the four-face test, including the [repeated-label lower bound](Curvy/ReturnClasses/Repeated.lean) and the [six-distinct-label obstruction](Curvy/ReturnClasses/DetectedGaps.lean). Prove where the marks and depth rule come from.
 - **Spectral.** Forgetting the marks recovers the [exterior quotient](Curvy/ExteriorCohomology.lean) and [signed trace](Curvy/ExteriorTrace.lean), including both boundary terms, the real place and analytic orders. Test asymmetric smooth compact inputs and the blank prime window around $\log 6$.
 - **Limits.** Specify admissible refinements and prove the result is independent of their order. Use [arbitrary exhaustion](Curvy/SectorCutoffs.lean) as a rejection test. If this fails, give two admissible refinements with incompatible answers and state exactly which model they exclude.
 

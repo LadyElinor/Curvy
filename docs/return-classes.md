@@ -103,7 +103,9 @@ For $(1,31,1)$ the witness $(1,47,17)$ has levels $(1,30,31,2)$ and gap $16$, at
 
 The theorem **endpoint_limit** isolates a limit of the argument. When $a\ne d$, every common modulus dividing both intermediate sums can be satisfied at once with $0<z/d-x/a<1$. If $a>d$, take $x=z=1$. If $a<d$, take $x=2a-1$ and $z=2d-1$. Every such modulus divides $a-d$.
 
-This test omits the middle coordinate and the other reuse constraints. It gives no lifting guarantee. The uniform subpower question for unrestricted levels with six distinct labels remains open here.
+This test omits the middle coordinate and the other reuse constraints. It gives no lifting guarantee. For [six distinct labels](six-label-gap.md), the outer sum can force a large gap even though the shared intermediate congruences permit a small one.
+
+[DetectedGaps.lean](../Curvy/ReturnClasses/DetectedGaps.lean) tests all four faces with the product of the extracted mixed coefficients. With the supplied marks, once the quotient sizes stabilize, `gaps_eq` gives equality of the entire accepted gap set with the arithmetic one. A single precision threshold works for every assignment of a fixed diagram. By `Detected.no_uniform`, for any $C>0$ some diagram with distinct labels has a nonempty accepted set consisting entirely of gaps above $C\Delta^{1/4}$ at all sufficiently high precisions.
 
 ## Where the exterior construction loses the marks
 

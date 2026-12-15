@@ -13,7 +13,7 @@ Consider the sums $1+31=32$, $31+3=34$, $32+3=35$ and $1+34=35$. The four minimu
 | Least common inner level | $(62,62)$ | $(10,1090)$ | $(1,1023,101)$ | $32$ | $98/3$ |
 | Minimum end-to-end gap | $(1,14)$ | $(1,18)$ | $(1,47,5)$ | $16/31$ | $2/3$ |
 
-The second assignment gives $1+47=48$, $47+5=52$, $48+5=53$ and $1+52=53$. All four pairs are coprime. The shared-level restriction multiplies the smallest end-to-end gap by 49. Lean's [control_31](../Curvy/Companions/Flexible.lean) checks the shared divisibility rule and the smaller witness. The lower bound on the span follows from the restrictions below.
+The second assignment gives $1+47=48$, $47+5=52$, $48+5=53$ and $1+52=53$. All four pairs are coprime. The shared-level restriction multiplies the smallest end-to-end gap by 49. Lean's [control_31](../Curvy/Companions/Flexible.lean) checks the shared divisibility rule and the smaller witness. [gap_31](../Curvy/Companions/GapExamples.lean) proves the exact optimum.
 
 Run the [exact search](../scripts/companion_search.py) with three ordered inputs.
 
@@ -129,11 +129,11 @@ One can always attain $r=2BEF$ by taking $k=EF$ and $\ell=F(Q-2)$. Thus the leas
 
 The [mixed return calculation](return-classes.md) gives a single tensor trace that tests all four reuse conditions. For $(1,2^n-1,1)$, the two middle sums are $2^n$. Their shared return forces $2^{n-1}\mid z-x$. Positive orientation then gives $z-x>\sqrt{\Delta/8}$ for every compatible choice of levels. The endpoint coordinates belong to distinct positions.
 
-For unequal endpoints, the shared congruences alone allow a positive normalized gap below one. The other compatibility conditions still have to hold. This leaves the question for six distinct labels and arbitrary independent levels open.
+For unequal endpoints, the shared congruences alone allow a positive normalized gap below one. The [six-label family](six-label-gap.md) shows why the middle coordinate matters. The total is a square, and one outer divisibility couples the two inner determinants. The minimum can exceed any fixed multiple of the fourth root of the diagram radical even when the inner levels vary independently.
 
 ## A six-label benchmark for the roadmap
 
-**Finite experiment and written proof.** Among the 29,691 ordered diagrams through total 100, 28,074 have six distinct labels. Each of these has a primitive witness with gap at most $120/17$. The diagram $(1,63,17)$ attains this bound even when the levels vary freely. This gives the [unrestricted search](../ROADMAP.md#3a-resolve-the-unrestricted-six-label-question) a specific case to formalize.
+**Finite search and Lean certificate.** Among the 29,691 ordered diagrams through total 100, 28,074 have six distinct labels. Each of these has a primitive witness with gap at most $120/17$. The diagram $(1,63,17)$ attains this bound even when the levels vary freely. Lean checks the witness and the exact optimum for that input in [witness_63 and gap_63](../Curvy/Companions/GapExamples.lean).
 
 Here $c=64,e=80,f=81$. The determinant minima are $(96,24,864,216)$. Set $u=96k$ and $v=24\ell$ for positive integers $k,\ell$. The outer condition $216\mid t$ and the score identity give
 
@@ -145,33 +145,7 @@ $$
 
 A smaller gap would require $68k+\ell<315$, hence $k\le4$. At $k=1,2,3,4$ the least positive residues of $-320k$ modulo 567 are $247,494,174,421$. None gives a score below the threshold. The witness $(x,y,z)=(1,159,137)$ has levels $(1,247,7,1)$ and gap $120/17$. This proves optimality for that input without needing an assumption on the ratio of the multipliers.
 
-For the finite upper bound, the following check uses the [optimizer](../scripts/companion_search.py) only to supply witnesses. It checks the four original reuse conditions directly, so it needs no optimality claim for the other diagrams. Run from the repository root.
-
-~~~sh
-PYTHONPATH=scripts python3 - <<'PY'
-from companion_search import primitive, radical, solve
-from check_gluing import edges
-
-count = 0
-for f in range(3, 101):
-    for a in range(1, f-1):
-        for b in range(1, f-a):
-            d = f-a-b
-            if len({a,b,d,a+b,b+d,f}) < 6 or not primitive(a,b,d):
-                continue
-            x,y,z = solve(a,b,d)["minimum_gap"]["witness"]
-            if min(x,y,z) < 1 or not primitive(x,y,z) or 17*(a*z-d*x) > 120*a*d:
-                raise ValueError((a,b,d))
-            for (i,j),(r,s) in zip(edges(a,b,d), edges(x,y,z)):
-                D = radical(i*j*(i+j))
-                if i*s <= j*r or D*r % i or D*s % j or D*(r+s) % (i+j):
-                    raise ValueError((a,b,d,x,y,z))
-            count += 1
-print("Six distinct labels", count)
-PY
-~~~
-
-The cutoff is $f\le100$. The computation gives no uniform estimate as $f$ grows.
+The [record generator](../scripts/gap_records.py) now checks all four reuse conditions on every witness through total 256 for diagrams with six distinct labels. The largest minimum there is $4874/287$ at $(7,121,41)$. See the [proof and cutoff table](six-label-gap.md#finite-checks), [exact records](gap-records.json) and [Lean theorem report](../scripts/audit_distinct.lean). The counts are finite computations.
 
 ## Verification and scope
 
