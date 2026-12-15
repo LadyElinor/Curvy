@@ -85,7 +85,7 @@ N_{\pm}(T)=\sum_{|\Im\rho|\le T}m_\rho
 \le \frac{(G+3\log(3T))T}{\log 2}.
 $$
 
-This is a one-sided estimate on a count including both signs. It leaves the leading asymptotic coefficient and the sharper error in the Riemann–von Mangoldt formula undetermined.
+This upper bound counts both signs and suffices for the truncation estimate below. The [separate rectangle argument](spectral-counting.md) proves both leading coefficients with $O(\log T)$ error for positive heights, including the upper endpoint.
 
 ### Unconditional truncation error
 

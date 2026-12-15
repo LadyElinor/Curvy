@@ -82,7 +82,11 @@ The multiplier is symmetric under reflection, equals one at both endpoints and i
 
 This example separates two claims. The specified Gaussian and determinant products force the theta quotient. The finite determinants, endpoint normalization, reflection and central phase alone do not force that choice. The example changes the archimedean factor outside the strip. It makes no claim to satisfy the original full trace formula.
 
-The construction combines local complexes through their reciprocal determinants. The choice of determinant convention, centered weight and real-place input remains explicit. Constructing a geometric coefficient theory that selects them, or a positive Hilbert realization, remains open. No claim about RH follows.
+## Choosing the scale and counting the spectrum
+
+The [selection theorem](../Curvy/RealGluing.lean) assumes a differentiable real profile $f$ with $f(0)=1$ and a rotation-invariant product $f(x)f(y)$. Use the Mellin factor of $f(\sqrt{x})$ at $s/2$ and its reflection. A common entire pair with nonzero output exists exactly for $f(x)=e^{-\pi x^2}$. The right equation alone allows every positive width. This excludes the twist under the added local hypothesis. The determinant convention, centered weight and reason for imposing the rotation action still require geometric justification.
+
+[`Descent.spectralCount_eq`](../Curvy/SpectralCounting.lean) sums the filtration lengths through every positive height and obtains the inclusive zeta count exactly. The [counting proof](spectral-counting.md) gives both leading terms and logarithmic error. A positive Hilbert realization and the RH-equivalent upper energy bound remain open. No claim about RH follows.
 
 ## Do the two determinants retain relative residue positions?
 
@@ -90,4 +94,4 @@ The construction combines local complexes through their reciprocal determinants.
 
 ## Reproduce
 
-Run `lake build` and `lake env lean scripts/audit_exterior.lean`. The [README](../README.md) lists separate kernel replays. All declarations are under `Curvy.Descent`.
+Run `lake build`, `lake env lean scripts/audit_exterior.lean` and `lake env lean scripts/audit_counting.lean`. The [README](../README.md) lists separate kernel replays. The exterior construction uses `Curvy.Descent` and the real profile tests use `Curvy.RealStationary`.

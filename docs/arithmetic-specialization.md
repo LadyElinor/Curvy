@@ -418,9 +418,10 @@ ordinates, whereas Curvy includes the full endpoint multiplicity.
 including $1-1/8=7/8$. It proves unconditionally that the inclusive
 multiplicity count is constant immediately to the right of any fixed
 height and that this interval contains no zero ordinates. This follows
-from local finiteness, without a simplicity hypothesis. Accordingly it
-suffices to supply the estimate off the ordinates. Lean extends that bound
-to all sufficiently large heights and deduces both limits
+from local finiteness, without a simplicity hypothesis.
+[`Counting.estimate`](../Curvy/RiemannVonMangoldt.lean) supplies the bound
+away from the ordinates. Lean extends it with the same constant to every
+$T\ge4$ and deduces both limits
 
 $$
 \frac{N(T)}{T\log T}\longrightarrow \frac1{2\pi},\qquad
@@ -428,10 +429,12 @@ $$
 -\frac{1+\log(2\pi)}{2\pi}.
 $$
 
-The off-ordinate estimate remains an explicit Lean hypothesis. The
-gamma expansion and argument principle above concern classical zeta.
-They do not establish this counting law for an operator on the proposed
-arithmetic space.
+The [Lean proof](spectral-counting.md) uses a digamma estimate,
+a finite rectangle and Jensen's inequality. Its $O(\log T)$ precision
+does not require the sharper Stirling remainder displayed above.
+The [algebraic count](../Curvy/SpectralCounting.lean) on exterior cohomology
+agrees exactly. A separate argument would be needed for an operator on
+the proposed arithmetic character space.
 
 ## Higher cohomology and the next comparison
 

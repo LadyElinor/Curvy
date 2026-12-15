@@ -129,6 +129,10 @@ The finite complex therefore detects a compatibility cost using the matrices tha
 
 The [joint determinant](joint-determinant.md) retains the relative marking in one coefficient. Its two axes specialize to the separate determinants. [Averaging over lifts](resolution.md#refining-a-mark) recovers the pairing at any coarser level. For a fixed triple the locally extracted product stabilizes under joint refinement of precision and prime support. At depth zero, simultaneously evaluating and multiplying the full factors gives zero in the open strip.
 
+## Sharing a coordinate
+
+The [two-face calculation](shared-label.md) sums a product of mixed scores over a common middle residue. Changing that residue changes both congruences by the same differential. The trace vanishes if the endpoint class in the cokernel is nonzero. Otherwise it counts every lift in one period, including the factor from the kernel. This distinction already matters with only the primes 2 and 3.
+
 ## Reproduce
 
 Run the [usual verification suite](../README.md#reproduce). The [topic audit](../scripts/audit_return_classes.lean) lists the main results. The [integer checks](../scripts/check_return_classes.py) compare 1,639 local pairs, 17,604 triple assignments and 14,375 diagram assignments. They also enumerate the full tensor basis for two markings of $(1,3,1)$ and test twenty optimized repeated-label diagrams. These finite checks exercise the implementation independently of the Lean proofs.

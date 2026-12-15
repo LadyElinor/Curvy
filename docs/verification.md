@@ -1,20 +1,25 @@
-# Verification record for the six-label comparison
+# Verification record for spectral counting and shared labels
 
-The source candidate for [draft PR #1](https://github.com/LadyElinor/Curvy/pull/1) is [102b204](https://github.com/LadyElinor/Curvy/commit/102b204fcbe71b37dfd9a0719b00205de5f7e229). Its Git tree is `dcbcea447bf74573e0803f2b2b8c85b874704235`. This record applies to the source and controls in that tree. The accompanying documentation update changes only Markdown. The [earlier verification record](https://github.com/LadyElinor/Curvy/blob/13a0a1158d8efdef4b83b9163a013066e9664fb1/docs/verification.md) covers the first two finite comparison stages.
+The source candidate for [draft PR #1](https://github.com/LadyElinor/Curvy/pull/1) is [da5b806](https://github.com/LadyElinor/Curvy/commit/da5b8065003512f8e18254d315579b86cee78a19). Its Git tree is `3a0152a83ce1183147380c97092cf0e2e6671405`. This record applies to the source and controls in that tree. The accompanying documentation update changes only Markdown. The [earlier verification record](https://github.com/LadyElinor/Curvy/blob/c14d764a611ceee84a9f71e021fb43acfbe2f346/docs/verification.md) covers the six-label result.
 
 ## Scope and inputs
 
 The build used Lean 4.36.0 at `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`, [Mathlib `fc4f59e`](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842), and Python 3.12.16 on Linux. The [manifest](../lake-manifest.json) and [toolchain](../lean-toolchain) are unchanged.
 
-The source checkout was exported from the staged index into a new directory with no Curvy build artifacts. Only the dependency directory was reused. All nine dependency revisions matched the manifest and their tracked files were clean. The Git blob hashes of all 214 checked-out files matched the candidate tree.
+Verification ran in two passes. Both checkouts were exported from the staged index. In each, the nine dependency revisions matched the manifest and their tracked files were clean.
+
+1. The [spectral source](https://github.com/LadyElinor/Curvy/commit/98bf7099cf9f04ada82a5e73b416c9b22badb563) at tree `a12f9f245f098f8315017e8c1238aefc10b0e8eb` started without Curvy build artifacts. All 227 file hashes matched. The full suite and 18 topic reports passed. The audit checked 3,417 declarations in 161 modules. All 160 components and the root passed kernel replay.
+2. The [shared-label source](https://github.com/LadyElinor/Curvy/commit/da5b8065003512f8e18254d315579b86cee78a19) added three modules, one root import and a topic report. All 231 file hashes matched. The second checkout reused the first pass's build for unchanged components and rebuilt all three additions and the root. The suite and all replays ran again. The table below reports the combined source.
 
 | Check | Result |
 | --- | --- |
-| [Local suite](../scripts/verify.py) | All ten Python controls passed. All ten refused optimized Python. The fresh Lake build succeeded. |
-| [Axiom and reachability audit](../scripts/audit_all.lean) | 3,237 declarations in 150 Curvy modules including the root. Every component is reachable. All dependencies lie within `propext`, `Classical.choice` and `Quot.sound`. |
-| Topic reports | All 17 ran successfully, including [six distinct labels](../scripts/audit_distinct.lean), [joint determinants](../scripts/audit_joint_determinant.lean) and [resolution](../scripts/audit_resolution.lean). These reports inspect selected declarations. The project-wide audit checks all declarations. |
-| Component kernel replays | 149 separate processes completed. The sorted list of replayed names exactly matched the component files. |
+| [Local suite](../scripts/verify.py) | All ten Python controls passed. All ten refused optimized Python. The Lake build succeeded. |
+| [Axiom and reachability audit](../scripts/audit_all.lean) | 3,510 declarations in 164 Curvy modules including the root. Every component is reachable. All dependencies lie within `propext`, `Classical.choice` and `Quot.sound`. |
+| Topic reports | All 19 ran successfully, including [counting and the real profile](../scripts/audit_counting.lean) and [shared labels](../scripts/audit_shared.lean). These reports inspect selected declarations. The project-wide audit checks all declarations. |
+| Component kernel replays | 163 separate processes completed. The sorted list of replayed names exactly matched the component files. |
 | Root kernel replay | `replayFromImports` succeeded for `Curvy` with its imports loaded. |
+
+The [independent shared-label check](shared-label.md#independent-finite-check) enumerated 1,440 endpoint pairs by counting equal columns in corresponding raw matrix rows. Among 1,296 pairs in the first example, independent choices accepted all pairs and a common choice accepted 432. In the second case the counts were 9 and 3 among 144. This supplementary calculation ran separately from the suite.
 
 The [determinant control](../scripts/check_joint_determinant.py) expanded 199 full polynomials on six rings. The [resolution control](../scripts/check_resolution.py) tested 597 refinements and 220 quotient rings, including the early cutoff and stable scores at $1+8=9$.
 
@@ -22,7 +27,7 @@ The [gluing control](../scripts/check_gluing.py) checked witnesses for 488,518 o
 
 ## Command log
 
-For a fresh checkout, `lake exe cache get` followed by `python3 scripts/verify.py --replay` runs the same checks serially. This run used the ordinary suite, then four independent replay processes at a time. The following commands reproduce that split from the candidate root. The list comparison is sensitive to both missing and duplicate names.
+For a fresh checkout, `lake exe cache get` followed by `python3 scripts/verify.py --replay` runs the same checks serially. The second pass ran the suite and four independent replay processes at a time in parallel after the Lake build. The commands below reproduce the checks in sequence from the candidate root. The list comparison is sensitive to both missing and duplicate names.
 
 ~~~bash
 set -euo pipefail
@@ -39,7 +44,7 @@ python3 -c 'import sys; sys.path.insert(0,"scripts"); import verify; verify.run(
 <details>
 <summary>Recorded commands and selected output</summary>
 
-The Python interpreter path is shortened here. Each command completed successfully.
+The Python interpreter path is shortened here. The combined source log groups commands by check. Each command completed successfully.
 
 ~~~text
 + python3 scripts/check_arithmetic_geometry.py
@@ -56,12 +61,13 @@ PASS resolution: 597 lift tests, 220 quotient rings, 1 + 8 = 9
 + python3 scripts/check_return_classes.py
 + python3 scripts/check_specialization.py
 + lake build
-Build completed successfully (7934 jobs).
+Build completed successfully (7964 jobs).
 + lake env lean scripts/audit_all.lean
-Checked axiom dependencies of 3237 declarations in 150 Curvy modules
+Checked axiom dependencies of 3510 declarations in 164 Curvy modules
 + lake env lean scripts/audit_arithmetic_geometry.lean
 + lake env lean scripts/audit_cohomology.lean
 + lake env lean scripts/audit_companions.lean
++ lake env lean scripts/audit_counting.lean
 + lake env lean scripts/audit_distinct.lean
 + lake env lean scripts/audit_exterior.lean
 + lake env lean scripts/audit_geometry.lean
@@ -74,20 +80,21 @@ Checked axiom dependencies of 3237 declarations in 150 Curvy modules
 + lake env lean scripts/audit_return_classes.lean
 + lake env lean scripts/audit_return_rigidity.lean
 + lake env lean scripts/audit_rh.lean
++ lake env lean scripts/audit_shared.lean
 + lake env lean scripts/audit_specialization.lean
 + lake env lean scripts/audit_spectral_tests.lean
-+ lake env bash -ec 'xargs -n 1 -P 4 leanchecker -v < ../modules3'
-+ diff -u ../modules3 <(sed -n 's/^replaying //p' ../replay3.log | LC_ALL=C sort)
++ lake env bash -ec 'xargs -n 1 -P 4 leanchecker -v < ../modules5'
++ diff -u ../modules5 <(sed -n 's/^replaying //p' ../replay5.log | LC_ALL=C sort)
 + lake env lean --stdin
-+ wc -l ../modules3
-149 ../modules3
++ wc -l ../modules5
+163 ../modules5
 ~~~
 
 </details>
 
 ## Additional exhaustive check
 
-For this candidate we also ran the record check on **every** six-label diagram through total 256. It exhausted 532,282,218 positive inner level pairs with score at most the reported minimum. Direct division in both balance equations and the common parity test found no better feasible pair. The independent part is the test of optimality. The proposed witnesses still come from the optimizer. This longer check is separate from the ordinary suite.
+The [previous six-label run](https://github.com/LadyElinor/Curvy/blob/c14d764a611ceee84a9f71e021fb43acfbe2f346/docs/verification.md#additional-exhaustive-check) also ran the record check on **every** six-label diagram through total 256. The search code is unchanged. This additional search was outside the current run. It exhausted 532,282,218 positive inner level pairs with score at most the reported minimum. Direct division in both balance equations and the common parity test found no better feasible pair. The independent part is the test of optimality. The proposed witnesses still come from the optimizer. This longer check is separate from the ordinary suite.
 
 <details>
 <summary>Repeat the full search check on Linux</summary>

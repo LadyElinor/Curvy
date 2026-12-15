@@ -7,6 +7,12 @@ frequencies below every positive cutoff, while the set of zeta-zero ordinates
 in the same bounded interval is finite. The mismatch follows by removing a
 finite set from an infinite one.
 
+The opposite problem occurs if we keep only finitely many primes. Every
+fixed multiple of their mode count eventually falls below the number of
+actual zeta zeros counted with multiplicity. Lean proves the
+[Riemann–von Mangoldt estimate](docs/spectral-counting.md) and recovers
+that count from the exterior complex at every height.
+
 The harmonics $2\pi k/\log p$ are the imaginary parts of the poles of the
 individual factor $(1-p^{-s})^{-1}$. The classical explicit formula gives
 zero ordinates a different role. For $\rho=\beta+i\gamma$ and $u=\log x$,
@@ -26,6 +32,12 @@ explain how to recover the arithmetic depths from a supplied integer.
 The [six-label calculation](docs/six-label-gap.md) shows how much
 compatibility can cost even when all the labels differ and the levels
 can vary independently.
+
+A [shared-coordinate test](docs/shared-label.md) detects when two sums
+pass separately but cannot use the same companion. For $1+8=9$ and
+$8+19=27$ with outer coordinates $1,113$, separate middle values
+$20,40$ work. No common value works. The trace on the shared basis
+vanishes. Changing 113 to 109 admits the common value 44.
 
 The [specialization test](#arithmetic-specialization-at-2) found extra
 invariant classes at 2. The [higher cohomology calculation](#higher-cohomology-and-supports)
@@ -59,7 +71,12 @@ computes $H^0=0$ and $H^1$ equal up to isomorphism to the theta quotient.
 [ExteriorTrace](Curvy/ExteriorTrace.lean) recovers the signed returns and
 the boundary trace. A [counterexample](Curvy/ExteriorControl.lean) shows
 why the finite factors and central phase alone leave the spectrum
-underdetermined.
+underdetermined. [RealGluing](Curvy/RealGluing.lean) adds a local symmetry.
+For a differentiable profile with $f(0)=1$, assume the product
+$f(x)f(y)$ is rotation invariant. Every positive Gaussian width works
+on the right alone. A single entire pair with nonzero output satisfying
+both exterior equations exists exactly when $f(x)=e^{-\pi x^2}$.
+Fourier self-duality then follows.
 
 The [RH interface and spectral energy](docs/rh-bridge.md) prove that classical
 RH is equivalent to preservation of every finite-window energy. A separating
@@ -159,6 +176,12 @@ Import [Curvy](Curvy.lean) for all declarations below. Each theorem is in the `C
 | `independent_circles_mismatch` | Infinitely many first frequencies in `(0,T)` remain after removing all those zeta-zero heights. |
 | `harmonic_le_iff`, `finiteModeCount_le` | On a fixed finite set of circles, counting positive integer harmonics through height `T ≥ 0` gives at most `(T / (2π)) · Σ log p` modes, counted per circle. |
 | `finite_circles_below_smooth` | Every fixed nonnegative multiple of this finite mode count is eventually smaller than the smooth Riemann–von Mangoldt term `u(log u − 1) + 7/8`, where `u = T/(2π)`. |
+| `finite_circles_below_count`, `finite_circles_below_spectrum` | The same strict comparison holds against the inclusive zeta count and against the algebraic spectral count at every choice of residue levels. |
+| [RiemannVonMangoldt](Curvy/RiemannVonMangoldt.lean) · `Counting.inclusive_estimate`, `riemann_von_mangoldt`, `zero_count_limits` | The error from the smooth term is at most `Counting.rate` times $\log T$ for every $T\ge4$. Both the $T\log T$ and $T$ coefficients follow. |
+| [SpectralCounting](Curvy/SpectralCounting.lean) · `Descent.spectralCount_eq` | Summing the filtration lengths at positive-height nonunits of the exterior quotient through $T$ gives `zetaZeroCount T` exactly. |
+| [Shared](Curvy/ReturnClasses/Shared.lean) · `ReturnClasses.Shared.trace_eq`, `common_label` | The product trace on a shared residue basis detects a common lift and counts its kernel multiplicity at every sufficient pair of precisions. |
+| [SharedCRT](Curvy/ReturnClasses/SharedCRT.lean) · `ReturnClasses.Shared.quotient`, `trace_crt` | With invertible endpoint coefficients, the obstruction group is cyclic of order $\gcd(m,n)$ and a single congruence determines the trace. |
+| [RealGluing](Curvy/RealGluing.lean) · `RealStationary.glues_iff`, `RealStationary.consequences` | Normalized differentiable profiles with rotation-invariant products and nonzero common output yield the Gaussian and exclude the twist with an extra spectral point at 2. |
 | `exists_harmonic_in_window`, `harmonicFrequencies_infinite_in_window`, `harmonic_window_mismatch` | Every open interval (a,b) with 0 ≤ a < b contains infinitely many distinct positive harmonics absent from the set of zeta heights. |
 | `prime_period_multiples_ne` | Distinct prime periods have no common positive integer multiple. |
 | [ArithmeticWindows](Curvy/ArithmeticWindows.lean) · `log_lcmUpto_ratio`, `centeredPrimeWeight_two`, `centeredPrimeWeight_four`, `centeredPrimeWeight_six` | Each log increment of lcm(1,…,n) is the von Mangoldt weight at that step. The centered coefficients at 2, 4 and 6 are −√2 log 2, −log 2 and 0. |
@@ -172,15 +195,15 @@ Import [Curvy](Curvy.lean) for all declarations below. Each theorem is in the `C
 | [LocalDilation](Curvy/LocalDilation.lean) · `fixedTube_prime_power`, `tubeRatio_of_density` | A forward multiplier leaves the test ball at depth N, and the inverse moves it to depth N+m. The dyadic ratio also follows for arbitrary tube masses with a finite nonzero limiting density. |
 | [CompactPrimeTests](Curvy/CompactPrimeTests.lean) · `compact_primeTestSum_stabilizes`, `hasSum_primeTest_window` | The centered prime sum for a compactly supported test stabilizes at a finite cutoff. Four interval tests isolate 2, isolate 4, give zero at 6, and give zero below log 2. |
 | [ZeroMultiplicity](Curvy/ZeroMultiplicity.lean) · `zetaZeroCount`, `double_simple_same_height` | The sum of analytic orders over actual strip zeros through T is finite and monotone, and bounds the distinct-height count. A cubic with two distinct roots at one ordinate counts three at the upper boundary. |
-| [DensityComparison](Curvy/DensityComparison.lean) · `linear_count_lt_log_count` | If N(T)/(T log T) tends to a positive constant, N eventually exceeds the absolute value of every O(T) model. The zeta specialization takes the limit as a hypothesis. |
+| [DensityComparison](Curvy/DensityComparison.lean) · `linear_count_lt_log_count` | If N(T)/(T log T) tends to a positive constant, N eventually exceeds the absolute value of every O(T) model. The zeta specialization uses the limit proved in `zero_count_limits`. |
 
 The model takes `2πk / log p` as the frequency of harmonic `k` on a unit-speed
 circle. The proofs concern this explicit formula. The zeta-height comparison
 uses distinct ordinates and allows zeros anywhere in the open critical strip.
-The finite-circle comparison uses the smooth expression as a benchmark. The
-asymptotic for actual zeta zeros counted with multiplicity, the spectrum of a
-differential operator, and the genus of a proposed arithmetic curve lie outside
-the formalization.
+The finite-circle comparison counts analytic orders, including the full
+order at the endpoint. The $O(\log T)$ error absorbs any fixed constant,
+so this precision cannot single out $7/8$. Identifying a differential
+operator or a genus for the proposed arithmetic curve remains open.
 
 ## A coupled-loop test
 
@@ -403,10 +426,10 @@ above shows why the coefficient comparison is essential.
 
 The character-space arguments are written proofs. Lean verifies the
 coefficient algebra, the finite-prime reduction and the phase obstruction
-with explicit hypotheses. The [counting module](Curvy/CountingLaw.lean)
-also proves that an off-ordinate logarithmic error bound suffices for the
-inclusive zeta count and both leading asymptotic terms. That bound and
-the construction of a global complex from these character spaces remain open.
+with explicit hypotheses. The [counting proof](docs/spectral-counting.md)
+supplies the logarithmic error bound away from zero heights and extends
+it through every endpoint. Constructing a global complex from these
+character spaces remains open.
 
 See the [verification record](docs/specialization-verification.md) for
 the nine specialization modules, 71 audited theorems and finite checks.

@@ -8,7 +8,11 @@
 
 **Six-label result.** [Stage 3A](docs/six-label-gap.md) has a negative answer. Even the least compatible gap can exceed every fixed multiple of $\Delta^{1/4}$ with all six labels distinct. At sufficient precision the mixed determinant recovers the same minimum.
 
-**Next Lean task.** In 3B, establish the off-ordinate counting estimate and use the existing right-limit argument to count zeros at the boundary. The real-place selection problem and the origin of the marks in stage 4 remain open.
+**Spectral result.** [Stage 3B](docs/spectral-counting.md) gives an unconditional $O(\log T)$ error for the inclusive zero count and an exact comparison with the algebraic spectrum. A normalized differentiable profile with a rotation-invariant product admits nonzero gluing exactly at the standard Gaussian.
+
+**First result in stage 4.** [A shared coordinate](docs/shared-label.md) gives an exact finite obstruction. With unit endpoint coefficients, the cokernel has order $\gcd(m,n)$ for residual moduli $m,n$. Testing the two faces independently can miss this obstruction.
+
+**Next Lean task.** Extend the shared-coordinate calculation to all four faces. Track a prime that occurs on more than one face. The arithmetic comparison counts its incidences, while the exterior product must use a single spectral factor. A global source of the marks and of the local rotation action remains open.
 
 ## Work order
 
@@ -18,10 +22,10 @@
 | 1 · proved | Joint determinant of two marked returns | Existing finite matrices | Both axes recover the original factors. The mixed coefficient recovers the companion test. |
 | 2 · proved | Compatible reduction and arithmetic support | Existing additive quotient, then 1 for the determinant comparison | The same marked observation survives changes of resolution with a proved normalization. |
 | 3A · disproved | Subpower estimate for six distinct labels at independent levels | Companion optimizer, then 1 and 2 for detection | A counterfamily defeats every exponent through $1/4$ after minimization. |
-| 3B | Zero counting and real-place normalization | Existing contour and exterior modules | Remove the outstanding counting hypothesis and distinguish the specified Gaussian from its verified alternative. |
-| 4 | Global marked coefficients | 1 and 2, plus the real-place work for an intrinsic construction | A single construction passes both comparisons, with justified support and limits. |
+| 3B · proved for the stated dynamics | Zero counting and real-place normalization | Contour and exterior modules | Prove the unconditional count and distinguish the Gaussian from the twist under a specified local symmetry. |
+| 4 · finite test proved | Global marked coefficients | 1 and 2, plus the real-place work for an intrinsic construction | A single construction passes both comparisons, with justified support and limits. |
 
-Continue the release review alongside research. A finite-support construction in 4 can already be tested against the lower bounds in 3A while work continues on 3B.
+Continue the release review alongside research. Test the finite construction in 4 against the lower bounds in 3A and the spectral comparisons in 3B.
 
 ## 0. Finish the first release
 
@@ -32,7 +36,7 @@ Review the draft in four passes. For each pass check that the public claim follo
 | Review area | Established in the branch | Boundary to preserve |
 | --- | --- | --- |
 | [Prime circles](Curvy.lean), [packets](docs/primitive-packet-trace.md) and [radical towers](docs/independent-radical-towers.md) | Frequency mismatch, forward coefficients and obstructions for specific transverse models | The full arithmetic space and its support functor still require a construction. See the [formalization boundary](docs/cohomology-verification.md). |
-| [Contour comparison](docs/contour-comparison.md) and [exterior complex](docs/exterior-complex.md) | The explicit formula, theta quotient, algebraic spectral multiplicities and graded trace | The Gaussian is supplied. A Hilbert completion and trace-class evolution have separate proof obligations. |
+| [Contour comparison](docs/contour-comparison.md) and [exterior complex](docs/exterior-complex.md) | The explicit formula, theta quotient, algebraic spectral multiplicities and graded trace | The local rotation symmetry is supplied. A Hilbert completion and trace-class evolution have separate proof obligations. |
 | [Companions](docs/companions.md) and [four sums](docs/companion-gluing.md) | Exact addition, primitive determinant spectrum, common shifts, finite optimization and the [six-label obstruction](docs/six-label-gap.md) | Controlling the first coordinate leaves the minimum relative gap $c/D$ unchanged. |
 | [Return classes](docs/return-classes.md) and [energy](docs/arithmetic-relations.md) | The joint determinant detects reuse. Its extracted product stabilizes for fixed arithmetic data. Reflection gives a lower bound on energy. | The two separate determinants forget the marks. The matching energy upper bound is RH-equivalent. |
 
@@ -93,12 +97,18 @@ The [proof and records](docs/six-label-gap.md) distinguish the theorem from the 
 
 Follow the [spectral plan](docs/spectral-roadmap.md) for the analytic details.
 
-- [ ] Prove [offOrdinateBound](Curvy/CountingLaw.lean) at every sufficiently large height missing the zeros. Reuse the existing right-limit argument to obtain the inclusive $O(\log T)$ error with multiplicity. The [Jensen upper bound](Curvy/JensenCount.lean) alone allows much larger errors.
-- [ ] Derive a real-place condition from the proposed dynamics, prove it selects the normalized Gaussian and recover its Mellin factor. Test it against [extra_point](Curvy/ExteriorControl.lean), which preserves the central phase but adds a spectral point at 2. If the Gaussian equation is simply postulated, record conditional uniqueness only.
+- [x] Prove [`Counting.off_bound`](Curvy/RiemannVonMangoldt.lean) and transfer the same bound to every $T\ge4$, including the full endpoint multiplicity. The [proof](docs/spectral-counting.md) gives $O(\log T)$ error and both leading coefficients.
+- [x] [Count the exterior spectrum](Curvy/SpectralCounting.lean) using only nonunits and filtration lengths. Compare it pointwise with the zeta count and prove every fixed finite collection of circles eventually undercounts both.
+- [x] [Derive the Gaussian equation](Curvy/RealStationary.lean) from rotation invariance of two copies of a normalized differentiable profile. [Use both exterior equations](Curvy/RealGluing.lean) to fix the scale, derive Fourier self-duality and exclude [`extra_point`](Curvy/ExteriorControl.lean). Check that every positive width works on the right alone.
+
+**Remaining dependency.** The selection theorem assumes the two-copy rotation action and uses continuation for the standard completed function. An intrinsic theory must justify the action and nonzero gluing from its own data.
 
 ## 4. Test one global construction
 
-Start with two primes and two relations sharing a label. Specify the common basis, cochain maps, differential, support and trace before comparing with target values. Show that changing a shared label changes both restrictions coherently. A direct sum with unrelated marks would leave this unexplained.
+- [x] Build the [two-face complex](Curvy/ReturnClasses/Shared.lean) on a single middle residue. Prove that translating it changes both restrictions by one coboundary. Compute the trace of the two diagonal operators on this common basis, including the kernel multiplier. Prove stability under independent increases of precision.
+- [x] [Identify the cokernel](Curvy/ReturnClasses/SharedCRT.lean) at unit endpoints and test [two examples](docs/shared-label.md). For $(1,8,19)$ the two separate tests can succeed while the shared one fails. For $(8,1,8)$ the two primes 2 and 3 give four lifts per successful period.
+- [ ] Eliminate the shared coordinates in the four-face diagram. Compare the resulting residue classes with the positivity, parity and primitivity constraints in the [companion optimizer](Curvy/Companions/Search.lean).
+- [ ] Account for repeated incidences before forming the unmarked spectral product. Verify one Euler factor per prime while retaining the mixed arithmetic test.
 
 Advance to a global claim only when the same construction passes all three tests.
 

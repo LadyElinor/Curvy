@@ -1,15 +1,16 @@
 # Roadmap for the spectral side
 
 The [repository roadmap](../ROADMAP.md) tracks release, arithmetic and
-spectral work together. The two outstanding spectral benchmarks here
-are the real-place input and the precise zero count. The verified
+spectral work together. The [counting and normalization proofs](spectral-counting.md)
+give a logarithmic error for the actual zero count and determine the real
+scale under an explicit two-copy rotation symmetry. The verified
 [joint determinant](joint-determinant.md) retains the mixed trace before
 the two exterior products are formed. Simultaneous substitution at
 residual depth zero gives a vanishing product in the open strip.
 [Finite arithmetic support](resolution.md) gives a stable extracted
 product for a supplied triple. A global coefficient construction remains open.
 
-**Stages 1–4 are proved for the test class below.** [The contour comparison](contour-comparison.md) establishes the classical formula with multiplicities. Stage 5 now has a [verified algebraic candidate](theta-trace.md) built without a zero list. Its lattice relation equals twice the entire xi function. The [exterior complex](exterior-complex.md) derives this relation from local determinants and a Gaussian. The choice of real-place input matters.
+**Stages 1–4 are proved for the test class below.** [The contour comparison](contour-comparison.md) establishes the classical formula with multiplicities. Stage 5 now has a [verified algebraic candidate](theta-trace.md) built without a zero list. Its lattice relation equals twice the entire xi function. The [exterior complex](exterior-complex.md) derives this relation from local determinants and a Gaussian. The algebraic spectrum counted by filtration length agrees with the inclusive zeta count at every height.
 
 The [primitive packet calculation](primitive-packet-trace.md) gives mass $\log p$ at each positive repetition. Its Laplace transform is $-\zeta'/\zeta$ for $\Re s>1$. Within this return model, agreement on a real tail forces every forward multiplier to equal one. This fixes the arithmetic input. Several choices of transverse measure still agree on time tests, and the inverse returns and real place need their own geometric derivations.
 
@@ -51,7 +52,9 @@ This is the classical [Guinand–Weil explicit formula, equations 1–3](https:/
 
 The [exterior complex](exterior-complex.md) implements the two orientations using dual refinement maps. Analytic continuation of either exterior determinant product with its Gaussian factor yields the same degree-one quotient. The first projection also recovers the two boundary characters. The common comparison uses the reciprocal determinant convention and the centered half-density.
 
-**Next objective.** Characterize the real-place input by a local condition that can be checked before comparing spectra. The [symmetric multiplier test](../Curvy/ExteriorControl.lean) preserves the central phase, reflection and endpoint normalizations while adding a spectral point at 2. Any proposed uniqueness criterion must explain why it excludes this example. Test a normalized local Gaussian differential equation and derive its normalization from the proposed real-place dynamics. A geometric construction of the local coefficients and positivity remain open.
+[Two-copy rotations](../Curvy/RealStationary.lean) force a normalized differentiable profile to have Gaussian shape. [Gluing](../Curvy/RealGluing.lean) the two exterior equations with nonzero output fixes the width, implies Fourier self-duality and excludes the [symmetric multiplier](../Curvy/ExteriorControl.lean) that adds a spectral point at 2. The right exterior equation alone permits any positive width.
+
+**Next objective.** The [two-face test](shared-label.md) now gives a finite trace on a shared residue basis. Extend it to the [four-face diagram](../ROADMAP.md#4-test-one-global-construction) while recovering a single unmarked exterior factor per prime. A global theory must also justify the rotation symmetry at the real place. A Hilbert completion and positivity remain open.
 
 ## Completed first Lean work package
 
@@ -77,17 +80,17 @@ The gap tests constrain $P$ alone. There the full equality reads $Z=A+B$. A test
 
 ## Analytic work and independent numerical checks
 
-**Real place.** Lean verifies the logarithmic derivative, pole residues and a linear bound sufficient for Schwartz integrability. The contour proof pairs the vertical sides and derives the measure normalization. For sharper estimates bound the digamma factor by $O(\log(2+|u|))$. Derive the same term independently from the proposed real-place dynamics. The earlier Stirling calculation checks leading growth only.
+**Real place.** Lean verifies the logarithmic derivative, pole residues and a linear bound sufficient for Schwartz integrability. The contour proof pairs the vertical sides and derives the measure normalization. [`Counting.density_estimate`](../Curvy/CountingGamma.lean) bounds the density's error from $\log(t/(2\pi))$ by $17/t$ for $t\ge2$. The scale calculation uses continuation of the standard completed function. A derivation directly from global dynamics remains open.
 
-**Zeros.** [ZeroTail](../Curvy/ZeroTail.lean) retains both signs and counts any real zero once with its analytic order. [JensenCount](../Curvy/JensenCount.lean) proves an explicit $O(T\log T)$ upper bound and truncation error $O_g(\log R/R^2)$ using three derivatives. For a numerical enclosure also bound the test integral defining $C_3(g)$, verify completeness of the supplied zeros and control quadrature. The contour argument requires estimates for the logarithmic derivative near horizontal sides avoiding zeros.
+**Zeros.** [ZeroTail](../Curvy/ZeroTail.lean) retains both signs and counts any real zero once with its analytic order. [JensenCount](../Curvy/JensenCount.lean) proves an explicit $O(T\log T)$ upper bound and truncation error $O_g(\log R/R^2)$ using three derivatives. For a numerical enclosure also bound the test integral defining $C_3(g)$, verify completeness of the supplied zeros and control quadrature. For the zero count, the horizontal argument estimate uses the net change along the edge and needs no uniform spacing of ordinates.
 
-**Counting control.** The existing [CountingLaw](../Curvy/CountingLaw.lean) takes `offOrdinateBound` as a hypothesis. Discharge it separately to obtain the stronger check
+**Counting control.** [`Counting.off_bound`](../Curvy/RiemannVonMangoldt.lean) supplies the estimate required by [CountingLaw](../Curvy/CountingLaw.lean). The result is
 
 $$
 N(T)=\frac{T}{2\pi}\log\frac{T}{2\pi}-\frac{T}{2\pi}+O(\log T).
 $$
 
-Here $N$ counts positive heights through $T$, with multiplicity. Matching both leading terms is a necessary test of the candidate's positive spectrum. Pointwise agreement of the distribution requires stage 5.
+Here $N$ counts positive heights through $T$, with multiplicity. [`Descent.spectralCount_eq`](../Curvy/SpectralCounting.lean) gives pointwise equality for the exterior quotient. Any operator realization would still have to establish its own spectral comparison.
 
 **Numerical comparison.** For each fixed test save its definition, arithmetic cutoff, independently sourced zero data and completeness range, precision, gamma quadrature error, zero-tail bound and residual $Z-P-A-B$. Repeat with increased precision and height. A certified discrepancy excludes the implementation or model under test. An interval containing zero passes that test only. Add synthetic off-line quartets and repeated zeros to catch code that discards real parts or multiplicity.
 

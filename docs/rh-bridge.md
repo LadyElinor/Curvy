@@ -47,7 +47,7 @@ The quantified gain is a real number computed from a finite configuration. The i
 
 ## A deformation test
 
-The [symmetric multiplier](../Curvy/ExteriorControl.lean) $q(s)=1-s(s-1)/2$ preserves the finite determinants and phase on the strip while adding the point $s=2$. At this point the flow has modulus $e^{3t/2}$, strictly larger than one for positive times. The theorem `twisted_growth` rules out an oscillatory realization of this whole deformed spectrum without RH. The external strip theorem alone cannot see a new point outside the strip. Neither test uniquely determines the Gaussian.
+The [symmetric multiplier](../Curvy/ExteriorControl.lean) $q(s)=1-s(s-1)/2$ preserves the finite determinants and phase on the strip while adding the point $s=2$. At this point the flow has modulus $e^{3t/2}$, strictly larger than one for positive times. The theorem `twisted_growth` rules out an oscillatory realization of this whole deformed spectrum without RH. The external strip theorem alone cannot see a new point outside the strip. Neither test uniquely determines the Gaussian. The [real profile theorem](spectral-counting.md#why-the-real-scale-is-fixed) selects it under a different assumption. Two copies of the normalized differentiable profile must have a rotation-invariant product, and both exterior equations must admit a common nonzero output.
 
 ## Can another positive form recover the missing classes?
 

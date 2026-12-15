@@ -1,5 +1,9 @@
 # Verification of arithmetic specialization and exact returns
 
+This historical record describes the original specialization checks.
+The [later counting proof](spectral-counting.md) discharges the
+off-ordinate hypothesis. See the [current verification record](verification.md).
+
 This work builds on PR #1 at `faf9d8213e5e4b0a843ecda3718ce3eb7dea90f5`.
 It keeps the existing Lean 4.36.0 and Mathlib
 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` pins.
