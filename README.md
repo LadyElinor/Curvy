@@ -46,6 +46,14 @@ primitive sum. Powering a companion preserves the original height
 inequality with the same constant. The bounds needed for abc and RH
 remain open here.
 
+[Exact prime orders](docs/prime-orders.md) separate two effects of repeated
+traversals. Resolution four detects every prime of order exactly three.
+Later traversals can still add cost. Lean proves that exact addition
+alone allows unbounded height even when this selected product is one.
+For primitive sums of 3-full integers the [height calculation](Curvy/PrimeOrders/Total.lean)
+has explicit spectral hypotheses. Curvy proves a separate elementary
+bound when the selected product is sufficiently large.
+
 The [completion roadmap](ROADMAP.md) separates the first release checklist
 from the open research questions. A [two-variable determinant](docs/joint-determinant.md)
 now recovers both local spectral factors on its axes. Its mixed coefficient
@@ -534,7 +542,7 @@ python3 scripts/verify.py
 arithmetic geometry, cohomology, companion, [four-face](scripts/check_four_faces.py),
 [gluing](scripts/check_gluing.py), independent-tower,
 [joint determinant](scripts/check_joint_determinant.py), [LCM layer](scripts/check_layers.py), Möbius,
-[prime-window](scripts/check_prime_window.py), [resolution](scripts/check_resolution.py), return-class and specialization
+[prime-order](scripts/check_prime_orders.py), [prime-window](scripts/check_prime_window.py), [resolution](scripts/check_resolution.py), return-class and specialization
 controls, checks that each refuses optimized Python, builds Curvy, runs the
 [project-wide axiom audit](scripts/audit_all.lean) and checks each
 topic report in `scripts/audit_*.lean`.
@@ -545,6 +553,11 @@ the root. It rejects dependencies outside `propext`, `Classical.choice` and
 from the root. The topic reports print selected dependencies for inspection.
 The [external RH check](docs/rh-bridge.md#verification-across-versions)
 uses a separate checkout and toolchain and runs independently.
+
+The optional [bounded power search](scripts/prime_order_search.cpp)
+uses a C++17 compiler. Run `python3 scripts/check_prime_orders.py --bounded`
+to reproduce both signs below $2^{57}$. The result is a computational
+check of a [separate Lean premise](Curvy/PrimeOrders/Reduction.lean).
 
 To include kernel replay, use the following command in place of the
 ordinary verification run.

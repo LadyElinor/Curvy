@@ -20,7 +20,11 @@
 
 **Integer blocks.** [The LCM layer calculation](docs/layer-blocks.md) reduces the same arithmetic premise to a sum over primes at integer indices. Removing repetitions from the layers of $(n^3)!$ costs $(2+o(1))n^2$ in the logarithm. Squares account for the leading term. The uniform estimate obtained here is $o(n^3)$.
 
-**Next Lean task.** Compute the change in the prime sum from $n$ to $n+1$, keeping the new layer separate. Test whether estimates on these changes can control the positive deficit across a whole block. The required bound is $n^{2+\varepsilon}$ for every positive $\varepsilon$ on arbitrarily late blocks.
+**Exact prime orders.** [Stage 6](#6-price-exact-prime-orders) recovers primes of order three, computes the two complex fibres and checks how the measured costs enter height bounds. A sieve gives primitive sums of unbounded height at selected product one. This rules out dropping the arithmetic domain restriction.
+
+**Next Lean task.** Derive a local lower bound on the degree-twelve cover at $p\ge5$, including the increase in cost beyond order four. The current calculation takes a bound on the sum of those costs as input.
+
+**Parallel spectral task.** Compute the change in the prime sum from $n$ to $n+1$, keeping the new layer separate. Test whether estimates on these changes can control the positive deficit across a whole block. The required bound is $n^{2+\varepsilon}$ for every positive $\varepsilon$ on arbitrarily late blocks.
 
 ## Work order
 
@@ -37,6 +41,9 @@
 | 5 · proved | One-sided criterion and determinant comparisons | Signed returns, disk estimates and the additive lattice | Prove the implication to RH, the finite grid reduction and the limitation of matrix powers. |
 | 5 · proved | Layer updates, uniform comparison and integer blocks | Factorial split, rounding and the prime number theorem | Account for all four corrections, derive the prime-only test and compute the cost of repeats. |
 | 5 · open | Arithmetic lower estimate | Prime-only blocks | Produce passing blocks for every positive allowance beyond every threshold. |
+| 6 · proved | Exact orders, finite rows, covers and counterfamily | Stages 2 and 4, the three sites | Determine the fourth-resolution product and exhibit arbitrarily high multiplicity with empty selected support. |
+| 6 · conditional | Height bounds and refined cost | Normalized measurements on both covers | Recover the three numerical bounds and retain a quarter of the extra saving at the largest term. |
+| 6 · open | Independent comparison | Local readings and a global height inequality | Prove the measurement hypotheses for 3-full primitive sums. Verify the remaining power exclusions separately. |
 
 Continue the release review alongside research. Keep the two comparisons in stage 4 separate from any claim that their common inputs arise intrinsically.
 
@@ -44,7 +51,7 @@ Continue the release review alongside research. Keep the two comparisons in stag
 
 The [verification record](docs/verification.md) identifies the tested source tree and the exact checks on [draft PR #1](https://github.com/LadyElinor/Curvy/pull/1). Review and release decisions remain separate from technical verification.
 
-Review the draft in five passes. For each pass check that the public claim follows from the cited hypotheses, including the signs, multiplicities and scope of any limiting argument.
+Review the draft in six passes. For each pass check that the public claim follows from the cited hypotheses, including the signs, multiplicities and scope of any limiting argument.
 
 | Review area | Established in the branch | Boundary to preserve |
 | --- | --- | --- |
@@ -53,13 +60,14 @@ Review the draft in five passes. For each pass check that the public claim follo
 | [Companions](docs/companions.md) and [four sums](docs/companion-gluing.md) | Exact addition, primitive determinant spectrum, common shifts, finite optimization and the [six-label obstruction](docs/six-label-gap.md) | Controlling the first coordinate leaves the minimum relative gap $c/D$ unchanged. |
 | [Return classes](docs/return-classes.md) and [energy](docs/arithmetic-relations.md) | The joint determinant detects reuse. Its extracted product stabilizes for fixed arithmetic data. Reflection gives a lower bound on energy. | The two separate determinants forget the marks. The matching energy upper bound is RH-equivalent. |
 | [Prime windows](docs/prime-window.md) and [integer blocks](docs/layer-blocks.md) | The arithmetic premise implies RH. The quantified prime-only test is equivalent to that premise. | Keep $o(n^3)$ separate from the open one-sided $n^{2+\varepsilon}$ estimate. The proof covers zeta alone. |
+| [Prime orders](docs/prime-orders.md) | The selected product, shared finite kernel, fibre counts, dense case and obstruction are unconditional. The exact constants follow from named hypotheses. | Keep the external manuscript, the finite computation and Lean’s assumptions separate. Curvy supplies no proof of the full spectral height inequality or Beal’s conjecture. |
 
 ### Release checklist
 
 - [x] Record a candidate commit and the pinned [Lean](lean-toolchain) and [Mathlib](lake-manifest.json) revisions. Build it from a clean checkout and retain the command log.
 - [x] Run the ordinary suite on changes and the full replay for the candidate. Automate these checks or attach the corresponding logs to the release review.
 - [x] Verify that every component is reachable, all topic reports pass, optimized Python refuses the controls and the [axiom audit](scripts/audit_all.lean) accepts only the three listed axioms. Keep the [external RH comparison](docs/rh-bridge.md#verification-across-versions) separate.
-- [ ] Complete the five review passes, resolve any findings and make a merge decision. Recheck the README and PR description at the final head. Tag the reviewed tree only after checking what reached the default branch.
+- [ ] Complete the six review passes, resolve any findings and make a merge decision. Recheck the README and PR description at the final head. Tag the reviewed tree only after checking what reached the default branch.
 
 ~~~sh
 lake exe cache get
@@ -166,6 +174,24 @@ $$
 3. Seek a lower bound for the cumulative signed increments of the prime sum together with a bound at the first index. Give explicit losses for both. A proof must work for every requested allowance and every starting threshold. Keep the independent source of the marks in stage 4 open.
 
 An arbitrary nonzero integer determinant divisible by the prescribed product has absolute value at least that product. The diagonal experiment attains equality for every mark. Any new estimate based on matrices needs an independent bound on their ordinary size. The arithmetic grid and the global coefficient problem in stage 4 can be investigated independently.
+
+## 6. Price exact prime orders
+
+The [proof guide](docs/prime-orders.md) gives the statements and test commands. For $N=abc$ write $P(N)$ for the product of primes at least five of exact order three. A 3-full term has every prime exponent at least three. The integer one qualifies.
+
+- [x] Recover every exact order using the next resolution and [partition the radical](Curvy/PrimeOrders/Orders.lean). Recover $P$ directly from [shared column outputs](Curvy/PrimeOrders/SharedInput.lean).
+- [x] Compute the [slot overlaps and paired readings](Curvy/PrimeOrders/Frequencies.lean) under the stated transport bounds. Verify the dyadic gain and correct double counting at the third slot.
+- [x] Construct the two [complex fibres](Curvy/PrimeOrders/Covers.lean) over $-a/b$ and identify the [six rational flags](Curvy/PrimeOrders/Flags.lean). Test the equations over finite fields without assuming that every fibre splits.
+- [x] Derive the [pair and clean-pair estimates](Curvy/PrimeOrders/Pairs.lean) and the [total and refined estimates](Curvy/PrimeOrders/Total.lean) under the stated comparisons. Relate the retained cost to the companion gap.
+- [x] Prove $c\le P(N)^4$ independently when $N\le P(N)^8$. Rule out a bound depending only on $P(N)$ for all primitive sums with the [two-residue sieve](Curvy/PrimeOrders/Sieve.lean) and [exact counterfamily](Curvy/PrimeOrders/Obstruction.lean).
+- [x] Separate the [three premises for Beal](Curvy/PrimeOrders/Reduction.lean) and run the [two-sign finite control](scripts/prime_order_search.cpp). Prove the implication from Beal to Fermat inside the pinned toolchain.
+
+### Remaining estimates in dependency order
+
+1. **Good primes on X.** For a measured term of order $m$ at $p\ge5$, lift the four branches and count the six contacts among twelve marks. Prove the integral bound for the four-to-five increment first. The target increase is at least $0.1162675\log p$ per later occurrence. Derive the unmeasured order-three loss $(\log p)/8$. Check the $m=3,4,5$ transitions separately.
+2. **Local transport.** Supply the valuation inequalities in §4 of the [manuscript](docs/prime-orders.md#source-and-scope) for genuine common inputs. Derive the corresponding estimates on D, then handle the overlaps at two and three. Preserve the same mark across the tested frequencies.
+3. **Global comparison.** Derive the mean height, archimedean bounds and spectral inequality with their constants. Construct `Measurements` from [Height.lean](Curvy/PrimeOrders/Height.lean) and, separately, `Rated` from [Total.lean](Curvy/PrimeOrders/Total.lean). For the total bound alone the sparse range $P(N)^8<N$ suffices. The pair bounds require their own full domain.
+4. **Power exclusions.** Check `Bounded` by a kernel-verifiable certificate or a proof and discharge `TwoCubes` independently. A successful executable search cannot supply a Lean proof term. The [toolchain comparison](docs/prime-orders.md#source-and-scope) records why the external proof is separate.
 
 ## What would count as a new inequality?
 

@@ -1,34 +1,34 @@
-# Verification record for the integer prime blocks
+# Verification record for exact prime orders
 
-The [source commit](https://github.com/LadyElinor/Curvy/commit/221a13304974eeac84ff0436db855fb49ce2e9a0) for [draft PR #1](https://github.com/LadyElinor/Curvy/pull/1) has Git tree `27158bc357e74d2b40b01f89160f25221e17326a`. The follow-up changes only Markdown. The [previous record](https://github.com/LadyElinor/Curvy/blob/38c58406886f617a3c64f2e5e60ca58f66f2681f/docs/verification.md) covers the prime-window criterion.
+The [source commit](https://github.com/LadyElinor/Curvy/commit/827658d9c6aef7ea250361c96717dd45fe56cb45) for [draft PR #1](https://github.com/LadyElinor/Curvy/pull/1) has Git tree `18a6090527d1b20e0f868dfadcd9332b5ca8c549`. The follow-up changes only Markdown. The [previous record](https://github.com/LadyElinor/Curvy/blob/7da62b3e8be2e0cc56c37d6f0a00c17ac52ec1d6/docs/verification.md) covers the integer prime blocks.
 
 ## Scope and inputs
 
-The build used Lean 4.36.0 at `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`, [Mathlib `fc4f59e`](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842) and Python 3.12.16 on Linux. The [manifest](../lake-manifest.json) and [toolchain](../lean-toolchain) are unchanged.
+The build used Lean 4.36.0 at `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`, [Mathlib `fc4f59e`](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842) and Python 3.12.16 on Linux. The [manifest](../lake-manifest.json) and [toolchain](../lean-toolchain) are unchanged. The optional power search used GCC 14.2.0 in C++17 mode.
 
-The clean export started with tree `a92ae11a36c12809a5abb238cbf374e43dc14dad` and no Curvy build products. All nine dependency checkouts matched their pins and had clean tracked files. The only addition to this export was [the layer control](../scripts/check_layers.py), included before running the suite and replays. All 274 file hashes matched the final source index.
+The clean export started with tree `0563967ff0520f42bc4930dc4bec81b4b808238b` and no Curvy build products. All nine dependency checkouts matched their pins and had clean tracked files. All Lean files were present before the clean build and were unchanged thereafter. The only additions to that export were the [Python control](../scripts/check_prime_orders.py) and the [bounded search](../scripts/prime_order_search.cpp). The suite and optional search ran again after the finite-field check was strengthened. All 291 file hashes matched the final source index.
 
 | Check | Result |
 | --- | --- |
-| [Local suite](../scripts/verify.py) | All 13 Python controls passed and each refused `-O`. The clean Lake build and the suite’s build both completed. |
-| [Axiom and reachability audit](../scripts/audit_all.lean) | 4,089 declarations in 197 Curvy modules including the root. All modules are reachable. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. |
-| Topic reports | All 22 passed, including the [layer report](../scripts/audit_layers.lean). The global audit checks all declarations. |
-| Component kernel replays | 196 separate processes succeeded. The sorted names matched the complete module list, including the nine additions. |
+| [Local suite](../scripts/verify.py) | All 14 Python controls passed and each refused `-O`. Both builds completed with 8,308 jobs. |
+| [Axiom and reachability audit](../scripts/audit_all.lean) | 4,348 declarations in 210 Curvy modules including the root. Every module is reachable. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. |
+| Topic reports | All 23 passed. The [prime-order report](../scripts/audit_prime_orders.lean) prints six theorem types and 59 axiom lists. |
+| Component kernel replays | 209 separate processes succeeded. The sorted names matched the complete module list, including all 13 new modules. |
 | Root kernel replay | `replayFromImports` succeeded for `Curvy` with its imports loaded. |
 
-The [new results](layer-blocks.md) include the equivalence of the quantified integer test and `Upper`, the implication from that test to RH and the leading term from prime squares. The unconditional estimate for the prime deficit is $o(n^3)$. The one-sided $n^{2+\varepsilon}$ bound on arbitrarily late blocks remains open.
+The [proof guide](prime-orders.md) separates the unconditional arithmetic, the hypotheses used to obtain the height bounds and the further power exclusions. In particular, the standard axiom list for `beal_of_comparison` coexists with its three explicit hypotheses `Comparison`, `Bounded` and `TwoCubes`. The run did not import or rebuild the external Beal formalization.
 
-### Finite checks
+## New finite checks
 
-The new control checked 3,480 adjacent splits, 64 cubic samples and 12 products constructed directly using greatest common divisors and trial division. The [optional block runs](layer-blocks.md#reproduce-the-finite-checks) used outward-rounded logarithms. All 49 comparisons on 16–64 passed at $\varepsilon=1/3$. With $\varepsilon=1/4$, nine failed on 16–64 and all 181 passed on 36–216. There were no indeterminate comparisons. The earlier block correctly returned exit code 1 at $1/4$. The Lean proofs do not rely on these Python results.
+- The default control tested the order-three selection on 1 through 4,096, compared 282 shared output sets and checked 5,670 paired minima with rational arithmetic. It compared 542 fibres over the prime fields of sizes 13, 37, 61, 73 and 97.
+- Enumerating $x^3y^4z^5$ gave 3,721 distinct 3-full values through $10^9$. With $a\le b$ and $a+b=c$, the only primitive 3-full triple in this range was $(271^3,9\cdot438^3,919^3)$. The control also tested nine sieve witnesses and an elliptic-curve example with $v_{29}(c)=6$.
+- The optional search generated the distinct powers below $2^{57}$ for exponents at least four (23,299 values) and at least three (546,773 values). Both sets include 1. The search tested 271,433,350 unordered pairs with repetition in the first set against the second. It found 167 sum hits, 258 difference hits and zero coprime hits. These counts agree with the [Section 2 benchmark](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/verification/README.md). This executable check does not discharge `Bounded` in Lean.
 
-The new control also refused `-OO` and parsed with the Python 3.8 grammar. Python 3.8 itself was not run. Separate in-memory mutations tested the cap boundary, factorial split, inclusion of the last layer, square cutoff, higher powers, upper logarithm endpoint and both decisions at the comparison threshold. Each mutation triggered a failure outside the normal run.
-
-The [prime-window control](../scripts/check_prime_window.py) checked 112 coarse shifts, 3,483 factorial splits, 853 grid cells and 245 primitive-sum inputs. The [gluing control](../scripts/check_gluing.py) checked 488,518 six-label diagrams through total 256. The [four-face control](../scripts/check_four_faces.py) checked 375 pairs of product transitions, 38 determinant expansions and 20,404 endpoint pairs across 204 diagrams.
+The new Python control also refused `-OO` and parsed with Python’s 3.8 grammar. Python 3.8 itself was not run. An initial mutation of the fourth-root twist affected both finite-field calculations and escaped detection. Expanding the direct polynomial independently fixed the check. On the final version all nine in-memory mutations caused assertion failures. They changed the order, prime cutoff, shared row, twist, sign in the lift, common reading count, rate increment, 3-full generator and elliptic multiple. These mutations ran separately from the suite.
 
 ## Command log
 
-For a fresh checkout, `lake exe cache get` followed by `python3 scripts/verify.py --replay` runs the same checks serially. The clean pass ran the suite and up to four replay processes in parallel after the Lake build. The selected output combines the final suite with the clean kernel replays. The commands below reproduce the checks in sequence from the candidate root. The list comparison is sensitive to both missing and duplicate names.
+For a fresh checkout, `lake exe cache get` followed by `python3 scripts/verify.py --replay` runs the main suite and kernel replays serially. The optional bounded search runs separately and requires a C++17 compiler. The clean pass ran the suite and up to four replay processes in parallel after the Lake build. The selected output combines the final suite with the clean kernel replays. The commands below reproduce the checks in sequence from the candidate root. The list comparison is sensitive to both missing and duplicate names.
 
 ~~~bash
 set -euo pipefail
@@ -40,6 +40,7 @@ lake env bash -ec 'xargs -n 1 -P 4 leanchecker -v' \
 diff -u "$logdir/modules" <(sed -n 's/^replaying //p' "$logdir/replay.log" | LC_ALL=C sort)
 python3 -c 'import sys; sys.path.insert(0,"scripts"); import verify; verify.run("lake","env","lean","--stdin",source=verify.ROOT_REPLAY)' \
   >> "$logdir/replay.log" 2>&1
+python3 scripts/check_prime_orders.py --bounded
 ~~~
 
 <details>
@@ -57,15 +58,16 @@ PASS four faces: 375 block pairs, 38 full determinants, 204 diagrams, 20404 endp
 + python3 scripts/check_layers.py
 PASS layers: 3480 adjacent splits, 64 cube samples, 12 direct LCM products, 9 expected quarter-power violations
 + python3 scripts/check_moebius.py
++ python3 scripts/check_prime_orders.py
+PASS prime orders: 282 shared rows, 542 fibres, 5670 pivot tests, 1 primitive 3-full triple through 10^9
 + python3 scripts/check_prime_window.py
-PASS prime windows: 112 shifts, 3483 factorial splits, 853 cells, 245 triples
 + python3 scripts/check_resolution.py
 + python3 scripts/check_return_classes.py
 + python3 scripts/check_specialization.py
 + lake build
-Build completed successfully (8280 jobs).
+Build completed successfully (8308 jobs).
 + lake env lean scripts/audit_all.lean
-Checked axiom dependencies of 4089 declarations in 197 Curvy modules
+Checked axiom dependencies of 4348 declarations in 210 Curvy modules
 + lake env lean scripts/audit_arithmetic_geometry.lean
 + lake env lean scripts/audit_cohomology.lean
 + lake env lean scripts/audit_companions.lean
@@ -79,8 +81,11 @@ Checked axiom dependencies of 4089 declarations in 197 Curvy modules
 + lake env lean scripts/audit_independent_towers.lean
 + lake env lean scripts/audit_joint_determinant.lean
 + lake env lean scripts/audit_layers.lean
-'Curvy.PrimeWindow.rh_of_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
 + lake env lean scripts/audit_packet_trace.lean
++ lake env lean scripts/audit_prime_orders.lean
+'Curvy.PrimeOrders.refined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Curvy.PrimeOrders.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Curvy.PrimeOrders.beal_of_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
 + lake env lean scripts/audit_prime_window.lean
 + lake env lean scripts/audit_resolution.lean
 + lake env lean scripts/audit_return_classes.lean
@@ -89,8 +94,11 @@ Checked axiom dependencies of 4089 declarations in 197 Curvy modules
 + lake env lean scripts/audit_shared.lean
 + lake env lean scripts/audit_specialization.lean
 + lake env lean scripts/audit_spectral_tests.lean
-Replayed 196 components
+Replayed 209 components
 + lake env lean --stdin
++ python3 scripts/check_prime_orders.py --bounded
+PASS bounded powers: 23299 546773 271433350 167 258 0
+PASS prime orders: 282 shared rows, 542 fibres, 5670 pivot tests, 1 primitive 3-full triple through 10^9
 ~~~
 
 </details>

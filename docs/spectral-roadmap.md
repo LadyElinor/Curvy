@@ -14,6 +14,21 @@ product for a supplied triple. A global coefficient construction remains open.
 
 The [primitive packet calculation](primitive-packet-trace.md) gives mass $\log p$ at each positive repetition. Its Laplace transform is $-\zeta'/\zeta$ for $\Re s>1$. Within this return model, agreement on a real tail forces every forward multiplier to equal one. This fixes the arithmetic input. Several choices of transverse measure still agree on time tests, and the inverse returns and real place need their own geometric derivations.
 
+## Prime orders and shared inputs
+
+The [order-three comparison](prime-orders.md) uses a different frequency variable
+from the explicit formula. Its local tests can read the same column at $u$ and
+$pu$. The [finite rows](../Curvy/PrimeOrders/SharedInput.lean) recover the
+arithmetic quotient that detects exact orders. The [real calculation](../Curvy/PrimeOrders/Frequencies.lean)
+propagates valuation bounds through paired slots, with the common lower
+readings counted once. The transport and initial valuation estimates are inputs.
+
+The [next arithmetic work](../ROADMAP.md#6-price-exact-prime-orders) is to
+derive those inputs on the actual covers, starting with good primes on $X$.
+The previous [prime-window criterion](prime-window.md) concerns zeta zeros.
+An estimate for the cover measurements would need a separate argument to
+control the signed prime deficit in that criterion.
+
 ## The target identity
 
 Start with real, even $g\in C_c^\infty(\mathbb R)$ and define the entire transform

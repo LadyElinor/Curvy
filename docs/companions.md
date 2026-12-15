@@ -8,6 +8,13 @@ $$
 
 Then $\log M$ measures the difference between these costs. How much freedom remains if a second additive triple must preserve all prime powers beyond the first copy of each prime?
 
+The [exact-order calculation](prime-orders.md) separates two parts of $M$.
+If $P$ selects primes $p\ge5$ with $v_p(abc)=3$, then $P^2\mid M$.
+Every occurrence beyond the fourth also contributes to the logarithm of
+$M$. A [sieve](../Curvy/PrimeOrders/Obstruction.lean) produces primitive sums
+with $P=1$ and arbitrarily large $\log M$. This explains the role of the
+3-full hypothesis in the proposed comparison.
+
 ## Exact addition and height
 
 [ThreeSites.lean](../Curvy/Companions/ThreeSites.lean) puts the three sites at $x=\log a,y=\log b,z=\log c$ at infinity. For $z\ge\max(x,y)$ the condition $e^{-|x-z|}+e^{-|y-z|}=1$ is exactly addition. At $p$ the sites are $v_p(n)\log p$ for $n=a,b,c$. Coprimality leaves at most one nonzero site.
