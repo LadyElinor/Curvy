@@ -8,7 +8,8 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 CONTROLS = (
     "arithmetic_geometry", "cohomology", "companions", "four_faces", "gluing",
-    "independent_towers", "joint_determinant", "moebius", "prime_window", "resolution",
+    "independent_towers", "joint_determinant", "layers", "moebius", "prime_window",
+    "resolution",
     "return_classes", "specialization",
 )
 ROOT_REPLAY = """import LeanChecker
