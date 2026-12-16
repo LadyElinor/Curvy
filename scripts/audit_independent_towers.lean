@@ -1,0 +1,47 @@
+-- Audit every theorem declaration introduced by the independent-tower extension.
+import Curvy.IndependentKummerAlgebra
+import Curvy.IndependentPhaseCounts
+import Curvy.IndependentTowerTrace
+import Curvy.IndependentTowerDescent
+
+#print axioms Curvy.IndependentKummerAlgebra.valuation_detects_exponents
+#print axioms Curvy.IndependentKummerAlgebra.valuation_independence
+#print axioms Curvy.IndependentKummerAlgebra.reduced_relation_trivial
+#print axioms Curvy.IndependentKummerAlgebra.multiplicative_valuation_independence
+#print axioms Curvy.IndependentKummerAlgebra.act_identity
+#print axioms Curvy.IndependentKummerAlgebra.act_compose
+#print axioms Curvy.IndependentKummerAlgebra.compose_assoc
+#print axioms Curvy.IndependentKummerAlgebra.act_inverse
+#print axioms Curvy.IndependentKummerAlgebra.dilation_commutes
+
+#print axioms Curvy.IndependentPhaseCounts.translate_iff_same_residues
+#print axioms Curvy.IndependentPhaseCounts.reduce_surjective
+#print axioms Curvy.IndependentPhaseCounts.phase_card
+#print axioms Curvy.IndependentPhaseCounts.returnPhases_reduction
+#print axioms Curvy.IndependentPhaseCounts.returnPhases_injective
+#print axioms Curvy.IndependentPhaseCounts.returnPhases_image_card
+#print axioms Curvy.IndependentPhaseCounts.returnPhases_image_fraction
+#print axioms Curvy.IndependentPhaseCounts.two_towers_depth_two_counts
+#print axioms Curvy.IndependentPhaseCounts.two_towers_depth_two_fractions
+
+#print axioms Curvy.IndependentTowerTrace.tensor_mul
+#print axioms Curvy.IndependentTowerTrace.tensor_trace
+#print axioms Curvy.IndependentTowerTrace.powerKernel_mul
+#print axioms Curvy.IndependentTowerTrace.powerKernel_trace
+#print axioms Curvy.IndependentTowerTrace.inverseCompression_product
+#print axioms Curvy.IndependentTowerTrace.signed_traces
+#print axioms Curvy.IndependentTowerTrace.inverse_trace_successor
+#print axioms Curvy.IndependentTowerTrace.two_towers_first_two_signed
+#print axioms Curvy.IndependentTowerTrace.signed_trace_limit
+#print axioms Curvy.IndependentTowerTrace.tensor_extend
+#print axioms Curvy.IndependentTowerTrace.marginal_tensor_extend
+#print axioms Curvy.IndependentTowerTrace.inverse_mean_one
+#print axioms Curvy.IndependentTowerTrace.forward_extend
+#print axioms Curvy.IndependentTowerTrace.inverse_marginal_extend
+#print axioms Curvy.IndependentTowerTrace.inverse_trace_tendsto_zero
+
+#print axioms Curvy.IndependentTowerDescent.step_iterate
+#print axioms Curvy.IndependentTowerDescent.step_collapse
+#print axioms Curvy.IndependentTowerDescent.grid_ratio
+#print axioms Curvy.IndependentTowerDescent.quotient_signed_traces
+#print axioms Curvy.IndependentTowerDescent.remove_cyclotomic_factor
