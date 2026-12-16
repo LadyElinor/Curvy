@@ -26,6 +26,8 @@
 
 **Period lifts.** The [first-order construction](docs/period-lifts.md) now produces the coefficients and both completed column ranges. The two-layer isolated formula at the measured flags is exact with the order-dependent floor. The shared bounds use the same Witt input at the lower and upper slots.
 
+**Global integer outputs.** [Stage 7](#7-match-integer-outputs-across-primes) identifies the exact integer class of a balanced Witt reading, realizes the three peak conditions with one shift and detects the class in the mixed return determinant. The uniform small-gap target fails on a positive proportion of consecutive sums. The result tests a single balanced slot with locally chosen inputs.
+
 **Next Lean task.** Derive the local chart data on D and at 2 and 3. Use a single mark throughout each group of slots. The [global upper bound](Curvy/PrimeOrders/Integrated.lean) remains independent.
 
 **Parallel spectral task.** Compute the change in the prime sum from $n$ to $n+1$, keeping the new layer separate. Test whether estimates on these changes can control the positive deficit across a whole block. The required bound is $n^{2+\varepsilon}$ for every positive $\varepsilon$ on arbitrarily late blocks.
@@ -51,6 +53,8 @@
 | 6 · proved for given chart data | Shared slots | Contact, coefficient floor and common lower kernel | Derive the four-term bound and the two-layer bound at zero weight directly on Witt inputs. |
 | 6 · conditional | Height bounds and refined cost | Normalized measurements on both covers | Recover the three numerical bounds and retain a quarter of the extra saving at the largest term. |
 | 6 · open | Independent comparison | Local readings and a global height inequality | Prove the measurement hypotheses for 3-full primitive sums. Verify the remaining power exclusions separately. |
+| 7 · proved | Integer outputs and the mixed trace | Balanced columns, shift sieve, joint determinant | Recover one class modulo $abc$, attain the peaks at all support primes and recover reuse by averaging over $D$ marks. |
+| 7 · disproved | Uniform subpower gap for these outputs | Factorial estimate and three odd scales | For every fixed $B>0$ some primitive triple forces $\lvert g\rvert>BD^{1/4}$ even allowing both orientations. |
 
 Continue the release review alongside research. Keep the two comparisons in stage 4 separate from any claim that their common inputs arise intrinsically.
 
@@ -216,8 +220,20 @@ The [proof guide](docs/prime-orders.md) gives the statements and test commands. 
 3. **Global comparison.** Derive the mean height, archimedean bounds and spectral inequality with their constants. Construct `Measurements` from [Height.lean](Curvy/PrimeOrders/Height.lean). For the strengthened comparison prove `LocalX.Upper` in [Integrated.lean](Curvy/PrimeOrders/Integrated.lean). That estimate now implies `Rated` for a 3-full triple. For the total bound alone the sparse range $P(N)^8<N$ suffices. The pair bounds require their own full domain.
 4. **Power exclusions.** Check `Bounded` by a kernel-verifiable certificate or a proof and discharge `TwoCubes` independently. A successful executable search cannot supply a Lean proof term. The [toolchain comparison](docs/prime-orders.md#source-and-scope) records why the external proof is separate.
 
+## 7. Match integer outputs across primes
+
+The [proof guide](docs/integer-jets.md) works through $1+5=6$ and the count of large gaps. All primes use the same normalized integer at a given site. The underlying Witt witnesses are local.
+
+- [x] Prove the [joint content formula](Curvy/Jet/Content.lean) with its exceptional factor, then identify it with an [integer gcd](Curvy/Jet/Integer.lean).
+- [x] Determine the exact [balanced column image](Curvy/Jet/Balanced.lean). Use the arithmetic derivative to represent the integer class modulo the site.
+- [x] Impose exact addition and determine the [determinant class](Curvy/Jet/Spectrum.lean). Keep that class while attaining every support maximum by [a common shift](Curvy/Jet/Sharp.lean).
+- [x] Bound the [mean logarithmic derivative](Curvy/Jet/Mean.lean). Prove [many jumps modulo one](Curvy/Jet/Oscillation.lean) and the resulting [two-sided gap obstruction](Curvy/Jet/Gap.lean).
+- [x] Detect the class using [one further digit](Curvy/Jet/Trace.lean) in the mixed determinant, then recover the original reuse test by averaging.
+- [ ] Test whether the arithmetic chart and the common kernels in stage 6 require a common integer output. Derive the allowed output space from the inputs before pricing it. If rational denominators are allowed, track their archimedean cost and local precision explicitly.
+- [ ] Determine which output classes survive restrictions on the **same** Witt input at two successive slots. The one-slot integer calculation leaves that question open.
+
 ## What would count as a new inequality?
 
-For **abc**, prove an independent uniform estimate $M/(ab)\le C_\varepsilon D^\varepsilon$ with $D=\operatorname{rad}(abc)$ and $M=abc/D$. Recovering $M$ from the supplied $N$ yields the identity $M/(ab)=c/D$. The estimate requires a further argument.
+For **abc**, prove an independent uniform estimate $M/(ab)\le C_\varepsilon D^\varepsilon$ with $D=\operatorname{rad}(abc)$ and $M=abc/D$. Recovering $M$ from the supplied $N$ yields the identity $M/(ab)=c/D$. The estimate requires a further argument. Stage 7 shows that imposing one global integer for each normalized first-order reading can make the desired bound false, even though every local peak remains attainable.
 
 For **RH**, the [one-step energy criterion](Curvy/WindowEnergy.lean) needs an upper bound on every whole height window. The [signed Möbius criterion](docs/return-growth.md) needs a root limsup at most one, down from the proved $\sqrt{1.07}$. The [one-sided criterion](docs/prime-window.md) gives a third sufficient condition. Any of the three estimates would suffice. Separating positive forms on the [full quotient](Curvy/PositiveForms.lean) would also require simplicity. Keep claims about these estimates separate from the completion of the comparison library.

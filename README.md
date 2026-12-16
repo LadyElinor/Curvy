@@ -67,6 +67,16 @@ and $e=m-1$ otherwise. Lean also proves two bounds for readings that
 share a column across frequencies. Applying them at the remaining
 arithmetic marks and proving the global upper estimate are open here.
 
+The [integer reading test](docs/integer-jets.md) asks for one integer at each
+site matching the balanced first-order readings at every prime. Exact
+addition picks a single determinant class modulo $abc$. A common shift
+can attain all the local maxima on the original prime supports. For each
+positive integer $L$, more than $L$ integers $0<n<9216L$ give a sum
+$1+n=n+1$ on which every compatible pair has absolute gap greater than
+$(n+1)/1000$. This rules out
+uniformly small gaps in that model. One additional digit per prime in
+the mixed return determinant detects the restriction.
+
 The [completion roadmap](ROADMAP.md) separates the first release checklist
 from the open research questions. A [two-variable determinant](docs/joint-determinant.md)
 now recovers both local spectral factors on its axes. Its mixed coefficient
@@ -554,7 +564,7 @@ python3 scripts/verify.py
 [verify.py](scripts/verify.py) stops at the first failure. It runs the
 arithmetic geometry, cohomology, companion, [four-face](scripts/check_four_faces.py),
 [gluing](scripts/check_gluing.py), independent-tower,
-[joint determinant](scripts/check_joint_determinant.py), [LCM layer](scripts/check_layers.py),
+[integer readings](scripts/check_jet.py), [joint determinant](scripts/check_joint_determinant.py), [LCM layer](scripts/check_layers.py),
 [period lifts](scripts/check_lifts.py), [local X](scripts/check_local_x.py), Möbius,
 [prime-order](scripts/check_prime_orders.py), [prime-window](scripts/check_prime_window.py), [resolution](scripts/check_resolution.py), return-class and specialization
 controls, checks that each refuses optimized Python, builds Curvy, runs the

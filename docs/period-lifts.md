@@ -130,6 +130,10 @@ theorem half_depth_example :
 
 </details>
 
+## Matching integers at the balanced radius
+
+At $s=n$ and $t^2=n$, [the integer reading calculation](integer-jets.md) fixes the second entry's first coordinate to $1/t$ on the kernel. An output $h/t$ is possible exactly when $\lvert h-D_p(n)\rvert_p\le\lvert n\rvert_p$. Requiring one integer $h$ at every prime gives an explicit congruence modulo $n$. This extra condition concerns one slot. The shared-input estimates above constrain several slots at a fixed prime.
+
 ## Checks and remaining work
 
 ~~~sh
