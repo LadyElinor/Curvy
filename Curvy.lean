@@ -57,6 +57,7 @@ public import Curvy.IndependentPhaseCounts
 public import Curvy.IndependentTowerDescent
 public import Curvy.IndependentTowerTrace
 public import Curvy.JensenCount
+public import Curvy.Jet.Trace
 public import Curvy.KoszulReduction
 public import Curvy.KummerClasses
 public import Curvy.KummerReturn
