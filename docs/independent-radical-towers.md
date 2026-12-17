@@ -456,3 +456,5 @@ they do not replace them. Build and axiom-audit results are recorded in
   February 7, 2024, especially §§4, 7 and 11: admissibility, topology, and
   compatible-root observations. The full arithmetic trace comparison remains
   an additional obligation beyond the field and observable calculations above.
+
+**Follow-up:** [Compatible laws and the inverse-return obstruction](compatible-laws.md) extends the image-mass exclusion to any positive monotone extension preserving the finite joint Haar marginals, and shows that charge-based generalized limits do not change the shrinking trace limit. This is conditional on the existing model; it is not a global arithmetic trace theorem.
