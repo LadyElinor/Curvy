@@ -76,6 +76,46 @@ def prime_power_witness(n, primes):
     return None
 
 
+def ordinary_exp_coefficients(q, degree):
+    """Independent truncated polynomial exp(sum_{k=1}^degree q^k z^k/k)."""
+    log = {k: q**k / k for k in range(1, degree + 1)}
+    power = [Fraction(1)] + [Fraction(0)] * degree
+    result = power.copy()
+    for j in range(1, degree + 1):
+        next_power = [Fraction(0)] * (degree + 1)
+        for i, x in enumerate(power):
+            for k, y in log.items():
+                if i + k <= degree:
+                    next_power[i+k] += x * y
+        power = next_power
+        result = [x + y / factorial(j) for x, y in zip(result, power)]
+    return result
+
+
+def recurrence_coefficients(q, degree):
+    """Rational E'=L'E recurrence matching the new Lean predicate."""
+    c = [Fraction(1)]
+    for n in range(degree):
+        numerator = sum((c[n-j] * (q**(j+1) / (j+1)) * (j+1)
+                         for j in range(n+1)), Fraction(0))
+        c.append(numerator / (n+1))
+    return c
+
+
+def check_recurrence():
+    # Negative, zero, and >=1 q check the *formal* claim, not probability.
+    qs = (Fraction(0), Fraction(1), Fraction(-1), Fraction(1, 4),
+          Fraction(1, 9), Fraction(2, 3), Fraction(-2, 5), Fraction(3, 2))
+    cases = cells = 0
+    for q in qs:
+        for degree in (0, 1, 2, 3, 6, 9, 12):
+            assert recurrence_coefficients(q, degree) == ordinary_exp_coefficients(q, degree)
+            assert recurrence_coefficients(q, degree) == [q**k for k in range(degree+1)]
+            cases += 1
+            cells += degree+1
+    return cases, cells
+
+
 def main():
     prime_sets = ((), (2,), (3,), (2, 3), (2, 5, 7),
                   (3, 5, 11), (2, 3, 5, 7, 11), (101,))
@@ -114,8 +154,10 @@ def main():
     terms = prime_power_log((2, 3), 2, 6)
     assert 6 not in terms and exp_dirichlet(terms, 6)[6] == Fraction(1, 36)
     assert terms[2] == Fraction(1, 4) and terms[4] == Fraction(1, 32)
+    recurrence_cases, recurrence_cells = check_recurrence()
     print(f"PASS prime_gas: {cases} exact cases, {cells} coefficient cells, "
-          f"{atoms} prime-power weight checks, exact mass tail bounds")
+          f"{atoms} prime-power weight checks, exact mass tail bounds; "
+          f"{recurrence_cases} recurrence cases, {recurrence_cells} recurrence coefficients")
 
 
 if __name__ == "__main__":

@@ -16,4 +16,113 @@ The independent control enumerates all indices n<=B by stripping each allowed pr
 
 ## Receipt
 
-Run `python3 scripts/check_prime_gas.py`: 288 exact cases, 11,168 coefficient cells, 1,048 prime-power weight checks and exact mass tail bounds. Run with -O: expected nonzero refusal. The checks use Fraction, notfloating-point arithmetic. These regressions complement a written coefficient identity; the generalized Lean and infinite analytic proofs are pending. The new check will be run by scripts/verify.py, alongside the existing verification gates; no full repository build/replay claimed at this revision.
+Run `python3 scripts/check_prime_gas.py`: 288 exact cases, 11,168 coefficient cells, 1,048 prime-power weight checks and exact mass tail bounds. Run with -O: expected nonzero refusal. The checks use Fraction, not floating-point arithmetic. These regressions complement a written coefficient identity; the original finite regression is preserved and expanded below. The generalized analytic formalization is separate.
+
+## Checked single-prime recurrence (2026-12-18)
+
+Use a formal indeterminate z and a rational parameter q (in the arithmetic
+application q=p^(-beta) for integer beta>=2). Let
+
+    L(z) = sum_{j>=0} q^(j+1)/(j+1) z^(j+1)
+    E(z) = sum_{n>=0} c_n z^n, c_0=1.
+
+In the rational formal power-series ring, differentiation and coefficient
+multiplication in E'=L'E give
+
+    (n+1)c_(n+1) = sum_{j=0}^n c_(n-j) (j+1) [q^(j+1)/(j+1)].
+
+Over the rationals this determines each new coefficient from earlier ones.
+Substitution c_i=q^i makes every summand q^(n+1); there are n+1 terms, so
+the sequence satisfies the recurrence. Formal exp(L) is defined
+coefficientwise (L has zero constant term); differentiating the formal
+exponential gives E'=L'E and E(0)=1, proving the claimed geometric identity.
+This argument includes q=0 (and arbitrary signed q), with no convergence
+premise. For multiple distinct primes, formal multiplicative convolution
+of those geometric factors and unique prime factorization recover the
+smooth-integer coefficients. That multiplicative step was tested in the
+original Python control.
+
+[PrimeGasRecurrence.lean](../Curvy/PrimeGasRecurrence.lean) proves a
+finite-sum predicate for the displayed recurrence, not a formal-series
+library theorem or an analytic identity. Its general rational results are:
+
+- `repetition_weight`: multiplying a positive repetition's log weight
+  by its repetition index recovers q^(j+1).
+- `geometric_satisfies`: the geometric coefficient sequence satisfies
+  the entire recurrence for every rational q.
+- `expRec_unique`, `expRec_iff`: a normalized rational sequence
+  satisfies the recurrence if and only if its coefficients are geometric.
+  Uniqueness uses strong induction and cancellation of the nonzero
+  natural-number coefficient, not division by q.
+
+This supplies an exact mathematical compatibility test for each local
+Euler factor. The translation from the formal power-series derivative
+to the finite-sum predicate above is stated as a written coefficient
+calculation; it is not itself formalized in Lean.
+
+## Analytic convergence and comparison boundaries (written proof)
+
+Fix real beta>1, and use the injective indexing of prime powers n=p^k
+(k>=1). Define the finite positive jump measure on every finite truncation
+by atoms p^(-k beta)/k at x=k log p. Over all prime powers, the jump mass
+and its first energy moment are bounded by ordinary integer sums:
+
+    sum_{p,k} p^(-k beta)/k <= sum_{n>=2} n^(-beta),
+    sum_{p,k} (log p) p^(-k beta) <= sum_{n>=2} (log n) n^(-beta).
+
+Both comparison series converge for beta>1 by the integral test (for
+the second use eventual monotonic decrease of log(x)/x^beta). Thus the
+jump measure has finite mass and finite first moment. Explicit tails
+when retaining n<=B, B an integer >=3, are
+
+    R_mass(B) <= B^(1-beta)/(beta-1),
+    R_energy(B) <= B^(1-beta) [log B/(beta-1)+1/(beta-1)^2].
+
+The inequalities follow from the decreasing integrands on [B,infinity),
+since beta>1 and log(3)>1. They also prove normal convergence of the
+logarithmic series and its first s-derivative on every closed sub-half-
+plane Re(s)>=sigma>1, by replacing beta by sigma. The log series
+H(s)=sum_{p,k} p^(-ks)/k is therefore holomorphic on Re(s)>1, with
+derivative obtained termwise; the Euler product gives exp(H(s))=zeta(s).
+On the positive real slice H(beta)=log zeta(beta)>0. The normalized
+characteristic exponent H(beta-it)-H(beta) is well-defined without
+taking a principal complex logarithm, equals zero at t=0, and has
+uniform truncation error <=2 R_mass(B) for real t. Its t-derivative
+has uniform error <=R_energy(B). A Poisson number of jumps with rate
+H(beta), and jump law obtained by dividing the jump measure by this
+rate, has exactly that characteristic function; uniqueness of
+characteristic functions identifies the resulting distribution with
+log N for P(N=n)=n^(-beta)/zeta(beta). This is the sign-reversed form of
+[Aoyama–Nakamura, Proposition 1.7](https://doi.org/10.3836/tjm/1391177986).
+
+In particular -H'(s) has coefficient (log p) p^(-ks), the exact
+`PacketPrimeTrace.laplaceTerm` at index (p,k-1). Curvy's existing
+`hasSum_forward` proves the logarithmic derivative identity on this
+half-plane; we do not duplicate that theorem. The argument above gives
+a written analytic bridge and quantitative tails, not a new
+kernel-checked theorem about holomorphic functions, real powers,
+probability spaces or differentiation.
+
+Neither the finite-sum result nor these analytic estimates exhibit
+a global arithmetic-geometric space. They do not normalize a jump law
+at beta<=1, where the total jump mass diverges (the increasing Euler
+products for beta=1 diverge, and decreasing beta only increases the
+positive summands). They do not justify extending the positivity or
+probability interpretation through analytic continuation, or recovering
+the zeta zeros by an operator.
+
+## Verification receipt for the new finite recurrence
+
+Using the unmodified Lean 4.36.0 release (commit
+611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9), the standalone module compiled
+with `-DwarningAsError=true`. All eight named theorems passed the topic
+axiom report (only propext, Classical.choice, Quot.sound), and
+`leanchecker -v Curvy.PrimeGasRecurrence` replayed the module. The
+ordinary Python regression passed the original 288 cases (11,168 cells)
+plus 56 recurrence cases and 320 coefficients, comparing exact
+rational recurrence with independently expanded truncated polynomial
+exponentials and geometric coefficients. The controls include q=0,
+negative q and q>=1 as formal boundary cases, not probability laws.
+Optimized Python exited 1 with the required refusal. The new module is
+imported from Curvy.lean and topic audit is in scripts/audit_prime_gas.lean.
+Consult the checkpoint for the distinct full-project verification status.

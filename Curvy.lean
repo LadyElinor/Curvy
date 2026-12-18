@@ -88,6 +88,7 @@ public import Curvy.PrimeWindow.Companion
 public import Curvy.PrimeWindow.Grid
 public import Curvy.PrimeWindow.PrimeBlocks
 public import Curvy.PrimitiveAverage
+public import Curvy.PrimeGasRecurrence
 public import Curvy.PrimitivePacketTrace
 public import Curvy.RadicalAverage
 public import Curvy.RamifiedRoot
