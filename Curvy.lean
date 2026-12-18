@@ -47,6 +47,7 @@ public import Curvy.ExteriorControl
 public import Curvy.ExteriorReturns
 public import Curvy.ExteriorTrace
 public import Curvy.FiniteContour
+public import Curvy.FiniteFieldCurve
 public import Curvy.FiniteMoebius
 public import Curvy.FiniteProbabilityGluing
 public import Curvy.FrobeniusWitness
