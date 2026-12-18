@@ -62,3 +62,16 @@ Changed sources (SHA-256): Curvy.lean `07cf58475431f12e8bcc884ce5effa24120c73626
 **State:** G2 bounded deliverable complete; G1 unchanged; G0 complete build and global axiom audit, full replay pending. The checked existence criterion requires full overlap marginal agreement; it neither supplies genuine arithmetic restriction maps/laws nor establishes a global signed trace, and does not rescue the independent tower image-mass obstruction.
 
 **Next concrete action:** finish/inspect exact-candidate replay. G3: inventory existing `LocalDilation`, `PacketPrimeTrace`, `PrimitivePacketTrace`, `SpectralTests`, `TransverseHaar`, `ThetaTrace` and `IndependentTowerTrace`, avoiding duplicate signed-return theorems. Derive the nonzero-valuation shell coefficient from Connes, [arXiv:math/9811068v1](https://arxiv.org/pdf/math/9811068), §VII Theorem 4 (local terms are summed, with h(u⁻¹)/|1-u|), Appendix II Haar normalization (asymptotic log Λ, one shell log p). Fix t=log|u⁻¹|, compare both shells of u=p^{±k} times a unit, and translate to Curvy's signed centered convention with -exp(-t/2). Test at log 2, log 4, log 3, log 6, log 8, log 9 and a zero-neighborhood exclusion; explicitly distinguish the nonzero-shell calculation from unit-shell regularization, archimedean term, and passage from finite S to global trace. Compare sum of local place contributions with independent product-Haar image fractions using exact rational/squared-weight controls. No asserted new global trace or RH implication.
+
+
+### 2026-12-18 — G0 full exact-candidate gate completed (12:37 Indianapolis)
+
+**PASS**, on exact source commit `932543e77bdaf8749e1a575d8108025509daa297`, tree `460f35b1dfddaaa7dd5f513145cffa9919f4d3fe`. The unchanged candidate worktree was rechecked against its staged Git tree after execution. Command: `CURVY_REPLAY_JOBS=3 python3 scripts/verify.py --replay` with the pinned Lean 4.36.0 / Mathlib environment. **Exit 0**, confirmed both by the process and separately recorded exit file; no omitted checks.
+
+- 20 exact Python regression invocations and 20 required optimized-Python refusals.
+- `lake build` completed successfully (9056 jobs).
+- `audit_all` checked 5275 declarations in 256 Curvy modules; all 29 topic audits succeeded.
+- 255 individual module `lake env leanchecker -v` replays passed; verified exact set equality between every source module and individually acknowledged PASS line, no duplicates.
+- `lake env lean --stdin` root replay succeeded; final output: `PASS replay: 255 modules and Curvy root`. Log SHA-256 `10f003ea3b2b399c4f6cba3bc58f17f0480d4b6971db693303ddb9164062bd80` (local `curvy-research/g2-candidate-replay.log`, if workspace persists). This is the first complete local gate receipt for this research integration branch. The earlier G1 sources are unchanged in this tested candidate. The interim/final docs-only commits are not separately advertised as exact-source gate runs.
+
+**G0–G2 delivered** within stated bounded scopes. The next dependency-ready tranche is G3 as specified immediately above. At G7 re-run the full gate on the eventual exact source candidate; full technical verification here does not prove an unresolved analytic or arithmetic-geometric conjecture. Keep PR #3 draft-only.
