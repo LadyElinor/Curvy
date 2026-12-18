@@ -2,6 +2,7 @@ module
 
 public import Curvy.AbsoluteMoebius
 public import Curvy.AbsorbingDescent
+public import Curvy.AdelicShellAlignment
 public import Curvy.ArchimedeanFactor
 public import Curvy.ArithmeticSpecialization
 public import Curvy.BranchObstruction
