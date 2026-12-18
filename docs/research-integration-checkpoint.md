@@ -24,3 +24,15 @@ Date: 2026-12-17 (Indianapolis). Parent: `4aba617a1eb1edf9b8b292d946b1db41ae6e55
 **State:** G1 bounded deliverable implemented with checked recurrence, written analytic justification and exact finite comparisons. G0 full-project verification still pending final runner result; G2–G7 pending. G1's stronger fully formalized analytic and global-geometric claims remain outside the checked proof.
 
 **Next concrete action:** inspect completion of the exact candidate gate (or reproduce on the current head with unchanged source and pins; full build, audit_all and 254 module replays plus root replay). For G2, use finite types A/B/C for compatible distributions on A×B and B×C; define J(a,b,c)=f(a,b)g(b,c)/m(b) if m(b)>0 and 0 otherwise. Prove both marginal identities using finite sums, nonnegativity (zero marginal forces every cell zero), normalization, then iterate leaf attachments of a running-intersection join tree. Preserve existing Compatibility.no_joint_opposite and positive cyclic regression as distinct controls. Compare [Atserias–Kolaitis](https://arxiv.org/abs/2009.09488) and [Abramsky–Brandenburger](https://arxiv.org/abs/1102.0264). No extension to arbitrary cyclic covers, infinite diagrams or the reported choiceless set-theory manuscript is implied.
+
+
+### 2026-12-18 — full build and all axiom audits completed (08:31 Indianapolis)
+
+On the **same exact source tree** `89df0b9689b120bdc8a5db39ceacda8389099091` (source commit `16a67491e45dc95b5fdfffc2fb37ae8974599e34`), the continuing `python3 scripts/verify.py --replay` reached and passed:
+
+- `lake build` — **Build completed successfully (8668 jobs)**; 254 source modules plus Curvy root, including PrimeGasRecurrence.
+- `lake env lean scripts/audit_all.lean` — **Checked axiom dependencies of 5259 declarations in 255 Curvy modules**. No unexpected axioms or unreachable source modules.
+- All 28 additional topic audit invocations (29 audit invocations total); `audit_prime_gas.lean` again reported only propext, Classical.choice and Quot.sound for all eight named theorems.
+- Per-module kernel replay started and advanced through the first modules without reported errors; **not yet complete**, root replay not yet reached. For this run the full pipeline remains unverified, not a failure and not a terminal dependency blocker. The original processes may outlast the bounded run. Local evidence, if the same workspace survives: `curvy-research/candidate-replay.log` and command session 56847; do not assume survival. The next run must inspect actual completion / exit code, or rerun at an exact hash (docs-only checkpoint changes did not alter source or pins).
+
+The interim documentation commit `0dfb54f54688813858f7fc5dbed69e1261680e0c` was independently read back as the isolated branch head using `git ls-remote`; this receipt is another docs-only update. Tests above are attached to the **source commit** and do not mislabel the later docs-only head as an exact-head replay. G0 remains open solely for complete replay, not for missing Lean/Mathlib. Proceed with G2 independently while any outstanding full replay is running; G7 will require the exact eventual candidate gate.
