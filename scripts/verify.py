@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CONTROLS = (
     "arithmetic_geometry", "cohomology", "companions", "compatibility", "four_faces", "gluing",
     "independent_towers", "jet", "joint_determinant", "layers", "lifts", "local_x", "moebius",
-    "prime_orders", "prime_window", "resolution",
+    "prime_gas", "prime_orders", "prime_window", "resolution",
     "return_classes", "specialization",
 )
 ROOT_REPLAY = """import LeanChecker
