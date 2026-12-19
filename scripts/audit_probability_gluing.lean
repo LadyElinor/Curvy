@@ -1,0 +1,13 @@
+import Curvy.FiniteProbabilityGluing
+
+#print axioms Curvy.FiniteProbabilityGluing.marginal_nonneg
+#print axioms Curvy.FiniteProbabilityGluing.cell_zero_of_marginal_zero
+#print axioms Curvy.FiniteProbabilityGluing.join_nonneg
+#print axioms Curvy.FiniteProbabilityGluing.join_zero_fibre
+#print axioms Curvy.FiniteProbabilityGluing.join_left
+#print axioms Curvy.FiniteProbabilityGluing.join_right
+#print axioms Curvy.FiniteProbabilityGluing.join_normalized
+#print axioms Curvy.FiniteProbabilityGluing.exists_join
+#print axioms Curvy.FiniteProbabilityGluing.marginal_eq_of_joint
+#print axioms Curvy.FiniteProbabilityGluing.join_preserves_left_view
+#print axioms Curvy.FiniteProbabilityGluing.exists_join_iff

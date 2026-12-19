@@ -1,16 +1,18 @@
 """Run Curvy's local checks, stopping at the first failure."""
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
+import os
 from pathlib import Path
 import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTROLS = (
-    "arithmetic_geometry", "cohomology", "companions", "compatibility", "four_faces", "gluing",
+    "adelic_shells", "arithmetic_geometry", "cohomology", "companions", "compatibility", "finite_field_curve", "four_faces", "gluing",
     "independent_towers", "jet", "joint_determinant", "layers", "lifts", "local_x", "moebius",
-    "prime_orders", "prime_window", "resolution",
-    "return_classes", "specialization",
+    "prime_gas", "prime_orders", "prime_window", "probability_gluing", "resolution",
+    "return_classes", "specialization", "spectral_triple", "spectral_receipts",
 )
 ROOT_REPLAY = """import LeanChecker
 #eval do Lean.initSearchPath (← Lean.findSysroot); replayFromImports `Curvy
@@ -22,12 +24,26 @@ def run(*args, source=None):
     subprocess.run(args, cwd=ROOT, check=True, input=source, text=True)
 
 
+def replay(module):
+    run("lake", "env", "leanchecker", "-v", module)
+    print(f"PASS replay {module}", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--replay", action="store_true", help="also replay each module separately")
     args = parser.parse_args()
     if not __debug__:
         parser.error("Run without -O to keep assertions enabled")
+
+    # Optional bounded parallel replay: every identical per-module command
+    # must succeed before the root replay. Default remains serial.
+    try:
+        replay_jobs = int(os.environ.get("CURVY_REPLAY_JOBS", "1"))
+    except ValueError:
+        parser.error("CURVY_REPLAY_JOBS must be an integer from 1 to 4")
+    if not 1 <= replay_jobs <= 4:
+        parser.error("CURVY_REPLAY_JOBS must be an integer from 1 to 4")
 
     for name in CONTROLS:
         script = f"scripts/check_{name}.py"
@@ -47,10 +63,19 @@ def main():
         run("lake", "env", "lean", str(report.relative_to(ROOT)))
 
     if args.replay:
-        for path in sorted((ROOT / "Curvy").rglob("*.lean")):
-            module = ".".join(path.relative_to(ROOT).with_suffix("").parts)
-            run("lake", "env", "leanchecker", "-v", module)
+        modules = [".".join(path.relative_to(ROOT).with_suffix("").parts)
+                   for path in sorted((ROOT / "Curvy").rglob("*.lean"))]
+        if replay_jobs == 1:
+            for module in modules:
+                replay(module)
+        else:
+            # Iterating results propagates every worker exception; root replay
+            # is never reached if a module fails.
+            with ThreadPoolExecutor(max_workers=replay_jobs) as pool:
+                for _ in pool.map(replay, modules):
+                    pass
         run("lake", "env", "lean", "--stdin", source=ROOT_REPLAY)
+        print(f"PASS replay: {len(modules)} modules and Curvy root", flush=True)
 
 
 if __name__ == "__main__":
