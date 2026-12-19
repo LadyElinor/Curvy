@@ -50,6 +50,7 @@ public import Curvy.FiniteContour
 public import Curvy.FiniteFieldCurve
 public import Curvy.FiniteMoebius
 public import Curvy.FiniteProbabilityGluing
+public import Curvy.FiniteSpectralQuotient
 public import Curvy.FrobeniusWitness
 public import Curvy.GammaVertical
 public import Curvy.GaussianPhase
@@ -76,6 +77,7 @@ public import Curvy.PacketPrimeTrace
 public import Curvy.PacketTopology
 public import Curvy.PinchedObservations
 public import Curvy.PositiveForms
+public import Curvy.PrimeLogSeparation
 public import Curvy.PrimeOrders.DoubleReading
 public import Curvy.PrimeOrders.Flags
 public import Curvy.PrimeOrders.Frequencies

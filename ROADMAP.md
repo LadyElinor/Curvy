@@ -241,3 +241,5 @@ For **RH**, the [one-step energy criterion](Curvy/WindowEnergy.lean) needs an up
 ## Separate prime-gas and spectral integration tranche
 
 The [implementation roadmap](docs/research-integration-plan.md) and [live checkpoint](docs/research-integration-checkpoint.md) track the bounded follow-up to the compatibility controls: compound-Poisson coefficients, constructive local-to-global gluing, adelic signed trace alignment, finite-field positive control, reproducible spectral-triple experiments, and extraction of reusable ERH lemmas. This does not replace the release review or advance an unresolved claim. See the [initial exact finite control](docs/prime-gas-dirichlet.md).
+
+The [bounded research synthesis](docs/research-integration-synthesis.md) maps G1–G6 claims to their checked or numerical evidence and records terminal mathematical boundaries. Its final candidate verification is tracked separately in the checkpoint; the PR remains draft-only.
