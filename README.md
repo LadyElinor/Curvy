@@ -41,3 +41,18 @@ lake build
 The [Euler product](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/NumberTheory/EulerProduct/DirichletLSeries.lean)
 and [compact finiteness of zeta zeros](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/NumberTheory/LSeries/ZetaZeros.lean)
 come from the pinned version of mathlib.
+
+## Separate arithmetic tensor geometry research
+
+See [research checkpoint](research/bsd/AUDIT.md) for the pinned December 2026
+BSD and tensor geometry source audit. The independent finite controls are in
+`research/bsd/controls.py` and the standalone Lean module
+`Curvy/ArithmeticTensorControls.lean`; they assume neither BSD nor RH. This
+branch preserves the independent prime-circle obstruction and does not promote
+the upstream BSD result before proof replay.
+
+```sh
+python -m unittest discover -s tests -v
+lake exe cache get Mathlib.Basic.Real.Basic Mathlib.Tactic.Ring Mathlib.Tactic.Linarith
+lake build Curvy.ArithmeticTensorControls Curvy
+```
