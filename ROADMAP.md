@@ -265,3 +265,14 @@ See [isotropy, phase and reversible evolution](docs/wave-geometry.md) and [numer
 - [ ] Prove Fourier error orders with quantitative bounds, test nonlinear Boolean gas ensemble/refinement and add a physical detector/polarization comparison.
 - [ ] Extend the local Q-image chain map to actual finite graphs and verify refinement and inverse returns. The coin trace contains the contrast sector; phase alone cannot produce the centered damping weight. Compare the rank-three moment projection to rank-one packet averaging before testing the existing signed arithmetic trace.
 - [x] 27 theorem declarations in `Curvy.WaveGeometry`: target build, theorem axiom audit and kernel replay passed; all 26 default Python controls and refusal checks passed. Full root rebuild/replay not repeated in this tranche.
+
+### Emergent wave geometry checkpoint III
+
+See [coherent refinement and observed prime returns](docs/wave-refinement.md).
+
+- [x] Actual finite split two-term complex with common/contrast groups, return chain map, signed trace, replication and conditional mean; explicit equality to PacketAveraging.
+- [x] Algebraic coherent inverse-limit complex over arbitrary normalized restrictions; concrete regular product tower and global return agreeing levelwise.
+- [x] Integer translation and geometric unit-state moments, with symmetric decay in the **observation** rather than in reversible transport. Finite periodic moment controls include a negative test for exact coefficient-space refinement.
+- [x] Centered moments agree with p-adic shells, residue returns, exterior orientation, and finite-window arithmetic signed traces; inherited forward Laplace equality on Re(s)>1. Supplied Frobenius matrices admit the corresponding observed trace weight.
+- [ ] Weighted Hilbert/restricted-product completion and genuinely compatible coefficient observers, independent construction of the prime/Frobenius inputs, local determinant compatibility with the separate Frobenius review, and global regularized trace including poles and real place. No zero-spectrum identification or RH implication.
+- [x] Four targeted Lean builds, 61 theorem axiom audits and all four kernel replays passed; all 27 default Python controls and optimization refusals passed. Full root build and all-module replay not repeated.
