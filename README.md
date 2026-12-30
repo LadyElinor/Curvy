@@ -24,6 +24,15 @@ The [original exercise](https://github.com/LadyElinor/Curvy/blob/213a7406d61bbf7
 covers the Euler product, distinct zero heights and the finite-circle count.
 The additional modules test the algebraic consequences of specific trace models.
 
+The [Frobenius circles](docs/frobenius-circles.md) keep the period $\log p$
+and let a matrix act on each return. In the standard representation of $S_3$,
+a transposition contributes zero at $\log p$ and $2\log p$ at $2\log p$.
+The same character occurs in the packet complex and the local exterior
+determinants. For finite groups the signed sums in the two exterior
+regions give the [logarithmic derivatives](Curvy/Frobenius/Global.lean)
+of the full products. Dirichlet characters recover their L-series.
+The global cohomological trace is recovered for the trivial line.
+
 The [one-sided prime-window theorem](docs/prime-window.md) gives a route
 back from prime powers to zeros. Lean proves that a zero with real part
 greater than $\theta>0$ forces a smoothed prime remainder to exceed
@@ -303,6 +312,18 @@ one common mode. The dyadic cyclotomic coordinate below supplies one transverse 
 intrinsic arithmetic trace still requires control of the fibers of that coordinate.
 [Deninger, Theorem 6.1](https://arxiv.org/pdf/1807.06400#page=39) · [Morishita, Theorem 3.6](https://arxiv.org/html/2508.15971v5#S3)
 
+### Frobenius on the packet
+
+For an included prime write $A_p=\rho(g_p)$ and $m=k+1$. The normalized
+packet coefficient is $\operatorname{tr}(A_p^m)$. Reverse time uses
+$\rho^\vee(g_p)=\rho(g_p^{-1})^{\mathsf T}$. The
+[label calculation](Curvy/Frobenius/Labels.lean) tensors the two-label
+differential below with the identity. Its alternating trace agrees with
+the normalized finite average when the common multiplier is one. The
+[exterior calculation](Curvy/Frobenius/Exterior.lean) proves this same
+coefficient multiplies the original return at every depth. See the
+[proof guide and scope](docs/frobenius-circles.md) and [stage 8](ROADMAP.md#8-frobenius-on-prime-circles).
+
 ### The two-label coefficient complex at 2
 
 On the quotient circle, take degree-zero sections (x,y) on the two labels and
@@ -563,7 +584,7 @@ python3 scripts/verify.py
 
 [verify.py](scripts/verify.py) stops at the first failure. It runs the
 arithmetic geometry, cohomology, companion, [four-face](scripts/check_four_faces.py),
-[gluing](scripts/check_gluing.py), independent-tower,
+[Frobenius](scripts/check_frobenius.py), [gluing](scripts/check_gluing.py), independent-tower,
 [integer readings](scripts/check_jet.py), [joint determinant](scripts/check_joint_determinant.py), [LCM layer](scripts/check_layers.py),
 [period lifts](scripts/check_lifts.py), [local X](scripts/check_local_x.py), Möbius,
 [prime-order](scripts/check_prime_orders.py), [prime-window](scripts/check_prime_window.py), [resolution](scripts/check_resolution.py), return-class and specialization

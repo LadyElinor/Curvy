@@ -213,6 +213,8 @@ same primitive mass in both orientations. The inverse factors $p^{-m}$
 in the earlier completed-field calculation would require a transverse
 operator with further weights. [PacketPrimeTrace](../Curvy/PacketPrimeTrace.lean)
 
+The [Frobenius extension](frobenius-circles.md) keeps this normalization and weights each repetition by a character. The two-label complex gives the same weight by cancellation. Agreement with the scalar zeta sum on a real tail still forces every weight to be one.
+
 ## 3. Two tests of uniqueness
 
 **Can the normalization extend to all admissible coefficients?** At 2
