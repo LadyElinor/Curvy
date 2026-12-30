@@ -154,6 +154,7 @@ public import Curvy.TransverseHaar
 public import Curvy.TwoLabelComplex
 public import Curvy.VerticalComparison
 public import Curvy.WaveGeometry
+public import Curvy.WaveComparison
 public import Curvy.WaveRefinement
 public import Curvy.WaveMoments
 public import Curvy.WaveGlobal

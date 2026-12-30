@@ -276,3 +276,16 @@ See [coherent refinement and observed prime returns](docs/wave-refinement.md).
 - [x] Centered moments agree with p-adic shells, residue returns, exterior orientation, and finite-window arithmetic signed traces; inherited forward Laplace equality on Re(s)>1. Supplied Frobenius matrices admit the corresponding observed trace weight.
 - [ ] Weighted Hilbert/restricted-product completion and genuinely compatible coefficient observers, independent construction of the prime/Frobenius inputs, local determinant compatibility with the separate Frobenius review, and global regularized trace including poles and real place. No zero-spectrum identification or RH implication.
 - [x] Four targeted Lean builds, 61 theorem axiom audits and all four kernel replays passed; all 27 default Python controls and optimization refusals passed. Full root build and all-module replay not repeated.
+
+
+### Matched lattice-wave refinement checkpoint IV
+
+See [matched comparison and limitations](docs/wave-comparison.md) and [raw numerical records](docs/wave-comparison-results.json).
+
+- [x] Fixed physical wavelength and grid-refinement spectra for square/triangular projection, independent-site Bernoulli Jacobian and scalar leapfrog reference; physical attenuation rates and directional spreads separated.
+- [x] Exact half-filling derivative: square HPP J=P; six-direction FHP-inspired J=P+(5/8)(I-P). Fourth-moment geometric advantage does not guarantee acoustic isotropy of the actual collision law at coarse/intermediate resolution.
+- [x] Seeded direct Boolean traveling-mode ensembles at three refinement levels and two equal-norm reciprocal directions per geometry; conservation and descriptive bootstrap uncertainty recorded. No superior microscopic isotropy established.
+- [x] Three-resolution deterministic slit comparisons with fractional, projected and Bernoulli mean-field populations plus independent scalar; guarded closed-wall and fixed-geometry source superposition controls. Better bulk isotropy need not improve detector profiles.
+- [x] Nine new Lean theorem declarations in WaveComparison: direct target elaboration, axiom audit and kernel replay; new Python controls and optimized-mode refusals passed. Full project build/replay pending.
+- [ ] Derive quantitative sound-branch isolation, dispersion and attenuation asymptotics for P and J; compare filling, chirality and collision variants with larger independent Boolean ensembles and denser angular sampling.
+- [ ] Calibrated direct Boolean slit experiment with uncertainty, narrower boundary-error controls and convergence of the spatial solutions. Do not claim quantum measurement, Maxwell emergence or an arithmetic spectral realization.
