@@ -31,7 +31,13 @@ The same character occurs in the packet complex and the local exterior
 determinants. For finite groups the signed sums in the two exterior
 regions give the [logarithmic derivatives](Curvy/Frobenius/Global.lean)
 of the full products. Dirichlet characters recover their L-series.
-The global cohomological trace is recovered for the trivial line.
+The trivial line recovers the original global cohomological trace.
+
+For [the cubic and the quartic twist](docs/cubic-twisted-trace.md), Lean
+derives the classes at 2 and 3 from the splitting field of $x^3-4x+1$.
+At 229 the inertia-fixed line contributes $1-X$ to the Euler denominator.
+In a separate Dirichlet example of conductor 5, the cohomological trace
+equals a finite contour expression with both packet sums and all boundary terms.
 
 The [one-sided prime-window theorem](docs/prime-window.md) gives a route
 back from prime powers to zeros. Lean proves that a zero with real part
@@ -320,6 +326,10 @@ $\rho^\vee(g_p)=\rho(g_p^{-1})^{\mathsf T}$. The
 [label calculation](Curvy/Frobenius/Labels.lean) tensors the two-label
 differential below with the identity. Its alternating trace agrees with
 the normalized finite average when the common multiplier is one. The
+[induced action](Curvy/Frobenius/LabelCohomology.lean) on the kernel
+has this same trace at every power. For the cubic field these
+[cohomological traces](Curvy/Cubic/Cohomology.lean) include the
+one-dimensional fibre at 229. The
 [exterior calculation](Curvy/Frobenius/Exterior.lean) proves this same
 coefficient multiplies the original return at every depth. See the
 [proof guide and scope](docs/frobenius-circles.md) and [stage 8](ROADMAP.md#8-frobenius-on-prime-circles).
@@ -584,7 +594,8 @@ python3 scripts/verify.py
 
 [verify.py](scripts/verify.py) stops at the first failure. It runs the
 arithmetic geometry, cohomology, companion, [four-face](scripts/check_four_faces.py),
-[Frobenius](scripts/check_frobenius.py), [gluing](scripts/check_gluing.py), independent-tower,
+[Frobenius](scripts/check_frobenius.py), [cubic and quartic](scripts/check_cubic_twist.py),
+[gluing](scripts/check_gluing.py), independent-tower,
 [integer readings](scripts/check_jet.py), [joint determinant](scripts/check_joint_determinant.py), [LCM layer](scripts/check_layers.py),
 [period lifts](scripts/check_lifts.py), [local X](scripts/check_local_x.py), Möbius,
 [prime-order](scripts/check_prime_orders.py), [prime-window](scripts/check_prime_window.py), [resolution](scripts/check_resolution.py), return-class and specialization
