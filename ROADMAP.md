@@ -243,3 +243,13 @@ For **RH**, the [one-step energy criterion](Curvy/WindowEnergy.lean) needs an up
 The [implementation roadmap](docs/research-integration-plan.md) and [live checkpoint](docs/research-integration-checkpoint.md) track the bounded follow-up to the compatibility controls: compound-Poisson coefficients, constructive local-to-global gluing, adelic signed trace alignment, finite-field positive control, reproducible spectral-triple experiments, and extraction of reusable ERH lemmas. This does not replace the release review or advance an unresolved claim. See the [initial exact finite control](docs/prime-gas-dirichlet.md).
 
 The [bounded research synthesis](docs/research-integration-synthesis.md) maps G1–G6 claims to their checked or numerical evidence and records terminal mathematical boundaries. Its final candidate verification is tracked separately in the checkpoint; the PR remains draft-only.
+
+## Emergent wave geometry (separate experimental review)
+
+See [the lattice-wave checkpoint](docs/lattice-wave.md) and its [reproducible numerical records](docs/lattice-wave-results.json). The bounded local result connects the eligible-pair average on its paired subspace to PacketAveraging and the existing TwoLabelComplex. Outside that subspace the physical half-exchange is nonlinear, and the separate linear projection is provably not norm-preserving. Both produce phase-sensitive classical two-slit patterns in finite controls, but disagree quantitatively.
+
+- [x] Exact collision and streaming-permutation invariants; separate rounding and projection controls.
+- [x] Lean 15 theorems, new-module kernel replay, root elaboration against unchanged cached dependencies, project axiom/coverage audit.
+- [x] Finite pulse/Fourier/phase/closed-screen experiments, explicitly limited to the indicated classical models.
+- [ ] FHP, scalar-wave, unitary-walk and Maxwell references; refinement/convergence and detector calibration.
+- [ ] Derive an arithmetic chain map commuting with the signed returns and coefficient refinements; re-test exterior comparison including poles and real place. No prime/Frobenius identification or additional RH implication follows from these controls.

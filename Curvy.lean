@@ -67,6 +67,7 @@ public import Curvy.KoszulReduction
 public import Curvy.KummerClasses
 public import Curvy.KummerReturn
 public import Curvy.LayerEnergy
+public import Curvy.LatticeWave
 public import Curvy.LocalDilation
 public import Curvy.MoebiusDisk
 public import Curvy.MoebiusRecurrence
