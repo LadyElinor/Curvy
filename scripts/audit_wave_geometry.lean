@@ -1,0 +1,29 @@
+import Curvy.WaveGeometry
+
+#print axioms Curvy.WaveGeometry.triangle_second
+#print axioms Curvy.WaveGeometry.triangle_fourth
+#print axioms Curvy.WaveGeometry.triangle_physical_fourth
+#print axioms Curvy.WaveGeometry.square_fourth
+#print axioms Curvy.WaveGeometry.square_fourth_anisotropy
+#print axioms Curvy.WaveGeometry.hex_collision_conserves
+#print axioms Curvy.WaveGeometry.hex_collision_inverse
+#print axioms Curvy.WaveGeometry.no_positive_overlap
+#print axioms Curvy.WaveGeometry.nonnegative_stochastic_row_is_basis
+#print axioms Curvy.WaveGeometry.coin_preserves_projection
+#print axioms Curvy.WaveGeometry.coin_gram
+#print axioms Curvy.WaveGeometry.coin_unitary_of_phase
+#print axioms Curvy.WaveGeometry.coin_unitary_iff
+#print axioms Curvy.WaveGeometry.mode_energy_loss
+#print axioms Curvy.WaveGeometry.mode_energy_iff
+#print axioms Curvy.WaveGeometry.beam_splitter_scaled_norm
+#print axioms Curvy.WaveGeometry.square_projection_idempotent
+#print axioms Curvy.WaveGeometry.triangle_projection_idempotent
+#print axioms Curvy.WaveGeometry.reflection_not_population_map
+#print axioms Curvy.WaveGeometry.coin_pow
+#print axioms Curvy.WaveGeometry.coin_trace_pow
+#print axioms Curvy.WaveGeometry.phase_power_norm
+#print axioms Curvy.WaveGeometry.moment_projection_traces
+#print axioms Curvy.WaveGeometry.nonnegative_orthogonal_row_is_basis
+#print axioms Curvy.WaveGeometry.matched_contrast_trace
+#print axioms Curvy.WaveGeometry.coin_contrast
+#print axioms Curvy.WaveGeometry.coin_intertwines

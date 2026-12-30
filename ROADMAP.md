@@ -243,3 +243,36 @@ For **RH**, the [one-step energy criterion](Curvy/WindowEnergy.lean) needs an up
 The [implementation roadmap](docs/research-integration-plan.md) and [live checkpoint](docs/research-integration-checkpoint.md) track the bounded follow-up to the compatibility controls: compound-Poisson coefficients, constructive local-to-global gluing, adelic signed trace alignment, finite-field positive control, reproducible spectral-triple experiments, and extraction of reusable ERH lemmas. This does not replace the release review or advance an unresolved claim. See the [initial exact finite control](docs/prime-gas-dirichlet.md).
 
 The [bounded research synthesis](docs/research-integration-synthesis.md) maps G1–G6 claims to their checked or numerical evidence and records terminal mathematical boundaries. Its final candidate verification is tracked separately in the checkpoint; the PR remains draft-only.
+
+## Emergent wave geometry (separate experimental review)
+
+See [the lattice-wave checkpoint](docs/lattice-wave.md) and its [reproducible numerical records](docs/lattice-wave-results.json). The bounded local result connects the eligible-pair average on its paired subspace to PacketAveraging and the existing TwoLabelComplex. Outside that subspace the physical half-exchange is nonlinear, and the separate linear projection is provably not norm-preserving. Both produce phase-sensitive classical two-slit patterns in finite controls, but disagree quantitatively.
+
+- [x] Exact collision and streaming-permutation invariants; separate rounding and projection controls.
+- [x] Lean 15 theorems, new-module kernel replay, root elaboration against unchanged cached dependencies, project axiom/coverage audit.
+- [x] Finite pulse/Fourier/phase/closed-screen experiments, explicitly limited to the indicated classical models.
+- [ ] FHP, scalar-wave, unitary-walk and Maxwell references; refinement/convergence and detector calibration.
+- [ ] Derive an arithmetic chain map commuting with the signed returns and coefficient refinements; re-test exterior comparison including poles and real place. No prime/Frobenius identification or additional RH implication follows from these controls.
+
+### Emergent wave geometry checkpoint II
+
+See [isotropy, phase and reversible evolution](docs/wave-geometry.md) and [numerical records](docs/wave-geometry-results.json).
+
+- [x] Explicit six-channel FHP-inspired Boolean model, finite exact conservation and round-trip reversibility; fourth-moment isotropy and square counterexample.
+- [x] Separate four/six-direction moment-projector spectral sweeps and scalar finite-difference reference. Empirical direction-spread slopes at small k are approximately 2 and 4 respectively; no full convergence theorem yet.
+- [x] Phase-preserving projection-complement coin, coherent-vs-probabilistic two-path control, and unitary walk round-trips. A nonnegative orthogonal channel mixer is a permutation, not coherent mixing.
+- [x] Separate source-free staggered Maxwell TM_z control; magnetic divergence and modified discrete energy.
+- [ ] Prove Fourier error orders with quantitative bounds, test nonlinear Boolean gas ensemble/refinement and add a physical detector/polarization comparison.
+- [ ] Extend the local Q-image chain map to actual finite graphs and verify refinement and inverse returns. The coin trace contains the contrast sector; phase alone cannot produce the centered damping weight. Compare the rank-three moment projection to rank-one packet averaging before testing the existing signed arithmetic trace.
+- [x] 27 theorem declarations in `Curvy.WaveGeometry`: target build, theorem axiom audit and kernel replay passed; all 26 default Python controls and refusal checks passed. Full root rebuild/replay not repeated in this tranche.
+
+### Emergent wave geometry checkpoint III
+
+See [coherent refinement and observed prime returns](docs/wave-refinement.md).
+
+- [x] Actual finite split two-term complex with common/contrast groups, return chain map, signed trace, replication and conditional mean; explicit equality to PacketAveraging.
+- [x] Algebraic coherent inverse-limit complex over arbitrary normalized restrictions; concrete regular product tower and global return agreeing levelwise.
+- [x] Integer translation and geometric unit-state moments, with symmetric decay in the **observation** rather than in reversible transport. Finite periodic moment controls include a negative test for exact coefficient-space refinement.
+- [x] Centered moments agree with p-adic shells, residue returns, exterior orientation, and finite-window arithmetic signed traces; inherited forward Laplace equality on Re(s)>1. Supplied Frobenius matrices admit the corresponding observed trace weight.
+- [ ] Weighted Hilbert/restricted-product completion and genuinely compatible coefficient observers, independent construction of the prime/Frobenius inputs, local determinant compatibility with the separate Frobenius review, and global regularized trace including poles and real place. No zero-spectrum identification or RH implication.
+- [x] Four targeted Lean builds, 61 theorem axiom audits and all four kernel replays passed; all 27 default Python controls and optimization refusals passed. Full root build and all-module replay not repeated.

@@ -10,9 +10,9 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 CONTROLS = (
     "adelic_shells", "arithmetic_geometry", "cohomology", "companions", "compatibility", "finite_field_curve", "four_faces", "gluing",
-    "independent_towers", "jet", "joint_determinant", "layers", "lifts", "local_x", "moebius",
+    "independent_towers", "jet", "joint_determinant", "lattice_pairs", "layers", "lifts", "local_x", "moebius",
     "prime_gas", "prime_orders", "prime_window", "probability_gluing", "resolution",
-    "return_classes", "specialization", "spectral_triple", "spectral_receipts",
+    "return_classes", "specialization", "spectral_triple", "spectral_receipts", "wave_geometry_exact", "wave_refinement",
 )
 ROOT_REPLAY = """import LeanChecker
 #eval do Lean.initSearchPath (← Lean.findSysroot); replayFromImports `Curvy

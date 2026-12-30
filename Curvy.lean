@@ -67,6 +67,7 @@ public import Curvy.KoszulReduction
 public import Curvy.KummerClasses
 public import Curvy.KummerReturn
 public import Curvy.LayerEnergy
+public import Curvy.LatticeWave
 public import Curvy.LocalDilation
 public import Curvy.MoebiusDisk
 public import Curvy.MoebiusRecurrence
@@ -152,6 +153,11 @@ public import Curvy.TransverseEnergy
 public import Curvy.TransverseHaar
 public import Curvy.TwoLabelComplex
 public import Curvy.VerticalComparison
+public import Curvy.WaveGeometry
+public import Curvy.WaveRefinement
+public import Curvy.WaveMoments
+public import Curvy.WaveGlobal
+public import Curvy.WaveArithmetic
 public import Curvy.WindowEnergy
 public import Curvy.WindowGrowth
 public import Curvy.WindowTrace
