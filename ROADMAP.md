@@ -62,7 +62,8 @@ prime. The additive and prime-window estimates above remain separate.
 | 7 · proved | Integer outputs and the mixed trace | Balanced columns, shift sieve, joint determinant | Recover one class modulo $abc$, attain the peaks at all support primes and recover reuse by averaging over $D$ marks. |
 | 7 · disproved | Uniform subpower gap for these outputs | Factorial estimate and three odd scales | For every fixed $B>0$ some primitive triple forces $\lvert g\rvert>BD^{1/4}$ even allowing both orientations. |
 | 8 · proved for supplied classes | [Frobenius circles](docs/frobenius-circles.md) | Primitive packets, two labels, exterior determinants | Recover the same power trace by averaging and cancellation. Prove the local determinant, convergence on both sides, Dirichlet specialization and scalar comparison. |
-| 8 · open | Arithmetic classes and twisted spectra | Stage 8 and local arithmetic | Construct the invariant fibres at ramified primes. Derive the completed factors and a graded trace for a nontrivial character. |
+| 8 · proved in two examples | [Cubic classes and a twisted trace](docs/cubic-twisted-trace.md) | Stage 8, arithmetic Frobenius and Dirichlet continuation | Compute the fixed line at 229. Match the two packet sums to a cohomological trace on every clear finite rectangle for a nonprincipal primitive character. |
+| 8 · open | Beyond finite contours | Twisted trace, analytic estimates | Bound the horizontal integrals as height grows. A completed trace for the rank-two cubic representation also needs its own continuation. |
 
 Continue the release review alongside research. Keep the two comparisons in stage 4 separate from any claim that their common inputs arise intrinsically.
 
@@ -242,8 +243,10 @@ The [proof guide](docs/integer-jets.md) works through $1+5=6$ and the count of l
 
 ## 8. Frobenius on prime circles
 
-The [proof guide](docs/frobenius-circles.md) and
-[theorem report](scripts/audit_frobenius.lean) cover the following results.
+The [general construction](docs/frobenius-circles.md) and
+[arithmetic examples](docs/cubic-twisted-trace.md) have separate axiom
+reports for [the operators](scripts/audit_frobenius.lean) and
+[the arithmetic applications](scripts/audit_cubic_twist.lean).
 
 - [x] Use one group representation and choose an optional Frobenius representative at each prime. Prove invariance under changes of representative. Distinguish an omitted factor from a vanishing first character.
 - [x] Lift the two-label chain map and the finite average. Recover the same trace on each repetition. Prove absolute summability of the weighted packets for $\Re s>1$.
@@ -251,11 +254,14 @@ The [proof guide](docs/frobenius-circles.md) and
 - [x] Prove local uniform convergence and nonvanishing of the exterior products for finite groups. Identify the sums of all returns with the [logarithmic derivatives of both products](Curvy/Frobenius/Global.lean).
 - [x] Construct the complex of entire pairs with specified archimedean factors. Recover the scalar complex and its global trace. Identify both exterior products and the signed logarithmic derivatives for Dirichlet characters.
 - [x] Recover a rank-two Euler polynomial from two traces. Verify the $S_3$ transposition and three-cycle patterns for all powers. Check the two small-prime factor patterns independently.
+- [x] Compute the [label kernel and cokernel](Curvy/Frobenius/LabelCohomology.lean) and the induced powers. Sum the [cubic cohomological traces](Curvy/Cubic/Cohomology.lean) to obtain the logarithmic derivative on the right half-plane.
+- [x] Derive [arithmetic Frobenius](Curvy/Cubic/Places.lean) on the integral roots of $x^3-4x+1$. Prove independence of the class away from 229 and the transposition and three-cycle laws at 2 and 3. At 229 prove [decomposition equals inertia](Curvy/Cubic/Inertia.lean) and compute the [fixed line](Curvy/Cubic/FixedLine.lean). Restore its factor in the [packet and exterior calculations](Curvy/Cubic/Returns.lean).
+- [x] Solve the [twisted complex](Curvy/Twisted/Complex.lean) for a nonprincipal primitive Dirichlet character and specialize to a nonreal character of conductor 5. Prove the [finite trace formula](Curvy/Twisted/Trace.lean) with dual returns, gamma and conductor terms, and both horizontal integrals. Verify an [explicit nonzero trace](Curvy/Twisted/Witness.lean) at a simple trivial zero of the ordinary L-function and its disappearance under completion.
 
 ### Next checks
 
-1. **Derive the classes.** In the splitting field of $x^3-4x+1$, construct the arithmetic Frobenius action at 2 and 3 and match its conjugacy classes with the [rank-two example](Curvy/Frobenius/RankTwo.lean). At 229 compute the inertia invariants, restrict Frobenius to them and prove independence of the lift. Merely omitting the factor leaves this check open.
-2. **Solve one twisted complex.** Start with a primitive nonreal Dirichlet character modulo 5. Supply its conductor, gamma factor and root number, prove the reflected functional equation with its inverse, and exhibit a nonzero entire pair. Compute the range of the differential, orders on the quotient, and the boundary and phase terms before asserting a global twisted trace.
+1. **Pass to infinite height.** Prove zero-count and horizontal logarithmic-derivative estimates for the completed quartic pair. Choose clear heights tending to infinity, control the tails for a stated test class and pass the finite identity to the limit. A clear contour alone gives no bound on the integrals.
+2. **Continue the cubic product.** Identify the standard representation's product as a cubic-field zeta quotient, with the factor at 229 checked on both sides. Determine the archimedean factor and conductor, then prove the continuation and multiplicity statements needed for the rank-two complex.
 3. **Compare decompositions.** For a finite Galois example, decompose the regular representation into irreducibles. Check local factorization including inertia, then compare multiplicities after continuation. Keep the scalar zero count and the open positivity estimate separate.
 
 ## What would count as a new inequality?

@@ -146,9 +146,9 @@ The space of cochains is independent of the depth function.
   character, with nonunits contributing zero. Mathlib identifies the
   forward sum with $-L'(s,\chi)/L(s,\chi)$ for $\Re s>1$.
   `cyclotomic_pairs` identifies both restrictions with the L-series of
-  $\chi$ and $\chi^{-1}$. A choice of completed factors and a nonzero
-  entire section for a nontrivial character are still needed to pursue
-  the corresponding cohomology.
+  $\chi$ and $\chi^{-1}$. For a nonprincipal primitive character the
+  [twisted complex](cubic-twisted-trace.md) supplies the completed
+  factors, an entire section and a finite cohomological trace.
 - **Rank two.** [RankTwo.lean](../Curvy/Frobenius/RankTwo.lean)
   recovers $P_p(X)=1-c_{p,1}X+(c_{p,1}^2-c_{p,2})X^2/2$.
   It constructs the standard representation of $S_3$ on the sum-zero
@@ -158,14 +158,16 @@ The space of cochains is independent of the depth function.
 | --- | --- | --- |
 | Transposition | $0,2$ | $1-X^2$ |
 | Three-cycle | $-1,-1,2$ | $1+X+X^2$ |
+| Inertia-fixed line at 229 in the cubic example | $1$ | $1-X$ |
 | Omitted factor | $0$ | $1$ |
 
 The [exact Python control](../scripts/check_frobenius.py) counts roots of
 $x^3-4x+1$ modulo 2 and 3. Its discriminant is 229. At these two
 unramified primes, the respective splitting degrees are $(1,2)$ and
-$(3)$. Lean takes the corresponding classes as data. Deriving the
-classes from the splitting field and handling inertia at 229 are
-[future work](../ROADMAP.md#8-frobenius-on-prime-circles).
+$(3)$. The [arithmetic construction](../Curvy/Cubic/Returns.lean) now
+derives both classes from the splitting field. The additional
+[polynomial check](../scripts/check_cubic_twist.py) counts fixed
+roots through twelve returns at each prime below 1000.
 
 ## Reproduce
 
