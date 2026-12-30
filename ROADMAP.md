@@ -289,3 +289,15 @@ See [matched comparison and limitations](docs/wave-comparison.md) and [raw numer
 - [x] Nine new Lean theorem declarations in WaveComparison: direct target elaboration, axiom audit and kernel replay; new Python controls and optimized-mode refusals passed. Full project build/replay pending.
 - [ ] Derive quantitative sound-branch isolation, dispersion and attenuation asymptotics for P and J; compare filling, chirality and collision variants with larger independent Boolean ensembles and denser angular sampling.
 - [ ] Calibrated direct Boolean slit experiment with uncertainty, narrower boundary-error controls and convergence of the spatial solutions. Do not claim quantum measurement, Maxwell emergence or an arithmetic spectral realization.
+
+### Acoustic isolation and reversible collision checkpoint V
+
+See [cluster isolation, attenuation derivation and reversible collision variation](docs/wave-collision-variant.md) and [raw finite records](docs/wave-collision-variant-results.json).
+
+- [x] Analytical normal-matrix resolvent/Schur-complement enclosure for the three hydrodynamic branches of the linear streaming symbol; dimensionless k ≤ (1−r)/8 with kinetic norm r<1, branch separation certified by a disjoint-disk argument. Formalize the full operator-norm and analytic branch counts separately.
+- [x] Leading attenuation quadratic coefficient determined by the fourth-moment variance and the kinetic response. Exact triangular coefficients 1/16 (projection), 13/48 (original collision mean-field), 7/144 (extended collision mean-field). No finite uniform remainder constant proved.
+- [x] Six additional reversible equal-mass/momentum triple swaps: independent exact enumeration of the collision and half-filled Jacobian; conserved/quadrupole/alternating sectors, eigenvalues 1, −1/8, 5/8. Compare five filling fractions; preserve original table.
+- [x] 181-angle certified small-k numerical controls, 121-angle matched physical spectra, actual Boolean comparative trial across three spacings and two directions with 16 replicas per case. Extended variant is closer to acoustic speed with lower attenuation in these samples; no microscopic limit or exhaustive angular theorem.
+- [ ] Formalize remaining analytic resolvent/Schur/branch arguments, derive explicit dispersion and higher-order attenuation error constants; compare more filling fractions and chirality schedules.
+- [ ] Extend calibrated direct Boolean slit source/detector tests and spatial convergence under orientation/refinement. Keep model interpretations separate.
+- [x] 14 new Lean declarations in WaveCollisionVariant: targeted elaboration, axiom checks, kernel replay, exact and NumPy controls and optimized-mode refusals passed. Full project build/replay remains blocked pending clean availability of preexisting modules.

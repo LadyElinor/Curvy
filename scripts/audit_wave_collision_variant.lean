@@ -1,0 +1,16 @@
+import Curvy.WaveCollisionVariant
+
+#print axioms Curvy.WaveCollisionVariant.extended_conserves
+#print axioms Curvy.WaveCollisionVariant.extended_inverse
+#print axioms Curvy.WaveCollisionVariant.extended_numerator_table
+#print axioms Curvy.WaveCollisionVariant.extended_jacobian_table
+#print axioms Curvy.WaveCollisionVariant.sector_sum
+#print axioms Curvy.WaveCollisionVariant.extended_decomposition
+#print axioms Curvy.WaveCollisionVariant.extended_conserved_sector
+#print axioms Curvy.WaveCollisionVariant.extended_quadrupole_sector
+#print axioms Curvy.WaveCollisionVariant.extended_alternating_sector
+#print axioms Curvy.WaveCollisionVariant.extended_trace
+#print axioms Curvy.WaveCollisionVariant.cluster_radius_bound
+#print axioms Curvy.WaveCollisionVariant.triangle_scaled_variance
+#print axioms Curvy.WaveCollisionVariant.square_variance
+#print axioms Curvy.WaveCollisionVariant.attenuation_constants
