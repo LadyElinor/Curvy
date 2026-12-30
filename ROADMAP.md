@@ -253,3 +253,15 @@ See [the lattice-wave checkpoint](docs/lattice-wave.md) and its [reproducible nu
 - [x] Finite pulse/Fourier/phase/closed-screen experiments, explicitly limited to the indicated classical models.
 - [ ] FHP, scalar-wave, unitary-walk and Maxwell references; refinement/convergence and detector calibration.
 - [ ] Derive an arithmetic chain map commuting with the signed returns and coefficient refinements; re-test exterior comparison including poles and real place. No prime/Frobenius identification or additional RH implication follows from these controls.
+
+### Emergent wave geometry checkpoint II
+
+See [isotropy, phase and reversible evolution](docs/wave-geometry.md) and [numerical records](docs/wave-geometry-results.json).
+
+- [x] Explicit six-channel FHP-inspired Boolean model, finite exact conservation and round-trip reversibility; fourth-moment isotropy and square counterexample.
+- [x] Separate four/six-direction moment-projector spectral sweeps and scalar finite-difference reference. Empirical direction-spread slopes at small k are approximately 2 and 4 respectively; no full convergence theorem yet.
+- [x] Phase-preserving projection-complement coin, coherent-vs-probabilistic two-path control, and unitary walk round-trips. A nonnegative orthogonal channel mixer is a permutation, not coherent mixing.
+- [x] Separate source-free staggered Maxwell TM_z control; magnetic divergence and modified discrete energy.
+- [ ] Prove Fourier error orders with quantitative bounds, test nonlinear Boolean gas ensemble/refinement and add a physical detector/polarization comparison.
+- [ ] Extend the local Q-image chain map to actual finite graphs and verify refinement and inverse returns. The coin trace contains the contrast sector; phase alone cannot produce the centered damping weight. Compare the rank-three moment projection to rank-one packet averaging before testing the existing signed arithmetic trace.
+- [x] 27 theorem declarations in `Curvy.WaveGeometry`: target build, theorem axiom audit and kernel replay passed; all 26 default Python controls and refusal checks passed. Full root rebuild/replay not repeated in this tranche.

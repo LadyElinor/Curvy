@@ -153,6 +153,7 @@ public import Curvy.TransverseEnergy
 public import Curvy.TransverseHaar
 public import Curvy.TwoLabelComplex
 public import Curvy.VerticalComparison
+public import Curvy.WaveGeometry
 public import Curvy.WindowEnergy
 public import Curvy.WindowGrowth
 public import Curvy.WindowTrace
