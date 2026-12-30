@@ -39,7 +39,8 @@ theorem exists_scalar (p : ℂ) (k : ℕ) (x : Space) : ∃ c, actsBy p k x c :=
   thetaLayers.exists_scalar p k x
 
 /-- The index set enumerates precisely the surviving layers by active_iff. -/
-def graded (p : ℂ) (x : Space) := thetaLayers.graded p x
+def graded (p : ℂ) (x : Space) : Matrix (Fin (depth p)) (Fin (depth p)) ℂ :=
+  thetaLayers.graded p x
 
 theorem graded_project (p : ℂ) (f : E) :
     graded p (project f) = Matrix.diagonal (fun _ : Fin (depth p) => f.val p) :=
