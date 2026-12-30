@@ -12,7 +12,7 @@ CONTROLS = (
     "adelic_shells", "arithmetic_geometry", "cohomology", "companions", "compatibility", "finite_field_curve", "four_faces", "gluing",
     "independent_towers", "jet", "joint_determinant", "lattice_pairs", "layers", "lifts", "local_x", "moebius",
     "prime_gas", "prime_orders", "prime_window", "probability_gluing", "resolution",
-    "return_classes", "specialization", "spectral_triple", "spectral_receipts", "wave_geometry_exact", "wave_refinement", "wave_comparison_exact",
+    "return_classes", "specialization", "spectral_triple", "spectral_receipts", "wave_geometry_exact", "wave_refinement", "wave_comparison_exact", "wave_collision_variant_exact",
 )
 ROOT_REPLAY = """import LeanChecker
 #eval do Lean.initSearchPath (← Lean.findSysroot); replayFromImports `Curvy

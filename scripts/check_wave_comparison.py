@@ -113,7 +113,7 @@ def local_checks():
         np.testing.assert_allclose(num,np.array(jacobian(n),float),atol=2e-10)
     return "PASS: bounded mean map, exact-moment compatibility, finite-difference Jacobian"
 
-def micro_one(n, size, modes, seed, replicates):
+def micro_one(n, size, modes, seed, replicates, *, collision_tables=None, collision_jacobian=None):
     """Periodic Boolean gas, independently randomized chirality at each site/time."""
     v=velocities(n); b=basis(n); m=np.array(modes)
     q=2*np.pi/size*np.linalg.solve(b,m)
@@ -129,14 +129,14 @@ def micro_one(n, size, modes, seed, replicates):
     s=np.zeros(shape,np.uint8)
     for i in range(n):
         s |= ((rng.random(shape)<initial[i]).astype(np.uint8)<<i)
-    plus,minus=np.array(tables(n),np.uint8)
+    plus,minus=np.array(tables(n) if collision_tables is None else collision_tables,np.uint8)
     pop=np.array([i.bit_count() for i in range(1<<n)],np.uint8)
     def moments(s):
         count=np.array([np.sum((s>>i)&1,axis=(1,2),dtype=np.int64) for i in range(n)])
         return np.vstack([count.sum(0), STEPS[n].T@count])
     conserved=moments(s)
     z=[]; pred=[]
-    coin=np.array(jacobian(n),float)
+    coin=np.array(jacobian(n) if collision_jacobian is None else collision_jacobian,float)
     u=np.exp(-1j*(v@q))[:,None]*coin
     p=.045*(1+np.sqrt(2)*v@direction)/2
     nt=int(np.ceil(PERIOD/h))
