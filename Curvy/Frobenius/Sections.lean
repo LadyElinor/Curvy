@@ -117,8 +117,16 @@ theorem scalar_pairs : scalar.pairs D gaussian gaussian = sections D := by
 def scalar_equiv : ↥(scalar.pairs D gaussian gaussian) ≃ₗ[E] C₀ D :=
   LinearEquiv.ofEq _ _ (scalar_pairs D)
 
+-- Abstract the two submodules so that kernel replay need not unfold the Euler products.
+private theorem projection_of_eq {U V : Submodule E (E × E)} (h : U = V) (x : U) :
+    ((LinearMap.snd E E E).comp V.subtype) (LinearEquiv.ofEq U V h x) =
+      ((LinearMap.snd E E E).comp U.subtype) x := by
+  subst V
+  rfl
+
 theorem scalar_differential (x : scalar.pairs D gaussian gaussian) :
-    differential D (scalar_equiv D x) = scalar.boundary D gaussian gaussian x := rfl
+    differential D (scalar_equiv D x) = scalar.boundary D gaussian gaussian x :=
+  projection_of_eq (scalar_pairs D) x
 
 theorem cyclotomic_pairs {N : ℕ} (χ : DirichletCharacter ℂ N) (A B : ℂ → ℂ) (x : E × E) :
     x ∈ (cyclotomic χ).pairs D A B ↔
