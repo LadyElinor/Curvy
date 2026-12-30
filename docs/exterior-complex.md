@@ -29,6 +29,8 @@ $$
 
 The single-prime expansions converge for $\Re s>0$ and $\Re s<1$, respectively. The infinite products over all primes are used only on the exterior half-planes.
 
+The [Frobenius extension](frobenius-circles.md) replaces each scalar coefficient with a representation. The determinant proof factors the cell map through its image, so the local Euler polynomial survives every depth. Reflection exchanges the representation and its dual.
+
 ## 2. Define the complex before continuing the products
 
 Let $E=\mathcal O(\mathbb C)$ be the algebra of entire functions. Use the Gaussian Mellin factor $G(s)=\mathcal M(e^{-\pi x})(s/2)$. Form

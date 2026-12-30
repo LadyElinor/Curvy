@@ -32,6 +32,12 @@
 
 **Parallel spectral task.** Compute the change in the prime sum from $n$ to $n+1$, keeping the new layer separate. Test whether estimates on these changes can control the positive deficit across a whole block. The required bound is $n^{2+\varepsilon}$ for every positive $\varepsilon$ on arbitrarily late blocks.
 
+**Frobenius representations.** [Stage 8](#8-frobenius-on-prime-circles)
+connects the label complex and both local exterior determinants through a
+finite group representation. The next arithmetic test is to derive the
+Frobenius labels of the cubic $x^3-4x+1$ in Lean and handle its ramified
+prime. The additive and prime-window estimates above remain separate.
+
 ## Work order
 
 | Priority | Deliverable | Dependencies | Completion test |
@@ -55,6 +61,8 @@
 | 6 · open | Independent comparison | Local readings and a global height inequality | Prove the measurement hypotheses for 3-full primitive sums. Verify the remaining power exclusions separately. |
 | 7 · proved | Integer outputs and the mixed trace | Balanced columns, shift sieve, joint determinant | Recover one class modulo $abc$, attain the peaks at all support primes and recover reuse by averaging over $D$ marks. |
 | 7 · disproved | Uniform subpower gap for these outputs | Factorial estimate and three odd scales | For every fixed $B>0$ some primitive triple forces $\lvert g\rvert>BD^{1/4}$ even allowing both orientations. |
+| 8 · proved for supplied classes | [Frobenius circles](docs/frobenius-circles.md) | Primitive packets, two labels, exterior determinants | Recover the same power trace by averaging and cancellation. Prove the local determinant, convergence on both sides, Dirichlet specialization and scalar comparison. |
+| 8 · open | Arithmetic classes and twisted spectra | Stage 8 and local arithmetic | Construct the invariant fibres at ramified primes. Derive the completed factors and a graded trace for a nontrivial character. |
 
 Continue the release review alongside research. Keep the two comparisons in stage 4 separate from any claim that their common inputs arise intrinsically.
 
@@ -231,6 +239,24 @@ The [proof guide](docs/integer-jets.md) works through $1+5=6$ and the count of l
 - [x] Detect the class using [one further digit](Curvy/Jet/Trace.lean) in the mixed determinant, then recover the original reuse test by averaging.
 - [ ] Test whether the arithmetic chart and the common kernels in stage 6 require a common integer output. Derive the allowed output space from the inputs before pricing it. If rational denominators are allowed, track their archimedean cost and local precision explicitly.
 - [ ] Determine which output classes survive restrictions on the **same** Witt input at two successive slots. The one-slot integer calculation leaves that question open.
+
+## 8. Frobenius on prime circles
+
+The [proof guide](docs/frobenius-circles.md) and
+[theorem report](scripts/audit_frobenius.lean) cover the following results.
+
+- [x] Use one group representation and choose an optional Frobenius representative at each prime. Prove invariance under changes of representative. Distinguish an omitted factor from a vanishing first character.
+- [x] Lift the two-label chain map and the finite average. Recover the same trace on each repetition. Prove absolute summability of the weighted packets for $\Re s>1$.
+- [x] Tensor the residue transfers with the representation and its dual. Prove the two refinement squares, reduce the determinants at every depth, and sum the powers to their logarithmic derivatives.
+- [x] Prove local uniform convergence and nonvanishing of the exterior products for finite groups. Identify the sums of all returns with the [logarithmic derivatives of both products](Curvy/Frobenius/Global.lean).
+- [x] Construct the complex of entire pairs with specified archimedean factors. Recover the scalar complex and its global trace. Identify both exterior products and the signed logarithmic derivatives for Dirichlet characters.
+- [x] Recover a rank-two Euler polynomial from two traces. Verify the $S_3$ transposition and three-cycle patterns for all powers. Check the two small-prime factor patterns independently.
+
+### Next checks
+
+1. **Derive the classes.** In the splitting field of $x^3-4x+1$, construct the arithmetic Frobenius action at 2 and 3 and match its conjugacy classes with the [rank-two example](Curvy/Frobenius/RankTwo.lean). At 229 compute the inertia invariants, restrict Frobenius to them and prove independence of the lift. Merely omitting the factor leaves this check open.
+2. **Solve one twisted complex.** Start with a primitive nonreal Dirichlet character modulo 5. Supply its conductor, gamma factor and root number, prove the reflected functional equation with its inverse, and exhibit a nonzero entire pair. Compute the range of the differential, orders on the quotient, and the boundary and phase terms before asserting a global twisted trace.
+3. **Compare decompositions.** For a finite Galois example, decompose the regular representation into irreducibles. Check local factorization including inertia, then compare multiplicities after continuation. Keep the scalar zero count and the open positivity estimate separate.
 
 ## What would count as a new inequality?
 

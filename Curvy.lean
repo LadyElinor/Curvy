@@ -52,6 +52,16 @@ public import Curvy.FiniteMoebius
 public import Curvy.FiniteProbabilityGluing
 public import Curvy.FiniteSpectralQuotient
 public import Curvy.FrobeniusWitness
+public import Curvy.Frobenius.Contraction
+public import Curvy.Frobenius.Dirichlet
+public import Curvy.Frobenius.Exterior
+public import Curvy.Frobenius.Global
+public import Curvy.Frobenius.Labels
+public import Curvy.Frobenius.LocalSeries
+public import Curvy.Frobenius.Packet
+public import Curvy.Frobenius.RankTwo
+public import Curvy.Frobenius.Sections
+public import Curvy.Frobenius.Trace
 public import Curvy.GammaVertical
 public import Curvy.GaussianPhase
 public import Curvy.GeometryTrace
