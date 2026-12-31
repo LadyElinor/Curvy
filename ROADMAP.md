@@ -274,7 +274,9 @@ reports for [the operators](scripts/audit_frobenius.lean) and
 
 8. **Residue comparison and split reciprocity (Lean).** [ResidueBridge](Curvy/Cubic/ResidueBridge.lean) proves the inert case for arbitrary primes, identifies the quadratic root ideals and their norm and principality tests, and reduces all-prime conjugacy agreement for the actual residue assignment to [one split-prime equivalence](docs/cubic-residue-bridge.md). Prove the remaining equivalence between norm representation and a cubic root for split good primes. The independent control through 50,000 is finite. The regular representation and quantitative contour work can proceed independently of this missing reciprocity theorem.
 
-9. **Regular action and determinant product (Lean).** [Regular](Curvy/Cubic/Regular.lean) constructs one simultaneous intertwiner for all six permutations, identifies the full inertia-fixed space at 229, and proves the [regular Euler product](docs/cubic-regular.md) on the right half-plane. The Dedekind prime-ideal comparison and completed sign factor remain to be formalized. For the contour work, specify the test class and quantify both zero counts and horizontal errors.
+9. **Regular action and determinant product (Lean).** [Regular](Curvy/Cubic/Regular.lean) constructs one simultaneous intertwiner for all six permutations, identifies the full inertia-fixed space at 229, and proves the [regular Euler product](docs/cubic-regular.md) on the right half-plane. The Dedekind prime-ideal comparison and completed sign factor remain to be formalized. See step 10 for the contour estimates.
+
+10. **Infinite-height cubic trace (conditional Lean checkpoint).** [HeightTrace](Curvy/Cubic/HeightTrace.lean) derives zero counts, safe horizontal heights, vertical integrability and absolute graded-trace convergence for complex smooth compactly supported time tests. The [two-sided trace identity](docs/cubic-height-trace.md) requires a Hecke completion and an eventual global size bound. Prove or supply these inputs separately. Test independent arithmetic spaces and refinement maps against the finite-field and class-field controls.
 
 
 
