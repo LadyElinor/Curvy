@@ -100,15 +100,17 @@ private theorem divide_zero {F : ℂ → ℂ} (hd : Differentiable ℂ F)
       simp [hz, factor, hmp]
     · simp [G, h, mul_div_cancel₀ _ (factor_ne hp h m)]
 
-theorem disk_estimate {F : ℂ → ℂ} (hd : Differentiable ℂ F) (h0 : F 0 = 1)
+/-- Removing an injectively indexed finite family with prescribed orders. -/
+theorem disk_estimate_of_orders {ι : Type*} (loc : ι → ℂ)
+    (inj : Function.Injective loc) (mult : ι → ℕ) {F : ℂ → ℂ} (hd : Differentiable ℂ F) (h0 : F 0 = 1)
     {T M : ℝ} (ht : 1 ≤ T) (hm : 0 < M)
     (hb : ∀ z : ℂ, ‖z‖ = 12*T → ‖F z‖ ≤ Real.exp M)
-    (s : Finset ZeroTail.Zero)
-    (hi : ∀ p ∈ s, ‖p.val‖ ≤ 5*T ∧ F p.val = 0 ∧
-      analyticOrderAt F p.val = (analyticOrderNatAt riemannZeta p.val : ℕ∞))
-    (hn : ∀ w : ℂ, ‖w‖ < 4*T → F w = 0 → ∃ p ∈ s, w = p.val)
-    {z : ℂ} (hz : ‖z‖ ≤ 2*T) (hz' : ∀ p ∈ s, z ≠ p.val) :
-    ‖logDeriv F z‖ ≤ 6*M + ∑ p ∈ s, order p / ‖z-p.val‖ := by
+    (s : Finset ι)
+    (hi : ∀ p ∈ s, ‖(loc p)‖ ≤ 5*T ∧ F (loc p) = 0 ∧
+      analyticOrderAt F (loc p) = (mult p : ℕ∞))
+    (hn : ∀ w : ℂ, ‖w‖ < 4*T → F w = 0 → ∃ p ∈ s, w = (loc p))
+    {z : ℂ} (hz : ‖z‖ ≤ 2*T) (hz' : ∀ p ∈ s, z ≠ (loc p)) :
+    ‖logDeriv F z‖ ≤ 6*M + ∑ p ∈ s, (mult p : ℝ) / ‖z-(loc p)‖ := by
   classical
   induction s using Finset.induction_on generalizing F with
   | empty =>
@@ -116,11 +118,11 @@ theorem disk_estimate {F : ℂ → ℂ} (hd : Differentiable ℂ F) (h0 : F 0 = 
     exact zero_free_bound hd h0 ht hm hb (fun w hw h => by simpa using hn w hw h) hz
   | @insert p s hps ih =>
     obtain ⟨hp,hf,ho⟩ := hi p (by simp)
-    have hp0 : p.val ≠ 0 := fun e => by simpa [e] using p.property.2.1
-    let m := analyticOrderNatAt riemannZeta p.val
+    have hp0 : (loc p) ≠ 0 := fun e => by rw [e, h0] at hf; exact one_ne_zero hf
+    let m := mult p
     obtain ⟨G,hg,hgp,hfg⟩ := divide_zero hd hp0 ho hf
-    have hfac : Differentiable ℂ (factor p.val m) := by unfold factor; fun_prop
-    have eq (w : ℂ) : F w = factor p.val m w * G w := congrFun hfg w
+    have hfac : Differentiable ℂ (factor (loc p) m) := by unfold factor; fun_prop
+    have eq (w : ℂ) : F w = factor (loc p) m w * G w := congrFun hfg w
     have hg0 : G 0 = 1 := by
       rw [eq] at h0
       simpa [factor, hp0] using h0
@@ -131,19 +133,19 @@ theorem disk_estimate {F : ℂ → ℂ} (hd : Differentiable ℂ F) (h0 : F 0 = 
       apply le_mul_of_one_le_left (norm_nonneg _)
       rw [factor, norm_mul, norm_inv, norm_pow, norm_neg, norm_pow,
         ← div_eq_inv_mul, one_le_div (by positivity)]
-      exact pow_le_pow_left₀ (norm_nonneg _) (by linarith [norm_le_norm_sub_add w p.val]) _
-    have hgi : ∀ q ∈ s, ‖q.val‖ ≤ 5*T ∧ G q.val = 0 ∧
-        analyticOrderAt G q.val = (analyticOrderNatAt riemannZeta q.val : ℕ∞) := by
+      exact pow_le_pow_left₀ (norm_nonneg _) (by linarith [norm_le_norm_sub_add w (loc p)]) _
+    have hgi : ∀ q ∈ s, ‖(loc q)‖ ≤ 5*T ∧ G (loc q) = 0 ∧
+        analyticOrderAt G (loc q) = (mult q : ℕ∞) := by
       intro q hq
-      have hne := factor_ne hp0 (show q.val ≠ p.val from
-        fun e => hps ((show q = p from Subtype.ext e) ▸ hq)) m
+      have hne := factor_ne hp0 (show (loc q) ≠ (loc p) from
+        fun e => hps ((show q = p from inj e) ▸ hq)) m
       obtain ⟨h1,h2,h3⟩ := hi q (by simp [hq])
       rw [eq] at h2
-      have h4 : analyticOrderAt F q.val = analyticOrderAt G q.val := by
-        rw [show F = factor p.val m * G from hfg, analyticOrderAt_mul (hfac.analyticAt _)
+      have h4 : analyticOrderAt F (loc q) = analyticOrderAt G (loc q) := by
+        rw [show F = factor (loc p) m * G from hfg, analyticOrderAt_mul (hfac.analyticAt _)
           (hg.analyticAt _), analyticOrderAt_eq_zero.mpr (Or.inr hne), zero_add]
       exact ⟨h1,(mul_eq_zero.mp h2).resolve_left hne,h4.symm.trans h3⟩
-    have hgn : ∀ w : ℂ, ‖w‖ < 4*T → G w = 0 → ∃ q ∈ s, w = q.val := by
+    have hgn : ∀ w : ℂ, ‖w‖ < 4*T → G w = 0 → ∃ q ∈ s, w = (loc q) := by
       intro w hw he
       obtain ⟨q, hq, rfl⟩ := hn w hw (by rw [eq, he, mul_zero])
       exact ⟨q, (Finset.mem_insert.mp hq).resolve_left (by rintro rfl; contradiction), rfl⟩
@@ -153,19 +155,31 @@ theorem disk_estimate {F : ℂ → ℂ} (hd : Differentiable ℂ F) (h0 : F 0 = 
       intro h
       obtain ⟨q,hq,he⟩ := hgn z (by linarith) h
       exact hz' q (by simp [hq]) he
-    have he : logDeriv F z = m * (z-p.val)⁻¹ + logDeriv G z := by
-      rw [show F = fun w => factor p.val m w * G w from hfg,
+    have he : logDeriv F z = m * (z-(loc p))⁻¹ + logDeriv G z := by
+      rw [show F = fun w => factor (loc p) m w * G w from hfg,
         logDeriv_fun_mul z (factor_ne hp0 hzp m) hgz (hfac z) (hg z)]
       unfold factor
-      have h := (hasDerivAt_id' z).sub_const p.val
+      have h := (hasDerivAt_id' z).sub_const (loc p)
       rw [logDeriv_const_mul _ _ (inv_ne_zero (pow_ne_zero _ (neg_ne_zero.mpr hp0))),
-        logDeriv_fun_pow h.differentiableAt, logDeriv_apply (fun w => w-p.val), h.deriv, one_div]
+        logDeriv_fun_pow h.differentiableAt, logDeriv_apply (fun w => w-(loc p)), h.deriv, one_div]
     rw [he, Finset.sum_insert hps]
     apply (norm_add_le _ _).trans
     rw [norm_mul, Complex.norm_natCast, norm_inv, ← div_eq_mul_inv]
     unfold m
-    change order p / _ + _ ≤ _
+    change (mult p : ℝ) / _ + _ ≤ _
     linarith
+
+theorem disk_estimate {F : ℂ → ℂ} (hd : Differentiable ℂ F) (h0 : F 0 = 1)
+    {T M : ℝ} (ht : 1 ≤ T) (hm : 0 < M)
+    (hb : ∀ z : ℂ, ‖z‖ = 12*T → ‖F z‖ ≤ Real.exp M)
+    (s : Finset ZeroTail.Zero)
+    (hi : ∀ p ∈ s, ‖p.val‖ ≤ 5*T ∧ F p.val = 0 ∧
+      analyticOrderAt F p.val = (analyticOrderNatAt riemannZeta p.val : ℕ∞))
+    (hn : ∀ w : ℂ, ‖w‖ < 4*T → F w = 0 → ∃ p ∈ s, w = p.val)
+    {z : ℂ} (hz : ‖z‖ ≤ 2*T) (hz' : ∀ p ∈ s, z ≠ p.val) :
+    ‖logDeriv F z‖ ≤ 6*M + ∑ p ∈ s, order p / ‖z-p.val‖ := by
+  exact disk_estimate_of_orders (fun p : ZeroTail.Zero => p.val) Subtype.val_injective
+    (fun p => analyticOrderNatAt riemannZeta p.val) hd h0 ht hm hb s hi hn hz hz'
 
 end
 end Curvy.Contour

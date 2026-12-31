@@ -11,7 +11,7 @@ open Complex Filter Topology Set ZeroTail JensenCount ZetaGrowth SpectralTransfo
 open scoped Real ContDiff
 noncomputable section
 
-theorem grid_gap (s : Finset ZeroTail.Zero) (B : ℝ) :
+theorem grid_gap_for {ι : Type*} (height : ι → ℝ) (s : Finset ι) (B : ℝ) :
     ∃ T ∈ Icc B (B+1), ∀ p ∈ s, 1 ≤ 3 * (s.card + 1 : ℝ) * |T - height p| := by
   classical
   let D := (s.card : ℝ) + 1
@@ -41,6 +41,10 @@ theorem grid_gap (s : Finset ZeroTail.Zero) (B : ℝ) :
   have hin : Function.Injective f := fun i j he => le_antisymm
     (le_of_not_gt fun h => hlt j i h he.symm) (le_of_not_gt fun h => hlt i j h he)
   simpa using Fintype.card_le_of_injective f hin
+
+theorem grid_gap (s : Finset ZeroTail.Zero) (B : ℝ) :
+    ∃ T ∈ Icc B (B+1), ∀ p ∈ s, 1 ≤ 3 * (s.card + 1 : ℝ) * |T - height p| := by
+  exact grid_gap_for height s B
 
 def gapRate := 3 * (64 * countConstant + 1)
 
