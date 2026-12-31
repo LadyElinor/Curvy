@@ -24,11 +24,11 @@ function experiment(kernelOnly=false){
  for(let t=0;t<nt;t++){v.fill(0);let phase=w*(t+1)*h,cs=Math.cos(phase),sn=Math.sin(phase);
  for(let a of active){let z=(rand()<.5?p:m)[s[a]],j=a*6;for(let i=0;i<6;i++)if(z&(1<<i))v[dest[j+i]]|=bit[j+i]}
  // Random consumption independent of sign and occupancy.
- for(let a of active){if(bath[a]>0&&rand()<bath[a])v[a]=Math.floor(rand()*64);if(source[a]>0&&rand()<.4*h*source[a]){let mask=0,prob=.5+sign*.15*cs;for(let i=0;i<6;i++)if(rand()<prob)mask|=1<<i;v[a]=mask}}
+ for(let a of active){if(bath[a]>0&&rand()<bath[a])v[a]=Math.floor(rand()*64);if(source[a]>0&&rand()<.4*h*source[a]){let mask=0,prob=.5+sign*.15*(g.drive ? g.drive(a,phase,false) : cs);for(let i=0;i<6;i++)if(rand()<prob)mask|=1<<i;v[a]=mask}}
  [s,v]=[v,s];if(t>=start)for(let i=0;i<groups.length;i++){let z=0;for(let a of groups[i])z+=pop[s[a]]-3;z*=2/((nt-start)*groups[i].length);out[i][0]+=z*cs;out[i][1]+=z*sn}}
  return out}
  function scalar(g,h,periods=6,warmup=4){let{N,active,source,sigma,dest,groups}=g,dt=h/2,nt=Math.ceil(periods*T/dt),start=Math.ceil(warmup*T/dt),u=new Float64Array(N),p=new Float64Array(N),v=new Float64Array(N),out=groups.map(()=>[0,0]);
- for(let t=0;t<nt;t++){let phase=w*(t+1)*dt,cs=Math.cos(phase),sn=Math.sin(phase);for(let a of active){let lap=0;for(let i=0;i<6;i++)lap+=u[dest[a*6+i]]-u[a];v[a]=(2*u[a]-(1-sigma[a]*dt/2)*p[a]+dt*dt*(c*c*(2/3)*lap/(h*h)-w*.006*sn*source[a]))/(1+sigma[a]*dt/2)}
+ for(let t=0;t<nt;t++){let phase=w*(t+1)*dt,cs=Math.cos(phase),sn=Math.sin(phase);for(let a of active){let lap=0;for(let i=0;i<6;i++)lap+=u[dest[a*6+i]]-u[a];v[a]=(2*u[a]-(1-sigma[a]*dt/2)*p[a]+dt*dt*(c*c*(2/3)*lap/(h*h)-w*.006*(g.drive && source[a] ? g.drive(a,phase,true) : sn)*source[a]))/(1+sigma[a]*dt/2)}
  [p,u,v]=[u,v,p];if(t>=start)for(let i=0;i<groups.length;i++){let z=0;for(let a of groups[i])z+=u[a];z*=2/((nt-start)*groups[i].length);out[i][0]+=z*cs;out[i][1]+=z*sn}}return out}
  function summary(pairs){let n=pairs.length,mu=pairs[0].map((_,i)=>[mean(pairs.map(a=>a[i][0])),mean(pairs.map(a=>a[i][1]))]),se=mu.map((z,i)=>Math.sqrt(pairs.reduce((s,a)=>s+mag([a[i][0]-z[0],a[i][1]-z[1]]),0)/(n*(n-1))));
  let power=mu.map((z,i)=>mag(z)-sq(se[i])),snr=Math.sqrt(mu.slice(0,11).reduce((s,z)=>s+mag(z),0)/se.slice(0,11).reduce((s,x)=>s+sq(x),0)),phase=Math.atan2(mu[12][1]*mu[11][0]-mu[12][0]*mu[11][1],mu[12][0]*mu[11][0]+mu[12][1]*mu[11][1]);
