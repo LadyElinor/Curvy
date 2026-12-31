@@ -36,6 +36,7 @@ public import Curvy.Cubic.ClassGroupReduction
 public import Curvy.Cubic.ClassGroupIntegralBasis
 public import Curvy.Cubic.ClassGroupSmallIdeals
 public import Curvy.Cubic.ClassNumber229
+public import Curvy.Cubic.ClassCharacter229
 public import Curvy.Cubic.Cohomology
 public import Curvy.Cubic.FixedLine
 public import Curvy.Cubic.Galois
