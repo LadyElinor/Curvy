@@ -40,6 +40,7 @@ public import Curvy.Cubic.ClassCharacter229
 public import Curvy.Cubic.Cohomology
 public import Curvy.Cubic.HeckeCompletion
 public import Curvy.Cubic.OrderTransfer
+public import Curvy.Cubic.ResidueBridge
 public import Curvy.Cubic.FixedLine
 public import Curvy.Cubic.Galois
 public import Curvy.Cubic.Inertia
