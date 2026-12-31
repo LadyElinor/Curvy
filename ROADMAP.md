@@ -261,8 +261,8 @@ reports for [the operators](scripts/audit_frobenius.lean) and
 ### Next checks
 
 1. **Pass to infinite height.** Prove zero-count and horizontal logarithmic-derivative estimates for the completed quartic pair. Choose clear heights tending to infinity, control the tails for a stated test class and pass the finite identity to the limit. A clear contour alone gives no bound on the integrals.
-2. **Continue the cubic product.** Identify the standard representation's product as a cubic-field zeta quotient, with the factor at 229 checked on both sides. Determine the archimedean factor and conductor, then prove the continuation and multiplicity statements needed for the rank-two complex.
-3. **Compare decompositions.** For a finite Galois example, decompose the regular representation into irreducibles. Check local factorization including inertia, then compare multiplicities after continuation. Keep the scalar zero count and the open positivity estimate separate.
+2. **Continue the cubic product (written checkpoint).** The [ideal-class bridge](docs/cubic-class-field.md) identifies the corrected Euler product with the zeta quotient and a nontrivial unramified Hecke character of $\mathbb Q(\sqrt{229})$, whose class group has order three. Classical Hecke continuation gives the entire symmetric completion $229^{s/2}\Gamma_{\mathbb R}(s)^2A(s)$. A written graph/graded-trace argument gives a genuine completed nonzero finite trace, not a located zero. Formalize the arithmetic and analytic dependencies (or expose them as explicit hypotheses), generalize the exterior-pair interface and instantiate it. The 669-prime independent norm-equation control is executable but is not a Lean proof.
+3. **Compare decompositions (written checkpoint).** The $S_3$ regular representation gives the [four local denominator identities and global order comparisons](docs/cubic-class-field.md#3-continuation-completion-and-multiplicities), including inertia at 229. Formalize the finite decomposition, then the analytic-order transfer. Keep the scalar zero count, global cohomology comparison and open positivity estimate separate.
 
 ## What would count as a new inequality?
 
