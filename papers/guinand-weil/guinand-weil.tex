@@ -1,0 +1,598 @@
+% Build with pdfLaTeX twice, or latexmk -pdf guinand-weil.tex.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.12in,top=1.08in,bottom=1.06in,headheight=15pt]{geometry}
+\usepackage{microtype,booktabs,array,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{154D63}
+\usepackage[colorlinks,allcolors=ink,pdftitle={Finite windows and graded traces for the Guinand-Weil explicit formula in Lean 4}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\scshape Guinand--Weil in Lean 4}
+\fancyhead[R]{\footnotesize\scshape Finite windows and graded traces}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}\newcommand{\N}{\mathbb N}
+\newcommand{\zeros}{\mathcal Z}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\code}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\re}{\operatorname{Re}}\newcommand{\im}{\operatorname{Im}}
+\newcommand{\repo}[2]{\href{https://github.com/#1}{#2}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\scshape\color{ink} Curvy \enspace / \enspace Formalized mathematics \enspace / \enspace Research manuscript}\par
+\vspace{12pt}
+{\LARGE\bfseries Finite windows and graded traces for the\\[4pt]
+Guinand--Weil explicit formula in Lean 4\par}
+\vspace{10pt}
+{\small Review draft \enspace $\cdot$ \enspace 31 December 2026}
+\end{center}
+
+\begin{abstract}
+A time test supported near $\log 4$ detects a second traversal of the prime
+$2$. A test near $\log 6$ detects no prime power. What can a finite sum over
+zeta zeros certify about the difference? We give a Lean~4 proof of four
+support tests with an explicit error at every height $R\geq 1$. The bound
+is an explicit multiple of $(G+3\log(3R)+3)/R^2$ controlled by a
+weighted third derivative of the test. The proof combines a formalization of the classical
+Guinand--Weil formula with a two-sided Jensen count. We also describe a
+comparison in which finite residue matrices give the prime terms and
+graded multiplication on a quotient of entire functions gives the zero
+terms. The comparison permits independent refinement of the residue
+depths. The defining symbol of the quotient is identified with regularized
+completed zeta, which specifies exactly where global analytic information
+enters the construction.
+\end{abstract}
+
+\section{The comparison problem}
+
+Give the circle attached to a prime $p$ length $\log p$. Its $k$th return
+occurs at $k\log p$. The length entering the explicit formula is still
+$\log p$. The distinction matters even for the first repeated return.
+A formula weighted by the full length would assign the wrong coefficient
+to $4$. A formula indexed indiscriminately by integers could also charge
+$6$. We use these two cases to connect the arithmetic normalization, the
+analytic tail estimate and the meaning of a geometric trace.
+
+Our starting point is the classical formula of Guinand and Weil
+\cite{guinand,weil}. There is already a broader Lean formalization of
+the analytic identity in Zeta23 \cite{af,zeta23}. Our aim is to examine
+what can be proved from one concrete implementation of the comparison,
+including its finite cutoffs. In particular, we separate the choice of
+heights needed to prove the infinite identity from the height a reader
+may use to truncate it.
+
+\subsection{Notation and statement}
+Throughout, $g\in C_c^\infty(\R,\R)$. We assume evenness through
+Section~\ref{sec:windows}. We write $g$ also for its complex lift. Set
+\begin{equation}\label{eq:trans}
+ h(w)=\int_{\R} e^{\ii wt}g(t)\dd t,\qquad
+ H(s)=h\left(\frac{s-1/2}{\ii}\right)
+     =\int_{\R}e^{(s-1/2)t}g(t)\dd t .
+\end{equation}
+Let $\zeros$ consist of the distinct $\rho\in\C$ with $\zeta(\rho)=0$
+and $0<\re\rho<1$. Write $m_\rho=\ord_\rho\zeta$ and
+$y_\rho=|\im\rho|$. Use the following three terms, with $\psi=\Gamma'/\Gamma$
+and $\Lambda$ the von Mangoldt function,
+\begin{align}
+ P(g)&=-2\sum_{n\geq 2}\frac{\Lambda(n)}{\sqrt n}\,g(\log n),\label{eq:prime}\\
+ A(g)&=\frac{1}{2\pi}\int_{\R}h(u)
+ \left(\re\psi\left(\tfrac14+\tfrac{\ii u}{2}\right)-\log\pi\right)\dd u,
+ \label{eq:arch}\\
+ B(g)&=H(0)+H(1)=2h(\ii/2).\label{eq:pole}
+\end{align}
+Evenness is used in the last equality. The factor $2$ in
+\eqref{eq:prime} accounts for both orientations of a return.
+
+\begin{theorem}[Guinand--Weil]\label{thm:gw}
+The prime family is summable, the integrand in \eqref{eq:arch} is
+integrable, and the zero family is absolutely summable with
+\begin{equation}\label{eq:gw}
+ Z(g):=\sum_{\rho\in\zeros}m_\rho H(\rho)=P(g)+A(g)+B(g).
+\end{equation}
+\end{theorem}
+
+The principal Lean declaration is \code{Curvy.Contour.guinand_weil}.
+It concludes with \code{HasSum}, convergence over the directed set of
+finite subsets. Absolute summability is available separately in
+\code{JensenCount.zero_sum_unconditional}. The natural-number family in
+Lean includes $0$ and $1$ with zero contribution. The zero index retains
+both signs of the height and the full complex argument in \eqref{eq:trans}.
+There is no assumption on the real parts beyond membership in the open
+strip.
+
+\subsection{Relation to earlier work}\label{sec:prior}
+Carneiro, Chandee and Milinovich \cite[Lemma~5 and its proof]{ccm}
+write the prime samples at $\pm\log n/(2\pi)$ in the Fourier transform
+of $h$ with kernel $e^{-2\pi\ii xu}$. They explicitly describe how to
+remove the critical-line hypothesis from that formulation. In our
+convention inversion on the central line reads
+$\int_\R h(u)e^{-\ii ut}\dd u=2\pi g(t)$.
+This accounts for the change in sampling scale and the disappearance
+of $1/(2\pi)$ from the prime sum.
+
+Two Lean comparisons are particularly close. In the code accompanying
+Alp\"oge and Furman \cite{af}, Zeta23 proves
+\code{EF_lit_zetaZeroConfig} for complex $C_c^2$ tests
+\cite{zeta23}. It states summability and an equality of sums for the
+concrete zero configuration. The RvMBridge development
+\cite{rvm} calls that result to give
+\code{limit_explicit_formula} for smooth compactly supported complex
+tests, with a multiplicity function on all of $\C$. Thus both a formal
+explicit formula and a formulation using \code{HasSum} have precedents.
+Curvy builds its contour argument on Mathlib \cite{mathlib} without
+importing either project. Its scalar theorem has narrower hypotheses.
+
+The trace interpretation also has substantial antecedents. Connes
+\cite{connes} treats an adelic trace formula. Meyer \cite{meyer}
+realizes a spectral interpretation on a nuclear Fr\'echet space.
+The trace used here is a sum of traces of finite diagonal matrices.
+Our comparison allows the residue depth to change separately at every
+return while the spectral and arithmetic sums grow. The finite-window
+theorem gives the actual error term for the corresponding zero cutoff. We make no priority claim for the formula, the contour
+method or the general idea of a spectral interpretation.
+
+\section{The analytic proof}\label{sec:analytic}
+
+We give the proof in the order in which the estimates are needed.
+Let $M(s)=\Gamma_{\R}(s)\zeta(s)$ with
+$\Gamma_{\R}(s)=\pi^{-s/2}\Gamma(s/2)$, and write $U$ for the entire
+regularization of $s(s-1)M(s)$. In Lean,
+\[
+ U(s)=1+s(s-1)\,\text{\code{completedRiemannZeta}}_{0}(s).
+\]
+Here the subscript denotes Mathlib's pole-subtracted completion.
+In particular $U(0)=1$. Away from the two poles and the zeros we have
+\begin{equation}\label{eq:split}
+ \frac{M'}M(s)=\frac{U'}U(s)-\frac1s-\frac1{s-1}.
+\end{equation}
+The distinction between $M$ and $U$ controls the signs of the pole terms.
+
+\subsection{Counting before contour integration}
+Put
+\begin{equation}\label{eq:constants}
+ G=40\left(2+\sum_{n\geq1}n^{-2}\right)+2,\qquad
+ C_j(g)=\int_{\R} e^{|t|}\,|g^{(j)}(t)|\dd t .
+\end{equation}
+The series in \code{ZetaGrowth.seriesBound} starts at zero with the Lean
+convention $1/0=0$. The derivative in $C_j$ is taken after lifting $g$
+to $\C$.
+
+\begin{lemma}\label{lem:count}
+For $T\geq1$, the two-sided count with multiplicity satisfies
+\begin{equation}\label{eq:count}
+ N(T):=\sum_{y_\rho\leq T}m_\rho
+ \leq\frac{G+3\log(3T)}{\log 2}\,T .
+\end{equation}
+For $|x-1/2|\leq1$ and integer $j\geq0$,
+$|y|^j |H(x+\ii y)|\leq C_j(g)$.
+\end{lemma}
+
+\begin{proof}
+The growth estimate \code{ZetaGrowth.outer_bound} bounds $|U(s)|$
+on $|s|\leq4T$ by $\exp((G+3\log(3T))T)$. The zeros counted in
+\eqref{eq:count} lie in $|s|\leq 2T$. Their orders agree with those of
+$U$ by nonvanishing of the other factors in the open strip.
+In Jensen's formula at radius $4T$ each such order contributes at
+least $\log 2$ per unit of multiplicity. The central term is zero
+because $U(0)=1$. The divisor comparison and Jensen estimate are
+\code{JensenCount.count_le_divisor} and \code{JensenCount.log_count}.
+
+For the second inequality, integration by parts in the angular transform
+moves derivatives onto the test. On $|\im w|\leq1$ the exponential
+has modulus at most $e^{|t|}$. This gives $|w|^j|h(w)|\leq C_j(g)$.
+Substitute $w=(x+\ii y-1/2)/\ii$ and use $|y|\leq |w|$.
+\end{proof}
+
+\begin{proposition}[Uniform truncation]\label{prop:tail}
+Let $Z_R(g)=\sum_{y_\rho\leq R}m_\rho H(\rho)$. Define
+\begin{equation}\label{eq:tail}
+ D(R)=\frac{G+3\log(3R)+3}{\log 2},\qquad
+ E_g(R)=\frac{8D(R)C_3(g)}{R^2}.
+\end{equation}
+The zero family is absolutely summable, and
+$|Z(g)-Z_R(g)|\leq E_g(R)$ for every real $R\geq1$.
+\end{proposition}
+
+\begin{proof}
+For $T\geq R$, bound $\log(T/R)$ by $T/R-1$ in
+\eqref{eq:count}. This gives $N(T)\leq aT^2$ with $a=D(R)/R$.
+For any finite subset of $Y<y_\rho\leq 2Y$, $Y\geq R$, the sum of the
+norms of its terms is bounded by
+\[
+ C_3(g)Y^{-3}N(2Y)\leq 4aC_3(g)/Y .
+\]
+Successive doublings of $Y$ starting at $R$ give a bound of
+$8aC_3(g)/R$ for every finite subset of the tail. The initial part is
+finite. The argument applies to arbitrary finite subsets, giving absolute
+summability and the claimed bound on passage to the limit.
+The formal proof first obtains summability using a fixed quadratic
+majorant, then uses the $R$-dependent majorant for the sharper estimate.
+\end{proof}
+
+\subsection{The vertical lines}
+Consider $F(s)=H(s)M'(s)/M(s)$ on the two lines $a=-1/2$ and $b=3/2$.
+Write $V_x(F)=\int_\R F(x+\ii u)\dd u$.
+The transform $H$ is entire. On a vertical line it is the angular Fourier
+transform of $t\mapsto e^{(x-1/2)t}g(t)$, a Schwartz function. Inversion gives
+\begin{equation}\label{eq:inv}
+ \int_\R e^{-\ii ut}H(x+\ii u)\dd u=2\pi e^{(x-1/2)t}g(t).
+\end{equation}
+For $x>1$ the series for $-\zeta'/\zeta$ is indexed by pairs $(p,k)$,
+$p$ prime and $k\geq1$. Define
+\begin{equation}\label{eq:packet}
+ q_{p,k}(g)=-\frac{\log p}{\sqrt{p^k}}\,
+          \bigl(g(k\log p)+g(-k\log p)\bigr).
+\end{equation}
+At $t=k\log p$, multiplication of \eqref{eq:inv} by
+$(\log p)e^{-xt}$ gives $-\pi q_{p,k}(g)$ by evenness.
+The formal interchange of sum and integral uses absolute convergence
+on this line and the integrable Schwartz majorant in $u$.
+Consequently $V_b(H\zeta'/\zeta)=\pi P(g)$, with prime powers reindexed
+by integers. In particular $\Lambda(p^k)=\log p$ is the primitive length.
+
+For the gamma term write $J=H\Gamma_{\R}'/\Gamma_{\R}$.
+The shift $V_b(J)=V_{1/2}(J)$ is proved by a separate rectangle in the
+right half-plane. On the central line conjugation of the gamma logarithmic
+derivative and evenness of $h$ give
+\[
+ J(\tfrac12+\ii u)+J(\tfrac12-\ii u)
+   =h(u)\bigl(\re\psi(\tfrac14+\ii u/2)-\log\pi\bigr).
+\]
+Thus $V_b(J)=\pi A(g)$. The integrability proof uses the linear bound
+on the density and the Schwartz transform. Finally the functional equation
+gives $F(a+\ii u)=-F(b-\ii u)$. With the counterclockwise orientation,
+\begin{equation}\label{eq:vertical}
+ \ii V_b(F)-\ii V_a(F)=2\pi\ii\bigl(P(g)+A(g)\bigr).
+\end{equation}
+
+\subsection{Residues and the choice of horizontal edges}
+Write $\mathcal R_T=[a,b]+\ii[-T,T]$ and call $T>0$ clear if
+$y_\rho\ne T$ for every $\rho\in\zeros$. For clear $T$ the finite identity is
+\begin{equation}\label{eq:rect}
+ \int_{\partial\mathcal R_T} F(s)\dd s=2\pi\ii\bigl(Z_T(g)-B(g)\bigr).
+\end{equation}
+Indeed, the zeros of $U$ lie in the open strip by reflection and
+nonvanishing on $\re s\geq1$. Local factorization gives the principal
+coefficient $m_\rho H(\rho)$ even at a multiple zero. The last two terms
+of \eqref{eq:split} contribute $-H(0)$ and $-H(1)$. In Lean the boundary
+is a signed sum of four interval integrals. The kernel $1/(s-p)$ is
+integrated on these edges for interior $p$, then the principal parts
+are removed successively. Cauchy--Goursat applies to the remainder.
+
+Avoiding zeros on the edges alone supplies no quantitative estimate.
+The proof uses two auxiliary bounds, with positive constants $c_1,c_2$
+specified by \code{diskRate} and \code{gapRate} in \code{Curvy.Contour}.
+First, for $T\geq2$, $|s|\leq2T$ and $s$ distinct from the listed zeros,
+\begin{equation}\label{eq:disk}
+ \left|\frac{U'}{U}(s)\right|
+ \leq 6c_1T^2+\sum_{y_\rho\leq4T}\frac{m_\rho}{|s-\rho|}.
+\end{equation}
+The disk argument removes the factors $(1-s/\rho)^{m_\rho}$ for
+$y_\rho\leq4T$. On $|s|=12T$ their moduli are at least one since
+$|\rho|\leq5T$. The resulting entire function has value one at the origin
+and is zero-free on $|s|<4T$. The maximum principle bounds it inside
+the outer circle. A primitive of its logarithmic derivative, followed
+by a Borel--Carath\'eodory estimate and a derivative bound, controls the
+regular part on $|s|\leq2T$. Restoring the factors gives \eqref{eq:disk}.
+
+Second, in every interval $[L,L+1]$, $L\geq2$, a finite grid supplies
+a $T$ satisfying
+\begin{equation}\label{eq:gap}
+ 1\leq c_2 T^2\,|T-y_\rho|\qquad(y_\rho\leq4T).
+\end{equation}
+The grid has more points than the number of nearby absolute heights,
+using the quadratic consequence of \eqref{eq:count}. Each height can
+exclude at most one grid point at the chosen separation. On either
+horizontal edge \eqref{eq:gap} bounds each reciprocal distance by
+$c_2T^2$. Applying the quadratic count again to \eqref{eq:disk} and
+using \eqref{eq:split} gives $|M'/M|\leq c_3 T^4$ there, with
+$c_3=$ \code{edgeRate}.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:gw}]
+Take the heights furnished by \eqref{eq:gap} with $L=n+2$.
+The fifth-order bound of Lemma~\ref{lem:count} makes the two horizontal
+integrals tend to zero. The vertical integrals converge by integrability,
+and Proposition~\ref{prop:tail} identifies the limit of the truncated zero
+sums. Equating \eqref{eq:vertical} and the limit of \eqref{eq:rect}
+proves \eqref{eq:gw}. In Lean, \code{comparison_of_rectangles} is
+conditional on rectangle data. The theorem \code{explicit_formula}
+supplies these data from \code{finite_formula} and \code{good_rectangles}.
+Reindexing the returns and evaluating the pole pair gives
+\code{guinand_weil}.
+\end{proof}
+
+\section{What a finite zero sum detects}\label{sec:windows}
+
+Let $P_N$ denote \eqref{eq:prime} restricted to $2\leq n\leq N$.
+If $g(t)\ne0$ implies $t\leq b_0$ and
+$N\geq\lfloor e^{b_0}\rfloor$, then $P_N(g)=P(g)$. In particular,
+\begin{equation}\label{eq:finite}
+ \bigl|P_N(g)+A(g)+B(g)-Z_R(g)\bigr|\leq E_g(R)
+ \qquad(R\geq1).
+\end{equation}
+This is \code{Contour.finite_error}. One can instead impose a local
+support condition and eliminate $N$ altogether.
+
+\begin{theorem}[Four finite windows]\label{thm:windows}
+Set $S=\{t>0:g(t)\ne0\}$ and $W_R(g)=Z_R(g)-A(g)-B(g)$.
+For any row of Table~\ref{tab:windows} whose condition holds,
+\[
+ Z(g)-A(g)-B(g)=c(g),\qquad |W_R(g)-c(g)|\leq E_g(R)
+ \quad\text{for all }R\geq1.
+\]
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{The corrected sum in four open windows. The middle column lists
+possible integer samples, before applying the von Mangoldt weight.}
+\label{tab:windows}
+\smallskip
+\begin{tabular}{@{}lll@{}}
+\toprule
+Condition & Possible $n\geq2$ & Center $c(g)$\\
+\midrule
+$S\subset(-\infty,\log 2)$ & none & $0$\\
+$S\subset(0,\log 3)$ & $2$ & $-\sqrt{2}\log 2\, g(\log 2)$\\
+$S\subset(\log 3,\log 5)$ & $4$ & $-\log 2\,g(\log 4)$\\
+$S\subset(\log 5,\log 7)$ & $6$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+By Theorem~\ref{thm:gw} the infinite corrected sum is $P(g)$.
+The support condition concerns the nonzero set, so values at excluded
+endpoints vanish. At $4$ the weight is $-2\log 2/\sqrt4$.
+At $6$ it vanishes because $6$ is not a prime power. The four exact
+evaluations are packaged in \code{spectral_windows}. For each row,
+subtracting the same two corrections from both sums gives
+\[
+ |W_R(g)-c(g)|=|Z(g)-Z_R(g)|.
+\]
+The general cancellation is \code{window_transfer}, and its application
+to all rows is \code{finite_windows}. Proposition~\ref{prop:tail} applies
+even when $R$ equals a zero height, since the cutoff includes equality.
+\end{proof}
+
+Only the zero sum has been truncated in this theorem. A numerical
+certificate would also require a complete list of zeros through $R$ with
+multiplicities, validated transform values, and bounds on the errors in
+the real-place integral and pole evaluations. These inputs require separate verification. In the last row a vanishing center is a
+statement about the corrected sum. The raw zero sum still includes both
+corrections.
+
+\section{A comparison of two kinds of finite trace}\label{sec:trace}
+
+We now allow any real $g\in C_c^\infty(\R)$, dropping evenness.
+Keep $A(g)$ as in \eqref{eq:arch} and use $B(g)=H(0)+H(1)$ throughout
+this section. Formula \eqref{eq:packet} already treats the two time
+orientations separately.
+
+\subsection{The finite places}
+At depth $d\geq0$ put $X_{p,d}=\Z/p^d\Z$. Define real matrices by
+\[
+ L_{p,d}(i,j)=\mathbf{1}_{pi=j},\qquad
+ T_{p,d}=\sqrt{\frac{|X_{p,d}|}{|X_{p,d+1}|}}\,L_{p,d}.
+\]
+For $k\geq1$ the diagonal of $L_{p,d}^k$ counts solutions of
+$p^k i=i$. Iterating this equation until the exponent reaches $d$
+forces $i=0$. Thus
+\begin{equation}\label{eq:transfer}
+ \tr(T_{p,d}^k)=1/\sqrt{p^k}.
+\end{equation}
+This includes the one-element ring at depth zero.
+For any depth assignment $d=D(p,k)$ let $Q^D_{p,k}$ be
+\[
+ -\log p\left(\tr(T_{p,d}^k)g(k\log p)
+       +\tr((T_{p,d}^k)^{\mathsf T})g(-k\log p)\right).
+\]
+The equality $Q^D_{p,k}=q_{p,k}(g)$ holds term by term since transposition
+preserves trace. The negative sign and the primitive length are part of
+the definition of the oriented contribution. The matrix power supplies
+the square-root weight. Depth invariance here concerns the trace.
+
+\subsection{The zero blocks}
+Let $\mathcal E$ be the algebra of entire functions. The construction in
+\code{ThetaSpace} starts with
+\[
+ K(x)=2\sum_{n\geq1}e^{-\pi n^2x},\qquad
+ f(x)=
+ \begin{cases}
+ K(x)&x>1,\\
+ x^{-1/2}K(1/x)&0<x<1,\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+Using the Mellin transform $\mathcal M f(z)=\int_0^\infty x^{z-1}f(x)\dd x$,
+form the symbol and quotient
+\begin{equation}\label{eq:theta}
+ \Phi(s)=1+\tfrac12 s(s-1)\mathcal M f(s/2),\qquad
+ \mathcal A=\mathcal E/(\Phi).
+\end{equation}
+The equality \code{Geometry.symbol_eq} identifies $\Phi$ with $U$ by
+identifying $f$ with the modified kernel of Mathlib's functional-equation
+pair. This is the step that connects the quotient to the completed
+zeta function.
+
+Write $\delta_z$ for the class of $s\mapsto s-z$ in $\mathcal A$.
+The index set $\mathcal P$ consists of $z$ for which $\delta_z$ is a
+nonunit. For an integer $j\geq0$ the $j$th layer is active when
+$\delta_z^{j+1}$ does not divide $\delta_z^j$.
+The formal layer criterion is
+\[
+ j\ \text{active at }z\quad\Longleftrightarrow\quad
+ j<\ord_z\Phi .
+\]
+On this layer the class $[F]$ of an entire function acts by the scalar
+$F(z)$, in the precise sense that
+$\delta_z^{j+1}$ divides $\delta_z^j([F]-F(z))$.
+The graded matrix for $[F]$ is diagonal with one copy of $F(z)$ per active
+layer. By \code{point_iff} and \code{depth_eq}, $\mathcal P$ identifies
+with $\zeros$, and at each of its points $\ord_z\Phi=m_z$.
+Taking $F=H$ therefore gives
+\begin{equation}\label{eq:block}
+ b_z(g):=\tr\bigl(\operatorname{gr}_z[H]\bigr)=m_zH(z).
+\end{equation}
+
+\begin{theorem}[Joint trace limit]\label{thm:joint}
+For any depth assignment $D$, the family of blocks has sum
+\begin{equation}\label{eq:trace}
+ \sum_{z\in\mathcal P} b_z(g)
+ =\sum_{p,k} Q^D_{p,k}+A(g)+B(g).
+\end{equation}
+Let $S_i$ and $J_i$ be finite sets of points and return pairs, respectively,
+each tending to the top filter on finite subsets ordered by inclusion.
+Then for arbitrary assignments $D_i$,
+\begin{equation}\label{eq:joint}
+ \sum_{z\in S_i}b_z(g)-\sum_{(p,k)\in J_i}Q^{D_i}_{p,k}
+ \longrightarrow A(g)+B(g).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The block sum transports along the equivalence $\mathcal P\simeq\zeros$
+by \eqref{eq:block}. Put $g_e(t)=(g(t)+g(-t))/2$.
+Reflection $z\mapsto1-z$ permutes the blocks, and the block for $g_e$
+is the mean of the two reflected blocks for $g$. Reindexing an absolutely
+summable family preserves its sum. The prime pair, real place and pole
+pair are invariant under this symmetrization. Apply Theorem~\ref{thm:gw}
+to $g_e$ and use \eqref{eq:transfer}. In the local formula the real
+place is written using the logarithmic derivative of the Gaussian
+Mellin ratio and the boundary as two exponential moments.
+The identities \code{phaseTerm_eq} and \code{boundary_eq} give $A$ and $B$.
+Finally, replace the depths in each finite sum by zero using the
+termwise equality, and take the difference of the two convergent nets.
+\end{proof}
+
+For even tests, \code{Geometry.trace_windows} recovers the same exact
+centers as Table~\ref{tab:windows} from the block sum.
+The comparison has two limitations. The quotient in \eqref{eq:theta}
+already uses a global heat kernel whose Mellin symbol is $U$.
+Equation~\eqref{eq:joint} does not construct that symbol from the
+residue matrices. Also, the sum of finite graded traces does not by
+itself furnish a trace-class operator on a Hilbert space. No positivity
+or zero-location conclusion is drawn.
+
+\section{Verification and reproducibility}\label{sec:verify}
+
+The companion source is in the Curvy repository \cite{curvy}. The
+baseline for the analytic and geometric proofs is commit
+\code{f611027ce791263c920f18dd6f40a99657607f14}. The manuscript adds
+\code{Curvy/GuinandWeilWindows.lean} and a declaration report.
+The project uses Lean~4.36.0 and Mathlib revision
+\code{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}.
+Table~\ref{tab:map} lists entry points. The companion README gives the
+expanded correspondence, including definitions and proof steps.
+
+\begin{table}[ht]
+\centering
+\caption{Principal declarations relative to \code{Curvy}.}
+\label{tab:map}
+\smallskip
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Lean declaration\\
+\midrule
+Theorem~\ref{thm:gw} & \code{Contour.guinand_weil}\\
+Lemma~\ref{lem:count} & \code{JensenCount.log_count}, \code{Contour.test_decay}\\
+Proposition~\ref{prop:tail} & \code{JensenCount.log_tail}\\
+Vertical and finite identities & \code{Contour.vertical_value}, \code{Contour.finite_formula}\\
+Horizontal control & \code{Contour.good_rectangles}\\
+Integer cutoff \eqref{eq:finite} & \code{Contour.finite_error}\\
+Theorem~\ref{thm:windows} & \code{Contour.spectral_windows}, \code{Contour.finite_windows}\\
+Residue and block traces & \code{Geometry.transfer_trace}, \code{Geometry.block_eq}\\
+Theorem~\ref{thm:joint} & \code{Geometry.trace_formula}, \code{Geometry.joint_limit}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\newpage
+Run the following checks from the manuscript checkout with its pinned dependencies.
+\begin{quote}\small
+\begin{verbatim}
+lake build Curvy.GuinandWeilWindows Curvy.GeometryTrace
+lake env lean -DwarningAsError=true scripts/audit_guinand_weil.lean
+python3 scripts/verify.py --replay
+\end{verbatim}
+\end{quote}
+The declaration report prints the theorem types and selected axiom
+dependencies. The project audit rejects dependencies outside
+\code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+Replay checks project modules against their imports. The statements in Sections~1--4 summarize Lean declarations and their proofs. The prose is outside the kernel.
+
+A separate finite control compares least-common-multiple jumps with a
+prime-power enumeration through $1024$. It tests deliberate changes to
+repeated and composite samples and checks unscaled matrix traces at
+depths zero through four for $p=2,3,5,7$ and $1\leq k\leq9$.
+These checks exercise indexing and normalization. They neither evaluate
+zeta zeros nor enter any of the proofs.
+
+\paragraph{Preparation.}
+An AI assistant prepared the draft, compared sources, and contributed
+the finite-window formalization and checks. The companion repository
+records the verification procedure. Authorship and submission are
+reserved for the project maintainers.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{af}
+L.~Alp\"oge and R.~Furman,
+\emph{More than two thirds of the zeta zeros are simple and on the
+critical line}, preprint, 2026. \arxiv{2608.13637}.
+
+\bibitem{ccm}
+E.~Carneiro, V.~Chandee and M.~B.~Milinovich,
+\emph{Bounding $S(t)$ and $S_1(t)$ on the Riemann hypothesis},
+2013. \href{https://arxiv.org/abs/1309.1526v1}{arXiv:1309.1526v1}.
+
+\bibitem{connes}
+A.~Connes, \emph{Trace formula in noncommutative geometry and the zeros
+of the Riemann zeta function}, 1998. \arxiv{math/9811068}.
+
+\bibitem{curvy}
+\repo{LadyElinor/Curvy}{Curvy}, Lean source and companion manuscript,
+\code{papers/guinand-weil/}. Source revisions and commands in the
+accompanying README.
+
+\bibitem{guinand}
+A.~P.~Guinand, A summation formula in the theory of prime numbers,
+\emph{Proc. London Math. Soc.} (2) \textbf{50} (1948), 107--119.
+\href{https://doi.org/10.1112/plms/s2-50.2.107}{doi:10.1112/plms/s2-50.2.107}.
+
+\bibitem{mathlib}
+The Mathlib Community, \repo{leanprover-community/mathlib4}{Mathlib 4},
+Lean mathematical library. Revision specified in Section~\ref{sec:verify}.
+
+\bibitem{meyer}
+R.~Meyer, \emph{A spectral interpretation for the zeros of the Riemann
+zeta function}, 2004. \arxiv{math/0412277}.
+
+\bibitem{rvm}
+\repo{DrMurphyIsIn/riemann-hypothesis-lean/blob/ac833abd340656407ddb4b3eaf3efb6087c2acfe/telperion/examples/rvm_bridge/lean/E6Bridge4.lean}{RvMBridge},
+\code{E6Bridge4.lean}, revision \code{ac833abd3406},
+theorem \code{RvMBridge4.limit_explicit_formula}.
+
+\bibitem{weil}
+A.~Weil, Sur les formules explicites de la th\'eorie des nombres premiers,
+\emph{Communications du S\'eminaire Math\'ematique de l'Universit\'e de Lund},
+tome suppl\'ementaire d\'edi\'e \`a Marcel Riesz (1952), 252--265.
+
+\bibitem{zeta23}
+\repo{anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b/zeta23/Zeta23}{Zeta23},
+\code{ExplicitFormula.lean} and \code{WeilEF/Main.lean},
+revision \code{6bb031d7ecd6}, theorem
+\code{Zeta23.WeilEF.EF_lit_zetaZeroConfig}.
+\end{thebibliography}
+\end{document}

@@ -10,7 +10,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 CONTROLS = (
     "adelic_shells", "arithmetic_geometry", "cohomology", "companions", "compatibility",
-    "class_character", "cubic_twist", "finite_field_curve", "four_faces", "frobenius", "gluing",
+    "class_character", "cubic_twist", "finite_field_curve", "four_faces", "frobenius", "gluing", "guinand_weil",
     "hecke_completion", "height_trace", "independent_towers", "jet", "joint_determinant", "layers", "lifts", "local_limit", "local_x", "moebius",
     "order_transfer", "prime_gas", "prime_orders", "prime_window", "probability_gluing", "regular", "resolution", "residue_bridge",
     "return_classes", "specialization", "spectral_triple", "spectral_receipts",

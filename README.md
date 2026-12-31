@@ -132,6 +132,11 @@ convergence. [JensenCount](Curvy/JensenCount.lean) proves a two-sided
 $O(T\log T)$ upper bound with multiplicities. For smooth compact tests
 the zero sum converges absolutely with truncation error $O_g(\log R/R^2)$.
 
+The manuscript [Finite windows and graded traces for the Guinand–Weil explicit formula in Lean 4](papers/guinand-weil/)
+includes the proof, a comparison with prior formalizations and a declaration guide.
+[GuinandWeilWindows](Curvy/GuinandWeilWindows.lean) bounds the corrected finite zero sum
+in four support windows for every real height $R\ge 1$.
+
 [GuinandWeil](Curvy/GuinandWeil.lean) proves the classical explicit formula
 for real even smooth compactly supported tests. The [contour proof](docs/contour-comparison.md)
 identifies the multiplicity-weighted zero sum with the prime, real-place and

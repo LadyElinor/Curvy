@@ -91,6 +91,7 @@ public import Curvy.GammaVertical
 public import Curvy.GaussianPhase
 public import Curvy.GeometryTrace
 public import Curvy.GuinandWeil
+public import Curvy.GuinandWeilWindows
 public import Curvy.HeightBoundary
 public import Curvy.IndependentKummerAlgebra
 public import Curvy.IndependentPhaseCounts
