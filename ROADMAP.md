@@ -270,6 +270,9 @@ reports for [the operators](scripts/audit_frobenius.lean) and
 
 6. **Completed cubic exterior complex (conditional Lean checkpoint).** [HeckeCompletion](Curvy/Cubic/HeckeCompletion.lean) uses the actual rank-two plus ramified-line factors, proves self-dual Euler polynomials and exact level independence, and defines the entire-pair complex directly by the two exterior products. Given explicit entire continuation, right agreement and reflection, the graph, kernel, image, graded finite trace, full four-sided packet contour and vanishing on boundaries are proved with conductor 229 and two real gamma factors. Conversely a normalized entire pair would supply the analytic bridge, not its existence. The [independent-spectrum obstruction](docs/cubic-hecke-completion.md#independent-global-spectrum-an-obstruction-and-a-testable-target) proves finite arithmetic denominator products have no zeros in the positive half-plane. Continue the arithmetic reciprocity and analytic-order transfers, quantitative infinite-height bounds, then a genuinely independent global comparison construction; do not infer RH/GRH or positivity.
 
+7. **Shared multiplicity comparison (conditional Lean checkpoint).** [OrderTransfer](Curvy/Cubic/OrderTransfer.lean) eliminates the exterior factor before continuation. Given four nonzero entire symbols and the two exterior identities, it proves the shared-order relation and weighted finite trace comparison. A Hecke completion additionally gives the individual cubic and regular orders and graded comparison at arbitrary refinements. [Scope and controls](docs/cubic-order-transfer.md) distinguish these results from the open arithmetic instantiation and quantitative infinite-height bounds.
+
+
 
 ## What would count as a new inequality?
 
