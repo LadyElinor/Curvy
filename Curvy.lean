@@ -29,6 +29,10 @@ public import Curvy.CountingLaw
 public import Curvy.CountingRectangle
 public import Curvy.CountingTurns
 public import Curvy.Cubic.Classes
+public import Curvy.Cubic.ClassGroupCertificates
+public import Curvy.Cubic.ClassGroupLocalFactors
+public import Curvy.Cubic.ClassGroupMinkowski
+public import Curvy.Cubic.ClassGroupReduction
 public import Curvy.Cubic.Cohomology
 public import Curvy.Cubic.FixedLine
 public import Curvy.Cubic.Galois
