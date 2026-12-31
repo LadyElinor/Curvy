@@ -272,6 +272,9 @@ reports for [the operators](scripts/audit_frobenius.lean) and
 
 7. **Shared multiplicity comparison (conditional Lean checkpoint).** [OrderTransfer](Curvy/Cubic/OrderTransfer.lean) eliminates the exterior factor before continuation. Given four nonzero entire symbols and the two exterior identities, it proves the shared-order relation and weighted finite trace comparison. A Hecke completion additionally gives the individual cubic and regular orders and graded comparison at arbitrary refinements. [Scope and controls](docs/cubic-order-transfer.md) distinguish these results from the open arithmetic instantiation and quantitative infinite-height bounds.
 
+8. **Residue comparison and split reciprocity (Lean).** [ResidueBridge](Curvy/Cubic/ResidueBridge.lean) proves the inert case for arbitrary primes, identifies the quadratic root ideals and their norm and principality tests, and reduces all-prime conjugacy agreement for the actual residue assignment to [one split-prime equivalence](docs/cubic-residue-bridge.md). Prove the remaining equivalence between norm representation and a cubic root for split good primes. The independent control through 50,000 is finite. Continue the regular representation and quantitative contour work independently of this missing reciprocity theorem.
+
+
 
 
 ## What would count as a new inequality?
