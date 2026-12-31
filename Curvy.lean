@@ -43,6 +43,7 @@ public import Curvy.Cubic.OrderTransfer
 public import Curvy.Cubic.ResidueBridge
 public import Curvy.Cubic.Regular
 public import Curvy.Cubic.HeightTrace
+public import Curvy.Cubic.LocalLimit
 public import Curvy.Cubic.FixedLine
 public import Curvy.Cubic.Galois
 public import Curvy.Cubic.Inertia

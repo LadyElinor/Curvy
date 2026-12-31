@@ -276,7 +276,9 @@ reports for [the operators](scripts/audit_frobenius.lean) and
 
 9. **Regular action and determinant product (Lean).** [Regular](Curvy/Cubic/Regular.lean) constructs one simultaneous intertwiner for all six permutations, identifies the full inertia-fixed space at 229, and proves the [regular Euler product](docs/cubic-regular.md) on the right half-plane. The Dedekind prime-ideal comparison and completed sign factor remain to be formalized. See step 10 for the contour estimates.
 
-10. **Infinite-height cubic trace (conditional Lean checkpoint).** [HeightTrace](Curvy/Cubic/HeightTrace.lean) derives zero counts, safe horizontal heights, vertical integrability and absolute graded-trace convergence for complex smooth compactly supported time tests. The [two-sided trace identity](docs/cubic-height-trace.md) requires a Hecke completion and an eventual global size bound. Prove or supply these inputs separately. Test independent arithmetic spaces and refinement maps against the finite-field and class-field controls.
+10. **Infinite-height cubic trace (conditional Lean checkpoint).** [HeightTrace](Curvy/Cubic/HeightTrace.lean) derives zero counts, safe horizontal heights, vertical integrability and absolute graded-trace convergence for complex smooth compactly supported time tests. The [two-sided trace identity](docs/cubic-height-trace.md) requires a Hecke completion and an eventual global size bound. Prove or supply these inputs separately. See step 11 for the bounded comparison test.
+
+11. **Independent inverse limit (negative verdict for this candidate).** [LocalLimit](Curvy/Cubic/LocalLimit.lean) identifies the algebraic spectrum of compatible finite determinant quotients. No new spectral point appears. Forward Frobenius and class-character systems cannot surject equivariantly onto a nontrivial completed target, and adjoining reflected factors still misses every open-strip jet. The [controls and decision](docs/cubic-local-limit.md) separate this obstruction from the finite-prime result and from the open problem of other global spaces. Review the arithmetic inputs or specify a new global domain before another construction.
 
 
 
