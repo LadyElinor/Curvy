@@ -1,5 +1,7 @@
 # Explicit class-group certificates for discriminant 229
 
+**Subsequent checkpoint:** [the class-number computation](class-number-229.md) now completes the formerly conditional integral-basis and small-ideal bridge in Lean. The account below describes the earlier certificate stage.
+
 Follow-up to [the cubic class-field bridge](cubic-class-field.md) and PR #9.
 This checkpoint does not rely on class field theory to prove nonprincipality
 in the explicit quadratic order. It does not claim a machine-checked
