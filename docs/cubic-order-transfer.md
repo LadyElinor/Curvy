@@ -20,8 +20,9 @@ A = heckeArch · right D on Re(s)>1. ExteriorComparison takes just
 
 The all-prime arithmetic identification remains an input to an actual
 number-field instantiation. The exponent two encodes the two standard
-summands of the regular representation. These assumptions do not prove
-the representation decomposition. The identity at any D transfers to
+summands of the regular representation. The [regular decomposition](cubic-regular.md) now proves the
+finite representation statement and right-half-plane operator product.
+The completed arithmetic identification remains conditional. The identity at any D transfers to
 every other level by right_independent.
 
 ## What follows

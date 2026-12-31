@@ -12,7 +12,7 @@ CONTROLS = (
     "adelic_shells", "arithmetic_geometry", "cohomology", "companions", "compatibility",
     "class_character", "cubic_twist", "finite_field_curve", "four_faces", "frobenius", "gluing",
     "hecke_completion", "independent_towers", "jet", "joint_determinant", "layers", "lifts", "local_x", "moebius",
-    "order_transfer", "prime_gas", "prime_orders", "prime_window", "probability_gluing", "resolution", "residue_bridge",
+    "order_transfer", "prime_gas", "prime_orders", "prime_window", "probability_gluing", "regular", "resolution", "residue_bridge",
     "return_classes", "specialization", "spectral_triple", "spectral_receipts",
 )
 ROOT_REPLAY = """import LeanChecker
