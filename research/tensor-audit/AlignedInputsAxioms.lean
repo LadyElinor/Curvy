@@ -7,12 +7,14 @@ public import OAI.NumberTheory.Langlands.ArithmeticIntersections.PrimeMotion.Rev
 public import OAI.NumberTheory.Langlands.ArithmeticIntersections.Arith.ReversalAPI.ReversalClosure
 public import OAI.NumberTheory.Langlands.ArithmeticIntersections.RecoveryClosure
 public import OAI.NumberTheory.Langlands.ArithmeticIntersections.ClosureKernel
+public import OAI.NumberTheory.Langlands.ArithmeticIntersections.RichClosure
+public import OAI.NumberTheory.Langlands.ArithmeticIntersections.Packet.EnergizationClosure
 
 /-! Axiom surface for the compiled aligned-stage input closures.
 
-This module deliberately prints only upstream declarations.  It does not
-assert the aligned stage, epoch richness, or energization; those remain a
-separate source-only boundary until their larger build is available. -/
+This module deliberately prints only upstream declarations. It prints the
+compiled epoch-richness and energization closures, while the full aligned
+stage and transfer remain separate source-only boundaries. -/
 
 #print axioms OAI.NumberTheory.Langlands.ArithmeticIntersections.HaveTapeSource.proved
 #print axioms OAI.NumberTheory.Langlands.ArithmeticIntersections.HaveTapeWire.proved
@@ -21,3 +23,6 @@ separate source-only boundary until their larger build is available. -/
 #print axioms OAI.NumberTheory.Langlands.ArithmeticIntersections.PrimeMotion.ReverseOf.horizon
 #print axioms OAI.NumberTheory.Langlands.ArithmeticIntersections.Recovery.trim
 #print axioms OAI.NumberTheory.Langlands.ArithmeticIntersections.KernelAPI.proved
+#print axioms OAI.NumberTheory.Langlands.ArithmeticIntersections.epochTheoryPlus
+#print axioms OAI.NumberTheory.Langlands.ArithmeticIntersections.Packet.certification
+#print axioms OAI.NumberTheory.Langlands.ArithmeticIntersections.Packet.energization
