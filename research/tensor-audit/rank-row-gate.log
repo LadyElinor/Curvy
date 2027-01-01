@@ -1,0 +1,70 @@
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+No files to download
+Already decompressed 3249 file(s)
+Build completed successfully (3784 jobs).
+'OAI.NumberTheory.Langlands.ArithmeticIntersections.HaveTapeRank.proved' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Langlands.ArithmeticIntersections.HaveTapeRow.proved' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Langlands.ArithmeticIntersections.HaveTapeDepth.proved' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Langlands.ArithmeticIntersections.Arith.EvalRank.proved' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Langlands.ArithmeticIntersections.Arith.EvalSimplex.proved' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Langlands.ArithmeticIntersections.tapeRankProof' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Langlands.ArithmeticIntersections.tapeRowProof' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Langlands.ArithmeticIntersections.Arith.sum_weight_mul_excessMap_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Langlands.ArithmeticIntersections.Tape.Label.fromCharge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Langlands.ArithmeticIntersections.Tape.Label.IsSeparator.charge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CurvyAudit.actual_probe_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvyAudit.actual_kernel_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvyAudit.actual_rank_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvyAudit.equal_mass_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvyAudit.rank_width_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvyAudit.actual_kernel_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvyAudit.actual_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvyAudit.actual_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvyAudit.finite_row_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvyAudit.finite_horizon_eventually_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvyAudit.finite_horizon_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvyAudit.phase_height_closed_rank_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvyAudit.phase_anchor_closed_rank_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.HaveTapeRank.Rank
+PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.HaveTapeRow.Row
+PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.HaveTapeDepth.Depth
+PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Arith.EvalClosure
+PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.RankProof
+PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.RowProof
+PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Tape.Label.RankAnalytic
+PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Tape.Grade
+PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Tape.Label.Reservoir.Excess
+PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Arith.Excess
+PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.RankUpper
+PASS replay RankBridge
+PASS replay HorizonBridge
+PASS replay RankRowBridge
+PASS paths OAI.NumberTheory.Langlands.ArithmeticIntersections.HaveTapeRank.proved
+PASS paths OAI.NumberTheory.Langlands.ArithmeticIntersections.HaveTapeRow.proved
+PASS paths CurvyAudit.phase_height_closed_rank_row
+PASS paths CurvyAudit.phase_anchor_closed_rank_row
+PASS paths CurvyAudit.finite_row_width
+PASS paths CurvyAudit.actual_kernel_meet
+PASS paths CurvyAudit.finite_horizon_obstruction

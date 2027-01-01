@@ -73,4 +73,4 @@ We examined relevant passages of the [guide and Papers I–IV](https://github.co
 
 ### Rank, row and aligned-stage checkpoint
 
-See [rank/row and aligned-stage audit](rank-row-stage.md) for the actual rank closure, the finite-horizon test and the pinned source dependency map for the stage. The report distinguishes compiled declarations, axiom reports, pending replay/row checks, and source-only stage construction.
+See [rank/row and aligned-stage audit](rank-row-stage.md) for the actual rank closure, the finite-horizon test and the pinned source dependency map for the stage. The follow-up full rank/row gate passed: 23 axiom reports, fourteen exact-module kernel replays, seven actual compiled dependency paths. The earlier partial receipt remains historical. The aligned-stage construction is still source-only; the next targeted build inputs are listed in the report.
