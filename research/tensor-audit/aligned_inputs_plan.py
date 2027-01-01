@@ -12,6 +12,8 @@ audit.ROOTS = [
     audit.A + "Arith.ReversalAPI.ReversalClosure",
     audit.A + "RecoveryClosure",
     audit.A + "ClosureKernel",
+    audit.A + "RichClosure",
+    audit.A + "Packet.EnergizationClosure",
 ]
 
 if __name__ == "__main__":

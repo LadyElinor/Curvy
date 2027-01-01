@@ -8,8 +8,10 @@ Mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612`.
 
 ## Verified slice
 
-The seven roots below compiled with `-DautoImplicit=false -DwarningAsError=true`
-under the isolated Lake build. The combined build reached 3,904 jobs.
+The nine roots below compiled with `-DautoImplicit=false -DwarningAsError=true`
+under a resource-aware isolated Lake build. The energization target completed
+all 3,766 jobs after the earlier workspace-exhaustion attempt was moved off the
+nearly-full workspace filesystem.
 
 * `HaveTapeSource.Source`
 * `HaveTapeWire.Wire`
@@ -18,30 +20,32 @@ under the isolated Lake build. The combined build reached 3,904 jobs.
 * `Arith.ReversalAPI.ReversalClosure`
 * `RecoveryClosure`
 * `ClosureKernel`
+* `RichClosure`
+* `Packet.EnergizationClosure`
 
-The source-plan closure has 812 pinned upstream blobs and 153 external import
-names. Normal and `python -O` plans are byte-identical (SHA-256
-`442296f2ac5c966e4d4d552d8a46e093555a380c37d45c3e351b498aedb98641`). The
-static controls pass in both modes. The exact receipt is
+The source-plan closure has 1,477 pinned upstream source blobs and 234 external
+import names. Normal and `python -O` plans are byte-identical (SHA-256
+`792e2790569ae8d3fe80f1f7cd2dc29a7d1af20379c02c1a4614b95e112a3f43`; manifest
+SHA-256 `b0848e3682e0e50761a717d4ea92a40321db8d695a22d3790b3e8b8b13814168`).
+The static controls pass in both modes. The exact receipt is
 `aligned-input-receipt.json`.
 
 ## Independent checks
 
 `ReplayExact.lean` invokes the pinned compiler's
-`LeanChecker.replayFromImports` for each of the seven roots; all seven emitted
+`LeanChecker.replayFromImports` for each of the nine roots; all nine emitted
 `PASS replay` and exited successfully. A separate `Paths.lean` reference-graph
 scan found only `propext`, `Classical.choice`, and `Quot.sound` for the audited
-theorems, with the expected implementation paths through source translation,
-wire closure, reversal, recovery, and kernel construction. No `sorryAx` or
-project-added axiom was found.
+theorems, including `epochTheoryPlus`, `Packet.certification`, and
+`Packet.energization`; the energization path reaches `Packet.certification`.
+No `sorryAx` or project-added axiom was found.
 
 ## What remains open
 
-The attempted expansion to `RichClosure` and `Packet.EnergizationClosure` was
-stopped by `ENOSPC` after 3,913/3,936 jobs. That is an infrastructure boundary,
-not a proof result. `TransferProof.aligned_stage`, epoch richness,
-energization, and `HaveTapeTransfer.ClosureTransfer` remain source-inspected
-and uncompiled. The upstream theorem still assumes a coherent ambient phase,
+`RichClosure.epochTheoryPlus` and `Packet.EnergizationClosure.energization` are
+now compiled and replayed. `TransferProof.aligned_stage` and
+`HaveTapeTransfer.ClosureTransfer` remain source-inspected and uncompiled. The
+upstream theorem still assumes a coherent ambient phase,
 reversal, horizon and all-width wire family. This checkpoint does not identify
 those data with Curvy's discriminant-229 factors, and it establishes no RH,
 GRH, positivity, or independent global spectral multiplicities.
@@ -62,5 +66,7 @@ lake build OAI.NumberTheory.Langlands.ArithmeticIntersections.HaveTapeSource.Sou
   OAI.NumberTheory.Langlands.ArithmeticIntersections.PrimeMotion.ReverseMotionValid \
   OAI.NumberTheory.Langlands.ArithmeticIntersections.Arith.ReversalAPI.ReversalClosure \
   OAI.NumberTheory.Langlands.ArithmeticIntersections.RecoveryClosure \
-  OAI.NumberTheory.Langlands.ArithmeticIntersections.ClosureKernel
+  OAI.NumberTheory.Langlands.ArithmeticIntersections.ClosureKernel \
+  OAI.NumberTheory.Langlands.ArithmeticIntersections.RichClosure \
+  OAI.NumberTheory.Langlands.ArithmeticIntersections.Packet.EnergizationClosure
 ```

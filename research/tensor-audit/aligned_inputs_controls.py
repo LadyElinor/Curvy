@@ -13,6 +13,8 @@ roots = [
     BASE / "Arith/ReversalAPI/ReversalClosure.lean",
     BASE / "RecoveryClosure.lean",
     BASE / "ClosureKernel.lean",
+    BASE / "RichClosure.lean",
+    BASE / "Packet/EnergizationClosure.lean",
 ]
 
 required = {
@@ -23,6 +25,8 @@ required = {
     "ReversalClosure.lean": ["ReversalAPI.proved", "envelopeAPI", "reversalAPI"],
     "RecoveryClosure.lean": ["recoveryTheory", "exists_approx", "trim"],
     "ClosureKernel.lean": ["KernelAPI.proved", "CoreAPI.proved", "GermAPI.proved", "KernelAPI.of_tests"],
+    "RichClosure.lean": ["epochTheoryPlus", "Packet.outcomeAPI", "Arith.EvalRank.proved"],
+    "EnergizationClosure.lean": ["certification", "energization", "Energization"],
 }
 
 for path in roots:
