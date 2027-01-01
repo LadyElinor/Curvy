@@ -35,7 +35,7 @@
 {\LARGE\bfseries Finite windows and graded traces for the\\[4pt]
 Guinand--Weil explicit formula in Lean 4\par}
 \vspace{10pt}
-{\small Review draft \enspace $\cdot$ \enspace 31 December 2026}
+{\small Revised review draft \enspace $\cdot$ \enspace 31 December 2026}
 \end{center}
 
 \begin{abstract}
@@ -133,15 +133,17 @@ explicit formula and a formulation using \code{HasSum} have precedents.
 Curvy builds its contour argument on Mathlib \cite{mathlib} without
 importing either project. Its scalar theorem has narrower hypotheses.
 
-The trace interpretation also has substantial antecedents. Connes
-\cite{connes} treats an adelic trace formula. Meyer \cite{meyer}
-realizes a spectral interpretation on a nuclear Fr\'echet space.
-The trace used here is a sum of traces of finite diagonal matrices.
-Our comparison allows the residue depth to change separately at every
-return while the spectral and arithmetic sums grow. The finite-window
-theorem gives the actual error term for the corresponding zero cutoff. We make no priority claim for the formula, the contour
-method or the general idea of a spectral interpretation.
-
+Connes \cite{connes} treats an adelic trace formula and Meyer
+\cite{meyer} gives a spectral interpretation on a nuclear Fr\'echet
+space. A closer comparison is OpenAI's arithmetic tensor curve
+\cite{tensor}. Its guide assigns the positive return at $k\log p$
+weight $(\log p)/\sqrt{p^k}$ over $\mathbb Q$. In Paper~IV, \S6, the
+full trace formula for the trivial coefficient subtracts both oriented
+samples, just as in \eqref{eq:packet}. Paper~II compares harmonic
+multiplicities with zeros, and Paper~IV develops regularized determinants. We use no result from
+that series. Our comparison concerns finite diagonal blocks, independently
+varying residue depths and a quantitative error for four support windows.
+We claim no priority for the return weights or the spectral interpretation.
 \section{The analytic proof}\label{sec:analytic}
 
 We give the proof in the order in which the estimates are needed.
@@ -578,6 +580,12 @@ Lean mathematical library. Revision specified in Section~\ref{sec:verify}.
 \bibitem{meyer}
 R.~Meyer, \emph{A spectral interpretation for the zeros of the Riemann
 zeta function}, 2004. \arxiv{math/0412277}.
+
+\bibitem{tensor}
+OpenAI, \repo{openai/math/tree/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026}{\emph{The arithmetic tensor curve}},
+guide and Papers I--IV, 30 December 2026 edition, revision
+\code{a2bbc6fd79ca}. See the guide on the trace formula and Paper~IV,
+\S\S2.4 and~6.
 
 \bibitem{rvm}
 \repo{DrMurphyIsIn/riemann-hypothesis-lean/blob/ac833abd340656407ddb4b3eaf3efb6087c2acfe/telperion/examples/rvm_bridge/lean/E6Bridge4.lean}{RvMBridge},

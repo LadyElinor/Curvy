@@ -1,0 +1,148 @@
+{
+  "closures": {
+    "count": {
+      "external_names": 1123,
+      "includes": [
+        "count",
+        "harmonic",
+        "package"
+      ],
+      "internal_edges": 44577,
+      "modules": 13181
+    },
+    "extended": {
+      "external_names": 438,
+      "includes": [
+        "extended",
+        "ordinary"
+      ],
+      "internal_edges": 2602,
+      "modules": 1082
+    },
+    "harmonic": {
+      "external_names": 158,
+      "includes": [
+        "harmonic"
+      ],
+      "internal_edges": 568,
+      "modules": 313
+    },
+    "hecke": {
+      "external_names": 1159,
+      "includes": [
+        "harmonic",
+        "hecke",
+        "package",
+        "strip"
+      ],
+      "internal_edges": 46462,
+      "modules": 13814
+    },
+    "ordinary": {
+      "external_names": 438,
+      "includes": [
+        "ordinary"
+      ],
+      "internal_edges": 2599,
+      "modules": 1081
+    },
+    "package": {
+      "external_names": 1120,
+      "includes": [
+        "harmonic",
+        "package"
+      ],
+      "internal_edges": 44558,
+      "modules": 13176
+    },
+    "strip": {
+      "external_names": 1156,
+      "includes": [
+        "harmonic",
+        "package",
+        "strip"
+      ],
+      "internal_edges": 46448,
+      "modules": 13808
+    }
+  },
+  "header_rows_sha256": "6373ec2753ab81fa134b2a344dd4c795ee31899cd5f1c721cbc4d566887c4b42",
+  "overlap_with_hecke": {
+    "count": [
+      13177,
+      1122
+    ],
+    "extended": [
+      0,
+      298
+    ],
+    "harmonic": [
+      313,
+      158
+    ],
+    "hecke": [
+      13814,
+      1159
+    ],
+    "ordinary": [
+      0,
+      298
+    ],
+    "package": [
+      13176,
+      1120
+    ],
+    "strip": [
+      13808,
+      1156
+    ]
+  },
+  "paths_from_hecke": {
+    "OAI.NumberTheory.Langlands.ArithmeticIntersections.ArtinClosure": [
+      "OAI.NumberTheory.Langlands.Challenges.HeckeRiemannHypothesis",
+      "OAI.NumberTheory.Langlands.HeckeLFunctions.HeckeFront.GRH",
+      "OAI.NumberTheory.Langlands.HeckeLFunctions.ZerosAndOpenStrip",
+      "OAI.NumberTheory.Langlands.FundamentalCurve.Tower.SpectralPackage",
+      "OAI.NumberTheory.Langlands.HeckeLFunctions.HaveHarmonic.HaveHarmonicClosure",
+      "OAI.NumberTheory.Langlands.FundamentalCurve.HaveCharacter.HaveCharacterClosure",
+      "OAI.NumberTheory.Langlands.FundamentalCurve.HaveRegClosure",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.ArtinClosure"
+    ],
+    "OAI.NumberTheory.Langlands.FiniteArtinClosure": [
+      "OAI.NumberTheory.Langlands.Challenges.HeckeRiemannHypothesis",
+      "OAI.NumberTheory.Langlands.HeckeLFunctions.HeckeFront.GRH",
+      "OAI.NumberTheory.Langlands.HeckeLFunctions.ZerosAndOpenStrip",
+      "OAI.NumberTheory.Langlands.FundamentalCurve.Tower.SpectralPackage",
+      "OAI.NumberTheory.Langlands.HeckeLFunctions.HaveHarmonic.HaveHarmonicClosure",
+      "OAI.NumberTheory.Langlands.FundamentalCurve.HaveCharacter.HaveCharacterClosure",
+      "OAI.NumberTheory.Langlands.FundamentalCurve.HaveRegClosure",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.ArtinClosure",
+      "OAI.NumberTheory.Langlands.FiniteArtinClosure"
+    ],
+    "OAI.NumberTheory.Langlands.FundamentalCurve.Tower.Harmonic": [
+      "OAI.NumberTheory.Langlands.Challenges.HeckeRiemannHypothesis",
+      "OAI.NumberTheory.Langlands.HeckeLFunctions.HeckeFront.GRH",
+      "OAI.NumberTheory.Langlands.HeckeLFunctions.ZerosAndOpenStrip",
+      "OAI.NumberTheory.Langlands.FundamentalCurve.Tower.SpectralPackage",
+      "OAI.NumberTheory.Langlands.FundamentalCurve.Tower.HarmonicHeight",
+      "OAI.NumberTheory.Langlands.FundamentalCurve.Tower.Harmonic"
+    ],
+    "OAI.NumberTheory.Langlands.FundamentalCurve.Tower.SpectralPackage": [
+      "OAI.NumberTheory.Langlands.Challenges.HeckeRiemannHypothesis",
+      "OAI.NumberTheory.Langlands.HeckeLFunctions.HeckeFront.GRH",
+      "OAI.NumberTheory.Langlands.HeckeLFunctions.ZerosAndOpenStrip",
+      "OAI.NumberTheory.Langlands.FundamentalCurve.Tower.SpectralPackage"
+    ]
+  },
+  "revision": "a2bbc6fd79ca59f967fa6599169d1e688ca75185",
+  "roots": {
+    "count": "OAI.NumberTheory.Langlands.FundamentalCurve.Tower.CountingZeros",
+    "extended": "OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures",
+    "harmonic": "OAI.NumberTheory.Langlands.FundamentalCurve.Tower.Harmonic",
+    "hecke": "OAI.NumberTheory.Langlands.Challenges.HeckeRiemannHypothesis",
+    "ordinary": "OAI.NumberTheory.ExtendedRiemannHypothesis.Main",
+    "package": "OAI.NumberTheory.Langlands.FundamentalCurve.Tower.SpectralPackage",
+    "strip": "OAI.NumberTheory.Langlands.HeckeLFunctions.ZerosAndOpenStrip"
+  },
+  "union": 14900
+}
