@@ -118,3 +118,7 @@ The defensible paper contribution is the reproducible combination of these const
 ### Arithmetic tensor curve comparison added 31 December 2026
 
 The revised Section 1.2 and reference to Family 389 compare (11) against [Paper IV, full trace formula](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/IV/paper.tex#L2533-L2543). The negative sign applies to the pair of orientations. Neither this weight nor interpreting a trace spectrally is a novelty claim. The [source audit](../../research/tensor-audit/) distinguishes the two Lean routes, the guide's historical inputs and the limits of the comparison. Theorems 1–5 and their Curvy proofs are unchanged. No upstream result is imported.
+
+### Follow-up audit, 1 January 2027
+
+The separate pinned upstream slices now compile selected recurrence, Artin comparison and tower calibration declarations, including conditional character trace and normalized frequency compatibility. See [the tower audit](../../research/tensor-audit/tower-calibration.md) and its verification boundary. These are checks of upstream implications with explicit interface inputs, not independent replays of the complete RH or Hecke RH roots, and nothing is imported into the proof of Theorems 1–5. A finite comparison of sums in Curvy still does not identify the two global spaces or transport their spectral cutoffs. The manuscript text, claim concordance and PDF remain unchanged.
