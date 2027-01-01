@@ -1,5 +1,5 @@
 {
-  "checkpoint": "aligned-stage-full-transfer-closure",
+  "checkpoint": "aligned-stage-transfer-height",
   "date": "2027-01-01",
   "upstream": {
     "repository": "openai/math",
@@ -18,18 +18,19 @@
     "OAI.NumberTheory.Langlands.ArithmeticIntersections.RichClosure",
     "OAI.NumberTheory.Langlands.ArithmeticIntersections.Packet.EnergizationClosure",
     "OAI.NumberTheory.Langlands.ArithmeticIntersections.Tape.Label.Phase.TransferProof",
-    "OAI.NumberTheory.Langlands.ArithmeticIntersections.HaveTapeTransfer.ClosureTransfer"
+    "OAI.NumberTheory.Langlands.ArithmeticIntersections.HaveTapeTransfer.ClosureTransfer",
+    "OAI.NumberTheory.Langlands.ArithmeticIntersections.Tape.Label.Phase.Height"
   ],
   "source_plan": {
-    "modules": 1498,
-    "source_blobs": 1498,
+    "modules": 1515,
+    "source_blobs": 1515,
     "external_names": 234,
     "manifest_sha256": "b0848e3682e0e50761a717d4ea92a40321db8d695a22d3790b3e8b8b13814168",
-    "emitted_plan_sha256": "5d4501b67260beaf9185baab2ae1991eae931d0818e087eb6cf658869e982f49",
+    "emitted_plan_sha256": "f0403ed9d2b568649b3a77cfe98210636dfa82094e8092f4b1d383fd16349373",
     "normal_optimized_byte_identical": true
   },
   "build": {
-    "lake_targets": 4886,
+    "lake_targets": 4903,
     "warnings_as_errors": true,
     "passed": [
       "HaveTapeSource.Source",
@@ -42,11 +43,13 @@
       "RichClosure",
       "Packet.EnergizationClosure",
       "Tape.Label.Phase.TransferProof",
-      "HaveTapeTransfer.ClosureTransfer"
+      "HaveTapeTransfer.ClosureTransfer",
+      "Tape.Label.Phase.Height"
     ],
     "rich_and_energization": "passed in a resource-aware isolated build",
     "transferproof": "passed in a resource-aware isolated build",
-    "transfer_closure": "passed in a resource-aware isolated build"
+    "transfer_closure": "passed in a resource-aware isolated build",
+    "height_transfer": "passed in a resource-aware isolated build"
   },
   "axioms": {
     "HaveTapeSource.proved": ["propext", "Classical.choice", "Quot.sound"],
@@ -60,7 +63,9 @@
     "Packet.certification": ["propext", "Classical.choice", "Quot.sound"],
     "Packet.energization": ["propext", "Classical.choice", "Quot.sound"],
     "Tape.Label.Phase.aligned_stage": ["propext", "Classical.choice", "Quot.sound"],
-    "HaveTapeTransfer.proved": ["propext", "Classical.choice", "Quot.sound"]
+    "HaveTapeTransfer.proved": ["propext", "Classical.choice", "Quot.sound"],
+    "Tape.Label.Phase.transfer_height_aligned": ["propext", "Classical.choice", "Quot.sound"],
+    "Tape.Label.Phase.transfer_height": ["propext", "Classical.choice", "Quot.sound"]
   },
   "replay": {
     "method": "LeanChecker.replayFromImports via ReplayExact.lean",
@@ -75,7 +80,8 @@
       "RichClosure",
       "Packet.EnergizationClosure",
       "Tape.Label.Phase.TransferProof",
-      "HaveTapeTransfer.ClosureTransfer"
+      "HaveTapeTransfer.ClosureTransfer",
+      "Tape.Label.Phase.Height"
     ]
   },
   "path_checks": {
@@ -89,13 +95,14 @@
       "KernelAPI.proved -> CoreAPI.proved, GermAPI.proved, KernelAPI.of_tests",
       "Packet.energization -> Packet.certification",
       "Tape.Label.Phase.aligned_stage -> Packet.energization, epochTheoryPlus",
-      "HaveTapeTransfer.proved -> Tape.Label.Phase.aligned_stage"
+      "HaveTapeTransfer.proved -> Tape.Label.Phase.aligned_stage",
+      "Tape.Label.Phase.transfer_height_aligned -> HaveTapeTransfer.proved"
     ],
     "all_allowed_axioms": true
   },
   "controls": {
-    "normal": "PASS aligned-input controls roots=11",
-    "optimized": "PASS aligned-input controls roots=11"
+    "normal": "PASS aligned-input controls roots=12",
+    "optimized": "PASS aligned-input controls roots=12"
   },
-  "boundary": "This is a compiled and replayed aligned-stage and transfer-closure checkpoint. It does not identify the upstream structures with Curvy arithmetic, and establishes no all-prime reciprocity, RH, GRH, positivity, independent global spectrum, Hecke completion, or finite-cutoff transport."
+  "boundary": "This is a compiled and replayed aligned-stage, transfer, and height-transfer checkpoint. It does not identify the upstream structures with Curvy arithmetic, and establishes no all-prime reciprocity, RH, GRH, positivity, independent global spectrum, Hecke completion, or finite-cutoff transport."
 }

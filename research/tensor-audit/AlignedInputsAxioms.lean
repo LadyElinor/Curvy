@@ -11,6 +11,7 @@ public import OAI.NumberTheory.Langlands.ArithmeticIntersections.RichClosure
 public import OAI.NumberTheory.Langlands.ArithmeticIntersections.Packet.EnergizationClosure
 public import OAI.NumberTheory.Langlands.ArithmeticIntersections.Tape.Label.Phase.TransferProof
 public import OAI.NumberTheory.Langlands.ArithmeticIntersections.HaveTapeTransfer.ClosureTransfer
+public import OAI.NumberTheory.Langlands.ArithmeticIntersections.Tape.Label.Phase.Height
 
 /-! Axiom surface for the compiled aligned-stage input closures.
 
@@ -30,3 +31,5 @@ stage and transfer remain separate source-only boundaries. -/
 #print axioms OAI.NumberTheory.Langlands.ArithmeticIntersections.Packet.energization
 #print axioms OAI.NumberTheory.Langlands.ArithmeticIntersections.Tape.Label.Phase.aligned_stage
 #print axioms OAI.NumberTheory.Langlands.ArithmeticIntersections.HaveTapeTransfer.proved
+#print axioms OAI.NumberTheory.Langlands.ArithmeticIntersections.Tape.Label.Phase.transfer_height_aligned
+#print axioms OAI.NumberTheory.Langlands.ArithmeticIntersections.Tape.Label.Phase.transfer_height

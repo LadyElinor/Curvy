@@ -17,6 +17,7 @@ roots = [
     BASE / "Packet/EnergizationClosure.lean",
     BASE / "Tape/Label/Phase/TransferProof.lean",
     BASE / "HaveTapeTransfer/ClosureTransfer.lean",
+    BASE / "Tape/Label/Phase/Height.lean",
 ]
 
 required = {
@@ -31,6 +32,7 @@ required = {
     "EnergizationClosure.lean": ["certification", "energization", "Energization"],
     "TransferProof.lean": ["aligned_stage", "Packet.energization", "epochTheoryPlus"],
     "ClosureTransfer.lean": ["HaveTapeTransfer.proved", "aligned_stage", "finalize_phase"],
+    "Height.lean": ["transfer_height_aligned", "transfer_height", "HaveTapeTransfer.ClosureTransfer"],
 }
 
 for path in roots:
