@@ -69,3 +69,8 @@ We examined relevant passages of the [guide and Papers I–IV](https://github.co
 **[Compiled height alignment and normalized price anchor](height-anchor.md).** Actual TransferHeight, KernelAlignment and StageTransfer compile and replay. Thirteen new theorems isolate the normalized affine term (including infinity), exact all-profile anchor transfer using quadratic homogeneity, finite error scaling, and conditional spectral-energy/regularity finalization. The actual phase construction and rank/row interfaces remain inputs; finite window agreement is not a whole-profile anchor.
 
 **Next check.** Audit actual rank, row, aligned-stage construction, countability and Artin closure inputs that supply the calibration premises. Distinguish use of a theorem from mere availability in the environment. For each solution separately build with the pinned dependencies, check selected statement equality and axioms, and replay the proof terms. Those upstream builds and Comparator runs are outstanding. This audit does not import a zero count into Curvy, prove a comparison morphism, or change the inverse-limit obstruction in PR #21.
+
+
+### Rank, row and aligned-stage checkpoint
+
+See [rank/row and aligned-stage audit](rank-row-stage.md) for the actual rank closure, the finite-horizon test and the pinned source dependency map for the stage. The report distinguishes compiled declarations, axiom reports, pending replay/row checks, and source-only stage construction.
