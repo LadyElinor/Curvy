@@ -1,0 +1,6 @@
+OAI.NumberTheory.Langlands.ArithmeticIntersections.IsSpectrum.modeWave_isSpectral declarations=54979 axioms=#[propext, Classical.choice, Quot.sound]
+OAI.NumberTheory.Langlands.ArithmeticIntersections.IsSpectrum.modeWave_isSpectral -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.IsSpectrum.modeZ_bound
+OAI.NumberTheory.Langlands.ArithmeticIntersections.IsSpectrum.modeWave_isSpectral -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.IsSpectrum.modeWave_expansion
+OAI.NumberTheory.Langlands.ArithmeticIntersections.IsSpectrum.modeWave_isSpectral -body-> OAI.NumberTheory.Langlands.FrequencyBound.summable_weight
+OAI.NumberTheory.Langlands.ArithmeticIntersections.IsSpectrum.modeWave_isSpectral -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.IsSpectrum
+OAI.NumberTheory.Langlands.ArithmeticIntersections.IsSpectrum.modeWave_isSpectral -type-> OAI.NumberTheory.Langlands.Explicit.IsSpectral

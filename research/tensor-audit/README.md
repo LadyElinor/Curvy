@@ -56,4 +56,6 @@ We examined relevant passages of the [guide and Papers I–IV](https://github.co
 
 **[Scalar calibration follow-up](calibration.md).** The written proof uses one bump. Five standalone Lean results locate the scalar ambiguity and isolate a sufficient recurrence condition.
 
+**[Compiled recurrence and mode slice](spectral-slice.md).** Actual upstream recurrence, uniqueness and mode expansion modules compile in an isolated pinned 4.34.1 library. Eight conditional and adversarial corollaries clarify the remaining IsSpectrum and analytic hypotheses.
+
 **Next check.** Audit the actual elaborated constants leading to time calibration, including the finite Artin input and the proof of its analytic law. Distinguish use of a theorem from mere availability in the environment. For each solution separately build with the pinned dependencies, check selected statement equality and axioms, and replay the proof terms. Those upstream builds and Comparator runs are outstanding. This audit does not import a zero count into Curvy, prove a comparison morphism, or change the inverse-limit obstruction in PR #21.
