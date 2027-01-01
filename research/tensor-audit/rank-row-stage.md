@@ -117,10 +117,10 @@ height, time and multiplicities.
 
 The pinned source plan separately records the full import closure of
 the aligned stage and individual implementation roots. Its source-blob
-checks do not replay the stage. Keep the verification receipt below
+checks do not replay the stage. Keep the verification receipts below
 distinct from this source map.
 
-## Checkpoint and reproduction
+## Historical partial checkpoint (#31) and reproduction
 
 Use the same read-only upstream revision and isolated Lean 4.34.1
 environment as the prior audit. The compiler commit is
@@ -185,7 +185,7 @@ replay or a replacement for the standard gate. No full Curvy
 integration gate is claimed for this separate research-only checkpoint;
 its library, toolchain and manuscript are unchanged.
 
-**Verification boundary at stop:** resource pressure required reducing
+**Historical verification boundary at #31 stop:** resource pressure required reducing
 Lake concurrency; the actual rank and grade roots compiled, but the
 row root still had eight missing module artifacts (listed in the
 [partial receipt](rank-row-partial-receipt.json)). Both exact replay
@@ -199,3 +199,95 @@ The interruption is a resource/scheduling limitation, not a mathematical
 counterexample to either upstream theorem. Resume from the isolated,
 partially built artifacts if available, otherwise reproduce from
 the pinned exact setup. No previous proof receipt has been changed.
+
+
+## Completed rank/row proof gate (follow-up to #31)
+
+1 January 2027. Base `9d18d7b82e542c210b9f03df9f01f21a6bc95de0`;
+base tree `22c94fe11978d8712b732e891417fb2f3fbb43bd`.
+The [partial receipt](rank-row-partial-receipt.json) above remains
+historically accurate and is preserved unchanged. The full
+rank/row proof gate has now passed.
+
+- The eight missing row modules built in 3,427 Lake jobs. The actual
+  `HaveTapeRow.Row`, `RowProof` and earlier rank root are compiled.
+- The complete exact-source slice built with 3,784 jobs. The four
+  isolated local bridge modules compiled with autoImplicit=false and
+  warningAsError=true. The source plan matches the partial receipt
+  and is byte-identical under normal and optimized Python.
+- The [full receipt](rank-row-receipt.json) covers 520 pinned upstream
+  source blobs, 159 external names, exact package revisions, 23
+  axiom reports (only propext, Classical.choice, Quot.sound), 14
+  independent kernel replays and seven compiled reference-graph
+  scans. SHA-256:
+  `a45bd03edcc8ca14f40f6b78b675afd048b8eebff6e289d2e7baa03e6c15de0b`.
+  [Gate log](rank-row-gate.log):
+  `ab2aea36a3e52ec53cc2c6b60f5ebaaa52a65c5d26de0a105efd6aae34f01760`.
+- The original full driver was interrupted after its successful build
+  while importing/replaying without progress output. The opt-in
+  exact-module mode uses the pinned compiler's unchanged
+  `LeanChecker.replayFromImports` function (the same function used by
+  `leanchecker -v` on each exact module), requires exit zero and the
+  precise PASS line for every selected module, and logs each completed
+  replay. The module-mode probe checks precisely the same declarations
+  and axiom lists. Missing-module and empty-name negative controls
+  both failed with no PASS (commands below). The historical drivers retain their
+  original default mode; no axiom filter or dependency-path check
+  is weakened. This is replay into each module's imported environment,
+  not a fresh replay of every declaration of the full upstream graph.
+- The normal and optimized source plans and exact independent finite
+  controls agree. The 34 existing Curvy controls and their optimization
+  refusal checks pass; no Curvy library, pins or manuscript changed.
+
+The seven compiled dependency scans trace the actual rank closure
+through tapeRankProof, depth and evaluator proofs, fromCharge, the
+separator charge and the excess-map estimate; the actual row closure
+through tapeRowProof, depth/evaluator and gradeProof; the two height
+wrappers through the actual rank and row closures, finalization and
+Phase.align; and the finite row, kernel meet and finite horizon lemmas
+through their named implementation dependencies.
+
+In particular `RankRowBridge.lean` is no longer a pending candidate.
+The actual row and grade laws are available under their stated
+geometric hypotheses. For any finite retained set, broad contact is
+available at a single eventual common width, with a positive depth
+that may depend on the prime. With a valid phase, the actual rank,
+row and excess closures discharge those interface assumptions in
+both previous height-transfer statements. The first still requires a
+height law; the second still requires the source, recovery, kernel,
+energization, stage and whole-profile price anchor inputs. None of
+these statements constructs a phase from Curvy's finite determinants.
+
+Reproduce the gate with the exact pinned isolated environment:
+
+```sh
+export PATH="$LEAN434/bin:$PATH"
+export LEAN_NUM_THREADS=2
+python research/tensor-audit/rank_row_slice.py audit "$MATH" "$BUILD" \
+  > /tmp/rank-row-receipt.json 2> /tmp/rank-row-gate.log
+cmp /tmp/rank-row-receipt.json research/tensor-audit/rank-row-receipt.json
+```
+
+Exact replay negative controls, in the same isolated build, with
+`$CURVY` the absolute Curvy checkout:
+
+```sh
+cd "$BUILD"
+if CURVY_EXACT_REPLAY=CurvyAuditMissingReplaySentinel lake env lean -DwarningAsError=true "$CURVY/research/tensor-audit/ReplayExact.lean" > /tmp/missing.log 2>&1; then exit 1; fi
+if CURVY_EXACT_REPLAY='' lake env lean -DwarningAsError=true "$CURVY/research/tensor-audit/ReplayExact.lean" > /tmp/empty.log 2>&1; then exit 1; fi
+if grep -q 'PASS replay' /tmp/missing.log /tmp/empty.log; then exit 1; fi
+grep -F 'unknown module prefix' /tmp/missing.log
+grep -F 'invalid module name' /tmp/empty.log
+```
+
+**Next dependency.** The aligned global stage and full transfer are
+still source-inspected only. Start with HaveTapeSource, HaveTapeWire,
+HaveReversePlaces, ReverseMotionValid and RecoveryClosure. These
+overlapping roots were inventoried in the source plan; their mathlib
+imports were available at #31's stop. Then build and replay the
+reversal, epoch/richness, outcome, stabilization/energization and
+kernel closures and the actual aligned_stage/HaveTapeTransfer roots.
+The larger source closure includes 1,498 OAI modules; resource
+headroom must be checked before attempting it. There is no claim of
+RH/GRH, positivity, a concrete Curvy phase, or a resolved reciprocity
+or independent global spectral realization.

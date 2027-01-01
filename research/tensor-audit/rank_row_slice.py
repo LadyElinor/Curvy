@@ -21,6 +21,9 @@ LOCAL = "RankRowBridge"
 prior.ROOTS = [height.TRANS, height.STAGE, height.ALIGN, height.ENERGY,
                A + "PrimeMotion", RANK, ROW, DEPTH, EVAL, RP, RW, RA,
                GRADE, RES, EX, A + "RankUpper", prior.E + "Returns"]
+prior.EXACT_REPLAY = True
+prior.MODULE_PROBE = True
+prior.PROGRESS = True
 prior.MODULES = [height.LOCAL, "RankBridge", "HorizonBridge", LOCAL]
 prior.AXIOMS = [A + x for x in (
     "HaveTapeRank.proved", "HaveTapeRow.proved", "HaveTapeDepth.proved",

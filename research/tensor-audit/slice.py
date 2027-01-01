@@ -23,6 +23,11 @@ AXIOMS += ["CurvyAudit." + x for x in
             "modePositiveAgreement", "modeNoPointShift",
             "shiftedPositive", "shiftedCounterexample", "shiftedNotSpectral")]
 ALLOWED = ["propext", "Classical.choice", "Quot.sound"]
+# Opt-in exact-module mode for larger slices. The replay function and
+# axiom declarations are unchanged; historical drivers keep the CLI mode.
+EXACT_REPLAY = False
+MODULE_PROBE = False
+PROGRESS = False
 REPLAY = [E + "Returns", *ROOTS, *MODULES]
 QUERIES = [
     (E + "Recurrence", E + "recurrence", E + "returns", E + "returns_phase",
@@ -142,16 +147,29 @@ def audit(repo, build, plan):
         run("lean", "-DautoImplicit=false", "-DwarningAsError=true", "-o",
             build/".lake/build/lib/lean"/(m+".olean"), m+".lean", cwd=build, env=env)
     probe = build/"SliceAudit.lean"
-    probe.write_text("".join("import "+m+"\n" for m in MODULES + ROOTS + [E+"Returns"])
+    probe.write_text(("module\n" if MODULE_PROBE else "")
+                     + "".join("import "+m+"\n" for m in MODULES + ROOTS + [E+"Returns"])
                      + "".join("#print axioms "+t+"\n" for t in AXIOMS))
     report = run("lean", "-DwarningAsError=true", probe.name, cwd=build, env=env)
     rows = re.findall(r"'([^']+)' depends on axioms: \[([^\]]+)\]", report)
     require([n for n, _ in rows] == AXIOMS, report)
     require(all([x.strip() for x in r.split(",")] == ALLOWED for _, r in rows), report)
+    if PROGRESS:
+        print(report, file=sys.stderr, flush=True)
     for m in REPLAY:
-        r = subprocess.run(["leanchecker", "-v", m], cwd=build, env=env,
-                           capture_output=True, text=True, check=True)
-        require("replaying "+m in r.stdout+r.stderr, "no replay "+m)
+        if EXACT_REPLAY:
+            # This is the compiler distribution's replayFromImports, the
+            # same function invoked by leanchecker -v for each exact module.
+            result = run("lean", "-DwarningAsError=true",
+                         HERE/"ReplayExact.lean", cwd=build,
+                         env=dict(env, CURVY_EXACT_REPLAY=m))
+            require(result.splitlines() == ["PASS replay "+m], result)
+        else:
+            r = subprocess.run(["leanchecker", "-v", m], cwd=build, env=env,
+                               capture_output=True, text=True, check=True)
+            require("replaying "+m in r.stdout+r.stderr, "no replay "+m)
+        if PROGRESS:
+            print("PASS replay "+m, file=sys.stderr, flush=True)
     paths = {}
     for module, name, *targets in QUERIES:
         p = run("lean", "-DwarningAsError=true", "--run", HERE/"Paths.lean",
@@ -160,6 +178,8 @@ def audit(repo, build, plan):
         for line, t in zip(p[1:], targets):
             require(line.startswith(name+" -body-> ") and line.endswith(t), line)
         paths[name] = p
+        if PROGRESS:
+            print("PASS paths "+name, file=sys.stderr, flush=True)
     return {**plan, "package_revisions": {p["name"]: p["rev"] for p in actual},
             "axioms": {n: ALLOWED for n in AXIOMS}, "replayed": REPLAY,
             "paths": paths}
