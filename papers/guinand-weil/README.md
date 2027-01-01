@@ -114,3 +114,7 @@ The review covered the classical attribution and normalization, trace interpreta
 - [Connes](https://arxiv.org/abs/math/9811068) and [Meyer](https://arxiv.org/abs/math/0412277) supply context for the spectral question. The construction here works with diagonal graded blocks and finite residue matrices. Its joint limit is a comparison of sums.
 
 The defensible paper contribution is the reproducible combination of these constructions and an explicit, height-uniform specialization to four support windows. The new Lean proof is a short corollary. This review establishes substantial overlap and does not establish priority or a journal's threshold for novelty.
+
+### Arithmetic tensor curve comparison added 31 December 2026
+
+The revised Section 1.2 and reference to Family 389 compare (11) against [Paper IV, full trace formula](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/IV/paper.tex#L2533-L2543). The negative sign applies to the pair of orientations. Neither this weight nor interpreting a trace spectrally is a novelty claim. The [source audit](../../research/tensor-audit/) distinguishes the two Lean routes, the guide's historical inputs and the limits of the comparison. Theorems 1–5 and their Curvy proofs are unchanged. No upstream result is imported.
