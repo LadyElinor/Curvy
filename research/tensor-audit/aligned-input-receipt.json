@@ -1,5 +1,5 @@
 {
-  "checkpoint": "aligned-stage-input-closures-rich-energization",
+  "checkpoint": "aligned-stage-full-transferproof",
   "date": "2027-01-01",
   "upstream": {
     "repository": "openai/math",
@@ -16,18 +16,19 @@
     "OAI.NumberTheory.Langlands.ArithmeticIntersections.RecoveryClosure",
     "OAI.NumberTheory.Langlands.ArithmeticIntersections.ClosureKernel",
     "OAI.NumberTheory.Langlands.ArithmeticIntersections.RichClosure",
-    "OAI.NumberTheory.Langlands.ArithmeticIntersections.Packet.EnergizationClosure"
+    "OAI.NumberTheory.Langlands.ArithmeticIntersections.Packet.EnergizationClosure",
+    "OAI.NumberTheory.Langlands.ArithmeticIntersections.Tape.Label.Phase.TransferProof"
   ],
   "source_plan": {
-    "modules": 1477,
-    "source_blobs": 1477,
+    "modules": 1497,
+    "source_blobs": 1497,
     "external_names": 234,
     "manifest_sha256": "b0848e3682e0e50761a717d4ea92a40321db8d695a22d3790b3e8b8b13814168",
-    "emitted_plan_sha256": "792e2790569ae8d3fe80f1f7cd2dc29a7d1af20379c02c1a4614b95e112a3f43",
+    "emitted_plan_sha256": "628fb7a8ba18eed7c981d29d2f63eeed6706ef812ead85733d06155124225d62",
     "normal_optimized_byte_identical": true
   },
   "build": {
-    "lake_targets": 3766,
+    "lake_targets": 4885,
     "warnings_as_errors": true,
     "passed": [
       "HaveTapeSource.Source",
@@ -38,9 +39,11 @@
       "RecoveryClosure",
       "ClosureKernel",
       "RichClosure",
-      "Packet.EnergizationClosure"
+      "Packet.EnergizationClosure",
+      "Tape.Label.Phase.TransferProof"
     ],
-    "rich_and_energization": "passed in a resource-aware isolated build"
+    "rich_and_energization": "passed in a resource-aware isolated build",
+    "transferproof": "passed in a resource-aware isolated build"
   },
   "axioms": {
     "HaveTapeSource.proved": ["propext", "Classical.choice", "Quot.sound"],
@@ -52,7 +55,8 @@
     "KernelAPI.proved": ["propext", "Classical.choice", "Quot.sound"],
     "epochTheoryPlus": ["propext", "Classical.choice", "Quot.sound"],
     "Packet.certification": ["propext", "Classical.choice", "Quot.sound"],
-    "Packet.energization": ["propext", "Classical.choice", "Quot.sound"]
+    "Packet.energization": ["propext", "Classical.choice", "Quot.sound"],
+    "Tape.Label.Phase.aligned_stage": ["propext", "Classical.choice", "Quot.sound"]
   },
   "replay": {
     "method": "LeanChecker.replayFromImports via ReplayExact.lean",
@@ -65,7 +69,8 @@
       "RecoveryClosure",
       "ClosureKernel",
       "RichClosure",
-      "Packet.EnergizationClosure"
+      "Packet.EnergizationClosure",
+      "Tape.Label.Phase.TransferProof"
     ]
   },
   "path_checks": {
@@ -77,13 +82,14 @@
       "Arith.ReversalAPI.proved -> envelopeAPI, ReversalBuild.reversalAPI",
       "recoveryTheory -> Recovery.recovery -> exists_approx, trim",
       "KernelAPI.proved -> CoreAPI.proved, GermAPI.proved, KernelAPI.of_tests",
-      "Packet.energization -> Packet.certification"
+      "Packet.energization -> Packet.certification",
+      "Tape.Label.Phase.aligned_stage -> Packet.energization, epochTheoryPlus"
     ],
     "all_allowed_axioms": true
   },
   "controls": {
-    "normal": "PASS aligned-input controls roots=9",
-    "optimized": "PASS aligned-input controls roots=9"
+    "normal": "PASS aligned-input controls roots=10",
+    "optimized": "PASS aligned-input controls roots=10"
   },
-  "boundary": "This is a compiled and replayed input-closure checkpoint. It still does not compile or prove TransferProof.aligned_stage or HaveTapeTransfer.ClosureTransfer. No Curvy arithmetic identification, RH, GRH, positivity, or independent global spectrum follows."
+  "boundary": "This is a compiled and replayed TransferProof checkpoint. HaveTapeTransfer.ClosureTransfer remains source-inspected and uncompiled. No Curvy arithmetic identification, all-prime reciprocity, RH, GRH, positivity, independent global spectrum, or finite-cutoff transport follows."
 }

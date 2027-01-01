@@ -15,6 +15,7 @@ roots = [
     BASE / "ClosureKernel.lean",
     BASE / "RichClosure.lean",
     BASE / "Packet/EnergizationClosure.lean",
+    BASE / "Tape/Label/Phase/TransferProof.lean",
 ]
 
 required = {
@@ -27,6 +28,7 @@ required = {
     "ClosureKernel.lean": ["KernelAPI.proved", "CoreAPI.proved", "GermAPI.proved", "KernelAPI.of_tests"],
     "RichClosure.lean": ["epochTheoryPlus", "Packet.outcomeAPI", "Arith.EvalRank.proved"],
     "EnergizationClosure.lean": ["certification", "energization", "Energization"],
+    "TransferProof.lean": ["aligned_stage", "Packet.energization", "epochTheoryPlus"],
 }
 
 for path in roots:
@@ -40,6 +42,6 @@ assert "aligned_stage" in transfer_text
 assert "HaveTapeSource.proved" in transfer_text
 assert "Packet.energization" in transfer_text
 
-# The compiled slice is intentionally below the full aligned-stage root.
-assert not any("TransferProof.lean" == p.name for p in roots)
+# The full aligned-stage root is included in this checkpoint.
+assert any("TransferProof.lean" == p.name for p in roots)
 print(f"PASS aligned-input controls roots={len(roots)}")

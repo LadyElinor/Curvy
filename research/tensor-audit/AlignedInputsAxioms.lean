@@ -9,6 +9,7 @@ public import OAI.NumberTheory.Langlands.ArithmeticIntersections.RecoveryClosure
 public import OAI.NumberTheory.Langlands.ArithmeticIntersections.ClosureKernel
 public import OAI.NumberTheory.Langlands.ArithmeticIntersections.RichClosure
 public import OAI.NumberTheory.Langlands.ArithmeticIntersections.Packet.EnergizationClosure
+public import OAI.NumberTheory.Langlands.ArithmeticIntersections.Tape.Label.Phase.TransferProof
 
 /-! Axiom surface for the compiled aligned-stage input closures.
 
@@ -26,3 +27,4 @@ stage and transfer remain separate source-only boundaries. -/
 #print axioms OAI.NumberTheory.Langlands.ArithmeticIntersections.epochTheoryPlus
 #print axioms OAI.NumberTheory.Langlands.ArithmeticIntersections.Packet.certification
 #print axioms OAI.NumberTheory.Langlands.ArithmeticIntersections.Packet.energization
+#print axioms OAI.NumberTheory.Langlands.ArithmeticIntersections.Tape.Label.Phase.aligned_stage

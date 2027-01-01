@@ -14,6 +14,7 @@ audit.ROOTS = [
     audit.A + "ClosureKernel",
     audit.A + "RichClosure",
     audit.A + "Packet.EnergizationClosure",
+    audit.A + "Tape.Label.Phase.TransferProof",
 ]
 
 if __name__ == "__main__":
