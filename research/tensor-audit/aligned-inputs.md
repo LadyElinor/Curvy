@@ -8,9 +8,9 @@ Mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612`.
 
 ## Verified slice
 
-The ten roots below compiled with `-DautoImplicit=false -DwarningAsError=true`
+The eleven roots below compiled with `-DautoImplicit=false -DwarningAsError=true`
 under a resource-aware isolated Lake build. The full `TransferProof` target
-completed all 4,885 jobs after the earlier resource-exhaustion attempt was moved
+completed all 4,886 jobs after the earlier resource-exhaustion attempt was moved
 off the nearly-full workspace filesystem.
 
 * `HaveTapeSource.Source`
@@ -23,10 +23,11 @@ off the nearly-full workspace filesystem.
 * `RichClosure`
 * `Packet.EnergizationClosure`
 * `Tape.Label.Phase.TransferProof`
+* `HaveTapeTransfer.ClosureTransfer`
 
-The source-plan closure has 1,497 pinned upstream source blobs and 234 external
+The source-plan closure has 1,498 pinned upstream source blobs and 234 external
 import names. Normal and `python -O` plans are byte-identical (SHA-256
-`628fb7a8ba18eed7c981d29d2f63eeed6706ef812ead85733d06155124225d62`; manifest
+`5d4501b67260beaf9185baab2ae1991eae931d0818e087eb6cf658869e982f49`; manifest
 SHA-256 `b0848e3682e0e50761a717d4ea92a40321db8d695a22d3790b3e8b8b13814168`).
 The static controls pass in both modes. The exact receipt is
 `aligned-input-receipt.json`.
@@ -34,19 +35,20 @@ The static controls pass in both modes. The exact receipt is
 ## Independent checks
 
 `ReplayExact.lean` invokes the pinned compiler's
-`LeanChecker.replayFromImports` for each of the ten roots; all ten emitted
+`LeanChecker.replayFromImports` for each of the eleven roots; all eleven emitted
 `PASS replay` and exited successfully. A separate `Paths.lean` reference-graph
 scan found only `propext`, `Classical.choice`, and `Quot.sound` for the audited
 theorems, including `epochTheoryPlus`, `Packet.certification`, and
 `Packet.energization`, and `Tape.Label.Phase.aligned_stage`; the aligned-stage
 path reaches the compiled energization and epoch-richness closures. No `sorryAx`
-or project-added axiom was found.
+or project-added axiom was found. `HaveTapeTransfer.proved` also replays and its
+path reaches `Tape.Label.Phase.aligned_stage`.
 
 ## What remains open
 
-`RichClosure.epochTheoryPlus`, `Packet.EnergizationClosure.energization`, and
-`TransferProof.aligned_stage` are now compiled and replayed.
-`HaveTapeTransfer.ClosureTransfer` remains source-inspected and uncompiled. The
+`RichClosure.epochTheoryPlus`, `Packet.EnergizationClosure.energization`,
+`TransferProof.aligned_stage`, and `HaveTapeTransfer.proved` are now compiled
+and replayed. The
 upstream theorem still assumes a coherent ambient phase,
 reversal, horizon and all-width wire family. This checkpoint does not identify
 those data with Curvy's discriminant-229 factors, and it establishes no RH,
@@ -71,5 +73,6 @@ lake build OAI.NumberTheory.Langlands.ArithmeticIntersections.HaveTapeSource.Sou
   OAI.NumberTheory.Langlands.ArithmeticIntersections.ClosureKernel \
   OAI.NumberTheory.Langlands.ArithmeticIntersections.RichClosure \
   OAI.NumberTheory.Langlands.ArithmeticIntersections.Packet.EnergizationClosure \
-  OAI.NumberTheory.Langlands.ArithmeticIntersections.Tape.Label.Phase.TransferProof
+  OAI.NumberTheory.Langlands.ArithmeticIntersections.Tape.Label.Phase.TransferProof \
+  OAI.NumberTheory.Langlands.ArithmeticIntersections.HaveTapeTransfer.ClosureTransfer
 ```
