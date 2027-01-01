@@ -1,0 +1,86 @@
+{
+  "axiom_reports": [
+    "'Calibration.defect' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Calibration.calibrated_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Calibration.shift' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Calibration.refinement' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Calibration.noImpulse' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'main' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "compiler": "5045d0056413266e57c625dcd7c365b10e377c52",
+  "controls": {
+    "mutants": 4,
+    "ratio_triples": 64,
+    "samples": 243
+  },
+  "fixture": [
+    "exposed declarations=5 axioms=#[]",
+    "exposed -type-> Claim",
+    "unreached bystander",
+    "exposed -body-> _private.Fixture.0.hidden -body-> True.intro"
+  ],
+  "inspected_blobs": {
+    "lean/OAI/NumberTheory/Langlands/ArithmeticIntersections/ArtinClosure.lean": "e119bc0214041c9ec8f4f617ad12e030cb76225b",
+    "lean/OAI/NumberTheory/Langlands/ArithmeticIntersections/ArtinCompare.lean": "96269c3bb4e7f254edbeb623225a02c918a84e7d",
+    "lean/OAI/NumberTheory/Langlands/ArithmeticIntersections/ArtinComparison/ArtinAPI.lean": "434486dbfa60a60359174592ed81196cb1a98c83",
+    "lean/OAI/NumberTheory/Langlands/ArithmeticIntersections/ModeWave.lean": "33098b08ed4394c7852274a0b13e81dc28b5a2f9",
+    "lean/OAI/NumberTheory/Langlands/ArtinAPI.lean": "7808ac6e8ccfc1d425199fb4fd4d3a141eff7a45",
+    "lean/OAI/NumberTheory/Langlands/ArtinClosure.lean": "63cfab4ae593a04b509957227b31c18542cd4d32",
+    "lean/OAI/NumberTheory/Langlands/ArtinImpl.lean": "2c7c2cba109a045c5d436c5bdb0c25c32fa05c6a",
+    "lean/OAI/NumberTheory/Langlands/Deduction.lean": "75ce5d49a62a4b25e1c6c0605e0209e144dd6072",
+    "lean/OAI/NumberTheory/Langlands/EulerAnalytic.lean": "2e411eb972599549dc53ac6d51fe8e532409dc6e",
+    "lean/OAI/NumberTheory/Langlands/EulerData/LFuncDefs.lean": "67a311a4e69f85dfbbfa9ae5e64b697f9eb64869",
+    "lean/OAI/NumberTheory/Langlands/Explicit/Recurrence.lean": "c65f512074540a6b3d3351c97e55dde29ec39181",
+    "lean/OAI/NumberTheory/Langlands/Explicit/SpectralDefs.lean": "4b9f43887ba4b3583efe7afcc3532536b79d094f",
+    "lean/OAI/NumberTheory/Langlands/Explicit/Uniqueness.lean": "22094bc145958e963a9b7f0e29816846ffdad869",
+    "lean/OAI/NumberTheory/Langlands/Explicit/Uniqueness/UniquenessAPI.lean": "f7e55450bc256369248f4b13d02fa7929edd1ab5",
+    "lean/OAI/NumberTheory/Langlands/ExplicitData/AnalyticDefs.lean": "4c9a5537b4985b8fc415cdb1081ab487ab5d7160",
+    "lean/OAI/NumberTheory/Langlands/ExplicitData/ExplicitDefs.lean": "03604f1b9de406ae9cd9ec3b525393e4bc2d894d",
+    "lean/OAI/NumberTheory/Langlands/FiniteArtinClosure.lean": "e13cabebf67dc1b352f850d41c34256b2feafaa0",
+    "lean/OAI/NumberTheory/Langlands/FiniteHecke.lean": "9c968818a8a3da2c03291962502b340a683fa13c",
+    "lean/OAI/NumberTheory/Langlands/FrequencyBound/Frequency.lean": "b67394d5a5eca7f5b5bcf182901a61744c016007",
+    "lean/OAI/NumberTheory/Langlands/FundamentalCurve/HaveRegClosure.lean": "6796c3ca60cd66ac5f1140bb7c5b1b813a6347fd",
+    "lean/OAI/NumberTheory/Langlands/FundamentalCurve/Reg/Absolute.lean": "ce8f654e57e0533162397a31cc47ee3a818d39d5",
+    "lean/OAI/NumberTheory/Langlands/FundamentalCurve/Reg/Finish.lean": "eac6b98f1189072616935e240a54a2ddf85439f6",
+    "lean/OAI/NumberTheory/Langlands/FundamentalCurve/Tower/Calibration.lean": "15ffbc3cfac30c743d6b041a0d9efdce0d211e30",
+    "lean/OAI/NumberTheory/Langlands/FundamentalCurve/Wave/Basic.lean": "4adfd1b03e9bf51f63e6c1680a12b82ca05f8858",
+    "lean/OAI/NumberTheory/Langlands/FundamentalCurve/Wave/Freq.lean": "76826e581059f50699b51e0703bcd7a08058ef64",
+    "lean/OAI/NumberTheory/Langlands/FundamentalCurve/Wave/Spectral.lean": "bcd0baa66f058a0fc436af69e4b63b99da6225fd",
+    "lean/OAI/NumberTheory/Langlands/PrimeDefs.lean": "88719226c017329eae71949e8817dacd8f5829f2",
+    "lean/lake-manifest.json": "96a8aea368379c8c445bd622c6b98fde7659f45e",
+    "lean/lean-toolchain": "ba8ebf2dbaf6a668cd2a0e086186d6d569b69ff5",
+    "preprints/The-arithmetic-tensor-curve-December-30-2026/I/paper.tex": "1b4361951840c2bd1d159df1d93dffa85345a864",
+    "preprints/The-arithmetic-tensor-curve-December-30-2026/II/paper.tex": "475eff01c98c482f7e3795aba1fc403ea56bba99",
+    "preprints/The-arithmetic-tensor-curve-December-30-2026/III/paper.tex": "00116dc365da77bdb8b3a66cfd0c850bcfe7c51c",
+    "preprints/The-arithmetic-tensor-curve-December-30-2026/IV/paper.tex": "9f1979ac69181b0b074c399fba1884bea78de129",
+    "preprints/The-arithmetic-tensor-curve-December-30-2026/guide/guide.tex": "6b02af4e05f9a09018feee900c18c3d26042a64f"
+  },
+  "paths": [
+    [
+      "Calibration.defect declarations=2323 axioms=#[propext, Classical.choice, Quot.sound]",
+      "Calibration.defect",
+      "unreached Calibration.shift"
+    ],
+    [
+      "Calibration.calibrated_iff declarations=2328 axioms=#[propext, Classical.choice, Quot.sound]",
+      "Calibration.calibrated_iff -body-> Calibration.defect",
+      "unreached Calibration.shift"
+    ],
+    [
+      "Calibration.shift declarations=2321 axioms=#[propext, Classical.choice, Quot.sound]",
+      "unreached Calibration.defect",
+      "Calibration.shift"
+    ],
+    [
+      "Calibration.refinement declarations=2327 axioms=#[propext, Classical.choice, Quot.sound]",
+      "Calibration.refinement -body-> Calibration.defect",
+      "unreached Calibration.shift"
+    ],
+    [
+      "Calibration.noImpulse declarations=2340 axioms=#[propext, Classical.choice, Quot.sound]",
+      "unreached Calibration.defect",
+      "unreached Calibration.shift"
+    ]
+  ],
+  "source": "a2bbc6fd79ca59f967fa6599169d1e688ca75185"
+}
