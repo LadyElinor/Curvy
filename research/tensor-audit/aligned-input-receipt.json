@@ -1,0 +1,78 @@
+{
+  "checkpoint": "aligned-stage-input-closures",
+  "date": "2027-01-01",
+  "upstream": {
+    "repository": "openai/math",
+    "commit": "a2bbc6fd79ca59f967fa6599169d1e688ca75185",
+    "compiler_commit": "5045d0056413266e57c625dcd7c365b10e377c52",
+    "mathlib_commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+  },
+  "roots": [
+    "OAI.NumberTheory.Langlands.ArithmeticIntersections.HaveTapeSource.Source",
+    "OAI.NumberTheory.Langlands.ArithmeticIntersections.HaveTapeWire.Wire",
+    "OAI.NumberTheory.Langlands.ArithmeticIntersections.HaveReversePlaces.ReversePlaces",
+    "OAI.NumberTheory.Langlands.ArithmeticIntersections.PrimeMotion.ReverseMotionValid",
+    "OAI.NumberTheory.Langlands.ArithmeticIntersections.Arith.ReversalAPI.ReversalClosure",
+    "OAI.NumberTheory.Langlands.ArithmeticIntersections.RecoveryClosure",
+    "OAI.NumberTheory.Langlands.ArithmeticIntersections.ClosureKernel"
+  ],
+  "source_plan": {
+    "modules": 812,
+    "external_names": 153,
+    "pretty_json_sha256": "674a4fb967dcc249ad284d114f037556c63b09505bcf4dfd401bc82d69d778c0",
+    "emitted_plan_sha256": "442296f2ac5c966e4d4d552d8a46e093555a380c37d45c3e351b498aedb98641",
+    "normal_optimized_byte_identical": true
+  },
+  "build": {
+    "lake_targets": 3904,
+    "warnings_as_errors": true,
+    "passed": [
+      "HaveTapeSource.Source",
+      "HaveTapeWire.Wire",
+      "HaveReversePlaces.ReversePlaces",
+      "PrimeMotion.ReverseMotionValid",
+      "Arith.ReversalAPI.ReversalClosure",
+      "RecoveryClosure",
+      "ClosureKernel"
+    ],
+    "rich_and_energization": "not completed: workspace exhausted at 3913/3936 while building the larger dependency graph"
+  },
+  "axioms": {
+    "HaveTapeSource.proved": ["propext", "Classical.choice", "Quot.sound"],
+    "HaveTapeWire.proved": ["propext", "Classical.choice", "Quot.sound"],
+    "HaveReversePlaces.proved": ["propext", "Classical.choice", "Quot.sound"],
+    "Arith.ReversalAPI.proved": ["propext", "Classical.choice", "Quot.sound"],
+    "PrimeMotion.ReverseOf.horizon": ["propext", "Classical.choice", "Quot.sound"],
+    "Recovery.trim": ["propext", "Classical.choice", "Quot.sound"],
+    "KernelAPI.proved": ["propext", "Classical.choice", "Quot.sound"]
+  },
+  "replay": {
+    "method": "LeanChecker.replayFromImports via ReplayExact.lean",
+    "passed": [
+      "HaveTapeSource.Source",
+      "HaveTapeWire.Wire",
+      "HaveReversePlaces.ReversePlaces",
+      "PrimeMotion.ReverseMotionValid",
+      "Arith.ReversalAPI.ReversalClosure",
+      "RecoveryClosure",
+      "ClosureKernel"
+    ]
+  },
+  "path_checks": {
+    "passed_roots": [
+      "HaveTapeSource.proved -> tapeSourceProof, HaveTapeRank.proved, HaveTapeRow.proved, Arith.EvalRank.proved",
+      "HaveTapeWire.proved -> Tape.Label.wire_close, Arith.EvalSimplex.proved, HaveTapeRank.proved",
+      "HaveReversePlaces.proved -> root axiom/path scan",
+      "PrimeMotion.Valid.exists_reverse -> PrimeMotion.Valid.reverse",
+      "Arith.ReversalAPI.proved -> envelopeAPI, ReversalBuild.reversalAPI",
+      "recoveryTheory -> Recovery.recovery -> exists_approx, trim",
+      "KernelAPI.proved -> CoreAPI.proved, GermAPI.proved, KernelAPI.of_tests"
+    ],
+    "all_allowed_axioms": true
+  },
+  "controls": {
+    "normal": "PASS aligned-input controls roots=7",
+    "optimized": "PASS aligned-input controls roots=7"
+  },
+  "boundary": "This is a compiled and replayed input-closure checkpoint. It does not compile or prove TransferProof.aligned_stage, RichClosure.epochTheoryPlus, Packet.EnergizationClosure.energization, or HaveTapeTransfer.ClosureTransfer. No Curvy arithmetic identification, RH, GRH, positivity, or independent global spectrum follows."
+}
