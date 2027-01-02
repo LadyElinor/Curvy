@@ -1,0 +1,65 @@
+{
+  "date": "2027-01-01",
+  "base": "5155e1c6d6546e35bbc4a46b07f9e4dce5df6df6",
+  "source": "a2bbc6fd79ca59f967fa6599169d1e688ca75185",
+  "compiler": "5045d0056413266e57c625dcd7c365b10e377c52",
+  "manifest": "b0848e3682e0e50761a717d4ea92a40321db8d695a22d3790b3e8b8b13814168",
+  "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "matching_package_heads": 9,
+  "roots": {
+    "OAI.NumberTheory.Langlands.ArithmeticIntersections.HaveTapeTransfer.ClosureTransfer": 1498,
+    "OAI.NumberTheory.Langlands.ArithmeticIntersections.IsSpectrum.ZetaMass": 166,
+    "OAI.NumberTheory.Langlands.ArithmeticIntersections.ModesClosure": 205,
+    "OAI.NumberTheory.Langlands.ArithmeticIntersections.Tape.Label.Phase.Height": 1515
+  },
+  "blobs": 1769,
+  "external_names": 362,
+  "plan_normal_and_optimized_sha256": "1b06836852f586f3e21430c4f947764e71303cf592ad6ff29c4628afa62df115",
+  "local_sha256": {
+    "PhaseSpectrum.lean": "5043bc72a9911a28619a3cd59daafcb5c51e6de3576218f70185e4f5e32b1342",
+    "PhaseZetaMass.lean": "e01f195c139da07ea572861bb563886a7c6a6f56516f27a33225ae2f4319696f",
+    "zeta_mass_controls.py": "9ae928c3b99654ea2aa5ddf0b71e3996379fa15037ee4614037334154b6e768b",
+    "zeta_mass_plan.py": "42f4957b13ad5086cbd41a81d88d4ecdb344c4c938cf21cf3382037e49fedff4",
+    "Paths.lean": "690600a27f58c585663ae5e94417fad2686176108b55698f311cabc9d3bc8483",
+    "ReplayExact.lean": "0df5765161c1fb0ca4b0422a82dbf755c009a280adce5ebd0058906e034cd2c9"
+  },
+  "build": "ZetaMass 4005 Lake jobs, PhaseSpectrum and PhaseZetaMass warnings as errors",
+  "axioms": {
+    "phaseZetaAtom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "phaseZetaFinite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "replay_passed": [
+    "OAI.NumberTheory.Langlands.ArithmeticIntersections.IsSpectrum.ModeEuler",
+    "OAI.NumberTheory.Langlands.ExplicitResidue",
+    "OAI.NumberTheory.Langlands.Dirichlet.Dirichlet",
+    "OAI.NumberTheory.Langlands.ArithmeticIntersections.IsSpectrum.ZetaMass",
+    "PhaseSpectrum",
+    "PhaseZetaMass"
+  ],
+  "graph": [
+    "OAI.NumberTheory.Langlands.ArithmeticIntersections.phaseZetaFinite declarations=107263 axioms=#[propext, Classical.choice, Quot.sound]",
+    "OAI.NumberTheory.Langlands.ArithmeticIntersections.phaseZetaFinite -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.phaseZetaAtom",
+    "OAI.NumberTheory.Langlands.ArithmeticIntersections.phaseZetaFinite -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.phaseZetaAtom -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.curvyPhaseSpectrum",
+    "OAI.NumberTheory.Langlands.ArithmeticIntersections.phaseZetaFinite -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.phaseZetaAtom -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.IsSpectrum.zeta_mass",
+    "OAI.NumberTheory.Langlands.ArithmeticIntersections.phaseZetaFinite -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.phaseZetaAtom -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.IsSpectrum.zeta_mass -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.IsSpectrum.mode_mass_order",
+    "OAI.NumberTheory.Langlands.ArithmeticIntersections.phaseZetaFinite -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.phaseZetaAtom -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.IsSpectrum.zeta_mass -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.IsSpectrum.mode_euler",
+    "OAI.NumberTheory.Langlands.ArithmeticIntersections.phaseZetaFinite -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.phaseZetaAtom -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.IsSpectrum.zeta_mass -body-> OAI.NumberTheory.Langlands.Explicit.uniqueness",
+    "OAI.NumberTheory.Langlands.ArithmeticIntersections.phaseZetaFinite -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.phaseZetaAtom -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.IsSpectrum.zeta_mass -body-> OAI.NumberTheory.Langlands.EulerData.residueTheory",
+    "OAI.NumberTheory.Langlands.ArithmeticIntersections.phaseZetaFinite -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.phaseZetaAtom -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.IsSpectrum.zeta_mass -body-> OAI.NumberTheory.Langlands.Dirichlet.continuation",
+    "OAI.NumberTheory.Langlands.ArithmeticIntersections.phaseZetaFinite -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.phaseZetaAtom -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.IsSpectrum.zeta_mass -body-> OAI.NumberTheory.Langlands.Dirichlet.fe",
+    "OAI.NumberTheory.Langlands.ArithmeticIntersections.phaseZetaFinite -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.phaseZetaAtom -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.curvyPhaseSpectrum -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.modesTheory",
+    "OAI.NumberTheory.Langlands.ArithmeticIntersections.phaseZetaFinite -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.phaseZetaAtom -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.curvyPhaseSpectrum -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.HaveTapeTransfer.proved",
+    "unreached RiemannHypothesis"
+  ],
+  "controls": "normal and -O PASS cases=3072 rejected=6 symmetry and projection controls",
+  "curvy_gate": "34 controls with optimization refusal passed, lake missing for Lean 4.36.0",
+  "boundary": "Trivial mode on the line given a phase. No phase existence, full-strip identification, Hecke transfer or RH claim."
+}
