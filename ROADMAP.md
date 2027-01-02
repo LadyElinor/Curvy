@@ -299,3 +299,5 @@ The [bounded research synthesis](docs/research-integration-synthesis.md) maps G1
 **Transfer closure update (1 January 2027).** The same audit now includes `HaveTapeTransfer.proved`: eleven roots, 1,498 pinned source blobs, 234 external names, and eleven exact replays. The transfer closure depends on the verified aligned stage and still does not provide the Curvy arithmetic identification or an independent global spectrum.
 
 **Height-transfer update (1 January 2027).** `Tape.Label.Phase.Height` now compiles and replays `transfer_height_aligned` and `transfer_height` in the same pinned environment: twelve roots, 1,515 pinned source blobs, and only the standard Lean axioms. This verifies the formal height-transfer interface, not a Curvy arithmetic identification or global spectral realization.
+
+**Modes-closure update (1 January 2027).** `ModesClosure.modesTheory` now compiles and replays in the pinned environment: thirteen roots, 1,694 pinned source blobs, and 314 external names. Its proof is checked under the declared signed/resolver/spectral-energy hypotheses; it is not an independent global-spectrum construction and does not imply RH/GRH or positivity.

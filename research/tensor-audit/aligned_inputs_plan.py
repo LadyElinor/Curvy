@@ -17,6 +17,7 @@ audit.ROOTS = [
     audit.A + "Tape.Label.Phase.TransferProof",
     audit.A + "HaveTapeTransfer.ClosureTransfer",
     audit.A + "Tape.Label.Phase.Height",
+    audit.A + "ModesClosure",
 ]
 
 if __name__ == "__main__":
