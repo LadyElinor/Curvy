@@ -1,0 +1,202 @@
+{
+  "date": "2027-01-02",
+  "upstream": "a2bbc6fd79ca59f967fa6599169d1e688ca75185",
+  "upstream_main_at_check": "a2bbc6fd79ca59f967fa6599169d1e688ca75185",
+  "compiler": "5045d0056413266e57c625dcd7c365b10e377c52",
+  "lean": "4.34.1",
+  "release_sha256": "47bf4bbd78f70c2e9670598ab7124d92b6efb7330ff33e5fbb4030f6fd72e4e4",
+  "manifest_sha256": "b0848e3682e0e50761a717d4ea92a40321db8d695a22d3790b3e8b8b13814168",
+  "dependencies": {
+    "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+    "plausible": "118aa17ee84656b8bd727fef7c458ee8c833385c",
+    "LeanSearchClient": "ddf04cf3949fa556442341e87d47f9f6e6074707",
+    "importGraph": "e928b72544873815af278d38681b31c0293588e3",
+    "proofwidgets": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5",
+    "aesop": "355695d523e41d0554926416cba2a2b3544fbbc9",
+    "Qq": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259",
+    "batteries": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2",
+    "Cli": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+  },
+  "family389_source_sha256": {
+    "guide/guide.tex": "9a5f5b17b3909fff644ba2fbe19a37ac8ef55e6063d5783387d28d067074ce95",
+    "I/paper.tex": "75024a426419d06ab594ea704c799efc0fc2699840c9c6ac4eeda939b87fbd7e",
+    "II/paper.tex": "e603578c570093132890cac321358c30d726c05d6780c49896318b252b1e27a2",
+    "III/paper.tex": "b91cc953805384bdb40b88845d15b043703fe7b963bc179791292d2ce37932c0",
+    "IV/paper.tex": "7c8a2fe9c91de4f409d17ea79434ba479981a46e3814f0ab96e189df389de821"
+  },
+  "base": "e8ae181e3e7cca28b0819b8d389b0e8f985eb05e",
+  "base_tree": "bcae4d806cadf1775aa4f576f0abfc00ae19e763",
+  "sha256": {
+    "EnergyCap.lean": "edcc525c17a25305c3403b2e53a0cd912fc7045b19d772ff72e99592987e0dc9",
+    "HorizonChange.lean": "2de3215c2ad9c02d0dc3f0738494e0e8f1e640056a7f0c71ff3dceb6f37881d9",
+    "WireBilling.lean": "91c479107ce334596e6b8eb08f3d196068b6b9d74f953b805c8f15e7b7b36dcd",
+    "verify_wire.sh": "fd14aed673be54e39bbb94965796167935f194f8ca72663502d86ab8eb94905e",
+    "wire_controls.py": "fb3da4143930867ddcd8c4e2fa90b5b568c6a2804c27546143d5029ac19063bc",
+    "Paths.lean": "690600a27f58c585663ae5e94417fad2686176108b55698f311cabc9d3bc8483",
+    "ReplayExact.lean": "0df5765161c1fb0ca4b0422a82dbf755c009a280adce5ebd0058906e034cd2c9",
+    "Headers.lean": "823bb2d740038b02ad84d7fad1d56f3a1793b462dcffc63558b9e1485a8a0940",
+    "slice.py": "3168b01324b658c3362c9fb5eeee80372f8cc3c78c51e186424eb8c3bcba3e45",
+    "check.py": "2a801181dcfa65d3d583be66e72557c17e10f85e4720b8e32a03ea51a7421d8f",
+    "wire-energy.md": "883e3546ff94c7226f4ff32c17ee2fc86732230232f17150fb253168c5e13746"
+  },
+  "plan": {
+    "sha256": "db208d96a2a4acc44f2dd673ea4a59d62cf911e04aec997f80c4fe8c936fe716",
+    "roots": {
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.HaveHorizonFrob": 687,
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Price.Billed": 274
+    },
+    "source_count": 848,
+    "external_names": 344
+  },
+  "invocation": "MATHLIB_CACHE_DIR=/tmp/mathcache bash Curvy/research/tensor-audit/verify_wire.sh > full.log 2>&1",
+  "log_sha256": "da42aed3cb985f790eb6373025e0c931f4d9df7d2c25ecdcd1e589bc3da8c3d2",
+  "build": "Build completed successfully (5202 jobs).",
+  "axioms": "'OAI.NumberTheory.Langlands.ArithmeticIntersections.Price.curvyScaleTest' depends on axioms: [propext, Classical.choice, Quot.sound] 'OAI.NumberTheory.Langlands.ArithmeticIntersections.Price.curvyStepBound' depends on axioms: [propext, Classical.choice, Quot.sound] 'OAI.NumberTheory.Langlands.ArithmeticIntersections.Price.curvyEndpoint' depends on axioms: [propext, Classical.choice, Quot.sound] 'OAI.NumberTheory.Langlands.ArithmeticIntersections.Price.curvyUniformCap' depends on axioms: [propext, Classical.choice, Quot.sound] 'OAI.NumberTheory.Langlands.ArithmeticIntersections.curvyHorizonTail' depends on axioms: [propext, Classical.choice, Quot.sound] 'OAI.NumberTheory.Langlands.ArithmeticIntersections.curvyHorizonChange' depends on axioms: [propext, Classical.choice, Quot.sound] 'OAI.NumberTheory.Langlands.ArithmeticIntersections.curvyPuncture' depends on axioms: [propext, Classical.choice, Quot.sound] 'OAI.NumberTheory.Langlands.ArithmeticIntersections.Price.curvyBilling' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "replay": [
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.EnergyProfile",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Arith.Bundle.HeightExcess",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Price.StepBound",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Price.Wire",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Height",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Price.Billed",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.HorizonLaw",
+    "PASS replay OAI.NumberTheory.Langlands.ArtinLaw",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Horizon",
+    "PASS replay OAI.NumberTheory.Langlands.WeilClosure",
+    "PASS replay OAI.NumberTheory.Langlands.PNT.ClosureEuler",
+    "PASS replay OAI.NumberTheory.Langlands.GlobalTateClosure",
+    "PASS replay OAI.NumberTheory.Langlands.PNT.HeckeVP.HeckeRegion",
+    "PASS replay OAI.NumberTheory.Langlands.PNT.Hecke",
+    "PASS replay OAI.NumberTheory.Langlands.PNT.ChebStep.Price",
+    "PASS replay OAI.NumberTheory.Langlands.PNT.ChebStep.PriceBound",
+    "PASS replay OAI.NumberTheory.Langlands.PNT.Price",
+    "PASS replay OAI.NumberTheory.Langlands.PNT.ClosureChebotarev",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.HaveHorizonFrob",
+    "PASS replay EnergyCap",
+    "PASS replay HorizonChange",
+    "PASS replay WireBilling"
+  ],
+  "queries": {
+    "Uniform": {
+      "sha256": "6d4cec56923ebd2ea80ddc35dbfb71e053ef88f40fa138a4082fe59e384ae142",
+      "omit_prefix": "OAI.NumberTheory.Langlands.",
+      "rows": [
+        "ArithmeticIntersections.Price.curvyUniformCap declarations=42654 axioms=#[propext, Classical.choice, Quot.sound]",
+        "ArithmeticIntersections.Price.curvyUniformCap -body-> ArithmeticIntersections.Price.curvyEndpoint",
+        "ArithmeticIntersections.Price.curvyUniformCap -body-> ArithmeticIntersections.Price.curvyStepBound",
+        "ArithmeticIntersections.Price.curvyUniformCap -body-> ArithmeticIntersections.Price.curvyStepBound -body-> ArithmeticIntersections.Price.step_bound",
+        "ArithmeticIntersections.Price.curvyUniformCap -body-> ArithmeticIntersections.Price.curvyStepBound -body-> ArithmeticIntersections.Price.Billed.pays",
+        "unreached ArithmeticIntersections.Price.Preliminary.billing",
+        "unreached ArithmeticIntersections.Price.Billed.energyCap",
+        "unreached ArithmeticIntersections.Price.IsSlots.step_rational",
+        "unreached ArithmeticIntersections.PrimeMotion.Valid.existsWireLaw",
+        "unreached ArithmeticIntersections.EpochTheory.stage",
+        "unreached ArithmeticIntersections.Packet.Energization.exists_energized",
+        "unreached ArithmeticIntersections.Packet.Stage.Energized.slot_eq"
+      ]
+    },
+    "Change": {
+      "sha256": "9b1cc1b4f3f06bf70be8de6d5aac3c67ce1719c573c528df1bb39653814ea7ee",
+      "omit_prefix": "OAI.NumberTheory.Langlands.",
+      "rows": [
+        "ArithmeticIntersections.curvyHorizonChange declarations=32965 axioms=#[propext, Classical.choice, Quot.sound]",
+        "ArithmeticIntersections.curvyHorizonChange -body-> ArithmeticIntersections.curvyHorizonTail",
+        "ArithmeticIntersections.curvyHorizonChange -body-> ArithmeticIntersections.horizonSum",
+        "unreached ArithmeticIntersections.horizonFrob",
+        "unreached PNT.Chebotarev.standard"
+      ]
+    },
+    "Billing": {
+      "sha256": "e773e31ff021f8dc96f84f3a68a38380c1d20abff727ca7e647e7ae86de9a7a0",
+      "omit_prefix": "OAI.NumberTheory.Langlands.",
+      "rows": [
+        "ArithmeticIntersections.Price.curvyBilling declarations=108378 axioms=#[propext, Classical.choice, Quot.sound]",
+        "ArithmeticIntersections.Price.curvyBilling -body-> ArithmeticIntersections.Price.Preliminary.billing",
+        "ArithmeticIntersections.Price.curvyBilling -body-> ArithmeticIntersections.Price.Preliminary.billing -body-> ArithmeticIntersections.Price.Preliminary.goodWire_of_grouping",
+        "ArithmeticIntersections.Price.curvyBilling -body-> ArithmeticIntersections.Price.Preliminary.billing -body-> ArithmeticIntersections.Price.Billed.energyCap",
+        "ArithmeticIntersections.Price.curvyBilling -body-> ArithmeticIntersections.Price.Preliminary.billing -body-> ArithmeticIntersections.Price.Billed.bumps",
+        "ArithmeticIntersections.Price.curvyBilling -body-> ArithmeticIntersections.Price.Preliminary.billing -body-> ArithmeticIntersections.Price.Billed.bumps -body-> ArithmeticIntersections.Price.Billed.finite_step",
+        "ArithmeticIntersections.Price.curvyBilling -body-> ArithmeticIntersections.Price.Preliminary.billing -body-> ArithmeticIntersections.Price.Billed.bumps -body-> ArithmeticIntersections.Price.Billed.finite_step -body-> ArithmeticIntersections.Price.IsSlots.step_rational",
+        "ArithmeticIntersections.Price.curvyBilling -body-> ArithmeticIntersections.Price.Preliminary.billing -body-> ArithmeticIntersections.Price.Billed.bumps -body-> ArithmeticIntersections.Price.Billed.finite_step -body-> ArithmeticIntersections.Price.IsSlots.step_rational -body-> ArithmeticIntersections.Price.step_bound",
+        "ArithmeticIntersections.Price.curvyBilling -body-> ArithmeticIntersections.Price.Preliminary.billing -body-> ArithmeticIntersections.Palette.ArtinColors.horizon",
+        "ArithmeticIntersections.Price.curvyBilling -body-> ArithmeticIntersections.Price.Preliminary.billing -body-> ArithmeticIntersections.Palette.ArtinColors.horizon -body-> ArithmeticIntersections.HaveHorizonFrob.law_good",
+        "ArithmeticIntersections.Price.curvyBilling -body-> ArithmeticIntersections.Price.Preliminary.billing -body-> ArithmeticIntersections.Palette.ArtinColors.valid -body-> ArithmeticIntersections.HaveHorizonFrob.finite",
+        "ArithmeticIntersections.Price.curvyBilling -body-> ArithmeticIntersections.Price.Preliminary.billing -body-> ArithmeticIntersections.PrimeMotion.Valid.existsWireLaw",
+        "ArithmeticIntersections.Price.curvyBilling -body-> ArithmeticIntersections.Price.Preliminary.billing -body-> ArithmeticIntersections.PrimeMotion.Valid.existsWireLaw -body-> _private.ArithmeticIntersections.Height.0.ArithmeticIntersections.family_energy -body-> ArithmeticIntersections.EpochTheory.stage",
+        "ArithmeticIntersections.Price.curvyBilling -body-> ArithmeticIntersections.Price.Preliminary.billing -body-> ArithmeticIntersections.PrimeMotion.Valid.existsWireLaw -body-> _private.ArithmeticIntersections.Height.0.ArithmeticIntersections.family_energy -body-> ArithmeticIntersections.Packet.Energization.exists_energized",
+        "ArithmeticIntersections.Price.curvyBilling -body-> ArithmeticIntersections.Price.Preliminary.billing -body-> ArithmeticIntersections.PrimeMotion.Valid.existsWireLaw -body-> _private.ArithmeticIntersections.Height.0.ArithmeticIntersections.family_energy -body-> ArithmeticIntersections.Packet.Stage.Energized.slot_eq",
+        "ArithmeticIntersections.Price.curvyBilling -body-> ArithmeticIntersections.haveHorizonFrob",
+        "ArithmeticIntersections.Price.curvyBilling -body-> ArithmeticIntersections.haveHorizonFrob -body-> ArithmeticIntersections.horizonFrob",
+        "ArithmeticIntersections.Price.curvyBilling -body-> ArithmeticIntersections.haveHorizonFrob -body-> PNT.chebotarev",
+        "ArithmeticIntersections.Price.curvyBilling -body-> ArithmeticIntersections.haveHorizonFrob -body-> PNT.chebotarev -body-> PNT.heckePNT -body-> PNT.eulerPNT -body-> weilFormula",
+        "unreached ArithmeticIntersections.curvyPuncture",
+        "unreached ArithmeticIntersections.HaveHorizonFrob.law"
+      ]
+    },
+    "Puncture": {
+      "sha256": "1ca225e71c60823c15116b88d092e53e4c6460538cb470022b6500452b6c3592",
+      "omit_prefix": "OAI.NumberTheory.Langlands.",
+      "rows": [
+        "ArithmeticIntersections.curvyPuncture declarations=106117 axioms=#[propext, Classical.choice, Quot.sound]",
+        "ArithmeticIntersections.curvyPuncture -body-> ArithmeticIntersections.curvyHorizonChange",
+        "ArithmeticIntersections.curvyPuncture -body-> ArithmeticIntersections.haveHorizonFrob",
+        "ArithmeticIntersections.curvyPuncture -body-> ArithmeticIntersections.HaveHorizonFrob.law",
+        "ArithmeticIntersections.curvyPuncture -body-> ArithmeticIntersections.haveHorizonFrob -body-> ArithmeticIntersections.horizonFrob",
+        "ArithmeticIntersections.curvyPuncture -body-> ArithmeticIntersections.haveHorizonFrob -body-> PNT.chebotarev",
+        "ArithmeticIntersections.curvyPuncture -body-> ArithmeticIntersections.haveHorizonFrob -body-> PNT.chebotarev -body-> PNT.heckePNT -body-> PNT.eulerPNT -body-> weilFormula",
+        "unreached ArithmeticIntersections.HaveHorizonFrob.law_good",
+        "unreached ArithmeticIntersections.Price.Preliminary.billing"
+      ]
+    },
+    "Chebotarev": {
+      "sha256": "86cca0f2d7447da84c9337e015489abac68022f5990c2735b9b39729f60569a2",
+      "omit_prefix": "OAI.NumberTheory.Langlands.",
+      "rows": [
+        "PNT.chebotarev declarations=104441 axioms=#[propext, Classical.choice, Quot.sound]",
+        "PNT.chebotarev -body-> PNT.ChebStep.qualitative",
+        "PNT.chebotarev -body-> PNT.HeckeVP.finite_law",
+        "PNT.chebotarev -body-> PNT.pricedReciprocity",
+        "PNT.chebotarev -body-> PNT.pricedReciprocity -body-> PNT.ChebStep.priced",
+        "PNT.chebotarev -body-> PNT.heckePNT",
+        "PNT.chebotarev -body-> PNT.heckePNT -body-> PNT.HeckeVP.law",
+        "PNT.chebotarev -body-> PNT.heckePNT -body-> PNT.eulerPNT",
+        "PNT.chebotarev -body-> PNT.heckePNT -body-> PNT.eulerPNT -body-> weilFormula",
+        "PNT.chebotarev -body-> PNT.heckePNT -body-> globalTate",
+        "PNT.chebotarev -body-> PNT.pricedReciprocity -body-> globalReciprocity",
+        "PNT.chebotarev -body-> PNT.pricedReciprocity -body-> localReciprocity",
+        "PNT.chebotarev -body-> PNT.pricedReciprocity -body-> localRamificationLaw",
+        "PNT.chebotarev -body-> PNT.heckePNT -body-> OAI.Analysis.Langlands.hadamard",
+        "unreached ArithmeticIntersections.haveHorizonFrob",
+        "unreached ArithmeticIntersections.Price.Preliminary.billing"
+      ]
+    }
+  },
+  "controls": [
+    "3600 threshold cases; 1146 scale and 407 rate mutants exposed",
+    "31160 support cases; fixed edits, endpoint and moving-test controls",
+    "48 inertia cases; wrong order detected on 24 even returns",
+    "PASS 34 Curvy controls and optimization refusals"
+  ],
+  "paper": {
+    "sha256": {
+      "README.md": "403a9982ade0c3ff15ec140c662c67f305f5ca1dd63fbbb2975382c680aa8e94",
+      "guinand-weil.tex": "b46e124f9926bf7d4cf994d8da9f76c585a4795d3de4bbe35fb4c3bfff48e79b",
+      "guinand-weil.pdf": "8c5ecf5fbfe11f61a2cb97d87f22941ca75ea08a97d12bd0836f4b91eb108fa8"
+    },
+    "commands": [
+      "mkdir -p texbuild",
+      "export TEXMF=\"{$PWD/texbuild,/usr/share/texmf,/usr/share/texlive/texmf-dist}\"",
+      "export TEXMFCNF=/usr/share/texlive/texmf-dist/web2c",
+      "export TEXFORMATS=\"$PWD/texbuild//:\"",
+      "export SOURCE_DATE_EPOCH=1798848000",
+      "export TEXFONTMAPS=\"$PWD/texbuild//:\"",
+      "(cd texbuild && pdftex -ini -etex -jobname=pdflatex -progname=pdflatex -halt-on-error pdflatex.ini)",
+      "cat /usr/share/texmf/fonts/map/dvips/lm/lm.map /usr/share/texlive/texmf-dist/fonts/map/dvips/amsfonts/*.map >texbuild/pdftex.map",
+      "cd Curvy",
+      "latexmk -g -pdf -halt-on-error -outdir=.lake/paper papers/guinand-weil/guinand-weil.tex",
+      "cmp .lake/paper/guinand-weil.pdf papers/guinand-weil/guinand-weil.pdf"
+    ],
+    "checks": "Repeated build matched. No TeX warnings or overfull boxes. Nine pages, 66 links, equations 1 through 21. Source from analytic proof to bibliography unchanged."
+  },
+  "boundary": "Selected modules replayed against imports. No recursive replay, RH or Hecke RH endpoint, or transport of finite windows. EpochTheory and Energization remain inputs to curvyBilling. Curvy library/scripts/pins unchanged, prior clean gate in emitter-receipt.json. Editorial draft and isolated Lean 4.34.1 audit only."
+}
