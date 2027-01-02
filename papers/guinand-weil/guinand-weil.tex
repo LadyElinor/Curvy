@@ -35,7 +35,7 @@
 {\LARGE\bfseries Finite windows and graded traces for the\\[4pt]
 Guinand--Weil explicit formula in Lean 4\par}
 \vspace{10pt}
-{\small Revised review draft \enspace $\cdot$ \enspace 31 December 2026}
+{\small Revised review draft \enspace $\cdot$ \enspace 2 January 2027}
 \end{center}
 
 \begin{abstract}
@@ -121,7 +121,7 @@ $\int_\R h(u)e^{-\ii ut}\dd u=2\pi g(t)$.
 This accounts for the change in sampling scale and the disappearance
 of $1/(2\pi)$ from the prime sum.
 
-Two Lean comparisons are particularly close. In the code accompanying
+Several Lean developments give related formulas. In the code accompanying
 Alp\"oge and Furman \cite{af}, Zeta23 proves
 \code{EF_lit_zetaZeroConfig} for complex $C_c^2$ tests
 \cite{zeta23}. It states summability and an equality of sums for the
@@ -132,6 +132,19 @@ tests, with a multiplicity function on all of $\C$. Thus both a formal
 explicit formula and a formulation using \code{HasSum} have precedents.
 Curvy builds its contour argument on Mathlib \cite{mathlib} without
 importing either project. Its scalar theorem has narrower hypotheses.
+
+OpenAI's Lean library \cite{weilcode} proves a general formula
+for Euler data with continuation, a functional equation and a completion
+expressible as a quotient of entire functions of order at most one.
+Its \code{WeilFormula.formula} sums signed orders over $\C$ against
+the Laplace transform at $z-1/2$. The sum equals the negative of
+\code{EulerData.trace}. Expanding the two halves gives a positive
+log-conductor term at zero and subtracts the two oriented prime terms.
+The test predicate requires continuity, compact support, a Lipschitz
+bound at zero and quadratic decay of the transform on each vertical
+line. Our comparison concerns the statements. A formal specialization
+would also have to identify the completed data and relate the test
+predicates.
 
 Connes \cite{connes} treats an adelic trace formula and Meyer
 \cite{meyer} gives a spectral interpretation on a nuclear Fr\'echet
@@ -586,6 +599,12 @@ OpenAI, \repo{openai/math/tree/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprint
 guide and Papers I--IV, 30 December 2026 edition, revision
 \code{a2bbc6fd79ca}. See the guide on the trace formula and Paper~IV,
 \S\S2.4 and~6.
+
+\bibitem{weilcode}
+OpenAI, \repo{openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/Langlands/WeilClosure.lean}{\emph{Weil's explicit formula in Lean}},
+revision \code{a2bbc6fd79ca}. See \code{WeilClosure.lean},
+\code{WeilFormula/WeilAPI.lean}, \code{EulerData/Trace.lean} and
+\code{IsWeilTest/WeilTestDefs.lean} under \code{OAI/NumberTheory/Langlands}.
 
 \bibitem{rvm}
 \repo{DrMurphyIsIn/riemann-hypothesis-lean/blob/ac833abd340656407ddb4b3eaf3efb6087c2acfe/telperion/examples/rvm_bridge/lean/E6Bridge4.lean}{RvMBridge},
