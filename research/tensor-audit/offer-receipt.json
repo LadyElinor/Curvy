@@ -1,0 +1,232 @@
+{
+  "date": "2027-01-02",
+  "upstream": "a2bbc6fd79ca59f967fa6599169d1e688ca75185",
+  "upstream_main_at_check": "a2bbc6fd79ca59f967fa6599169d1e688ca75185",
+  "compiler": "5045d0056413266e57c625dcd7c365b10e377c52",
+  "lean": "4.34.1",
+  "release_sha256": "47bf4bbd78f70c2e9670598ab7124d92b6efb7330ff33e5fbb4030f6fd72e4e4",
+  "manifest_sha256": "b0848e3682e0e50761a717d4ea92a40321db8d695a22d3790b3e8b8b13814168",
+  "dependencies": {
+    "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+    "plausible": "118aa17ee84656b8bd727fef7c458ee8c833385c",
+    "LeanSearchClient": "ddf04cf3949fa556442341e87d47f9f6e6074707",
+    "importGraph": "e928b72544873815af278d38681b31c0293588e3",
+    "proofwidgets": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5",
+    "aesop": "355695d523e41d0554926416cba2a2b3544fbbc9",
+    "Qq": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259",
+    "batteries": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2",
+    "Cli": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+  },
+  "family389_source_sha256": {
+    "guide/guide.tex": "9a5f5b17b3909fff644ba2fbe19a37ac8ef55e6063d5783387d28d067074ce95",
+    "I/paper.tex": "75024a426419d06ab594ea704c799efc0fc2699840c9c6ac4eeda939b87fbd7e",
+    "II/paper.tex": "e603578c570093132890cac321358c30d726c05d6780c49896318b252b1e27a2",
+    "III/paper.tex": "b91cc953805384bdb40b88845d15b043703fe7b963bc179791292d2ce37932c0",
+    "IV/paper.tex": "7c8a2fe9c91de4f409d17ea79434ba479981a46e3814f0ab96e189df389de821"
+  },
+  "base": "906663272f4422043432f260356c855458a6ef0e",
+  "base_tree": "3e1438c7ed345382ebb3994dcacfc7148777b1be",
+  "sha256": {
+    "BeforeAssembly.lean": "29ee25707bf4adec5cba6327974168526de17bdbb0de54d5109341f7dac628b4",
+    "RootedOffer.lean": "5247a64bf277e0d30d942de3ba73a085fe29391f438b93eb52623383798e3b8e",
+    "verify_offer.sh": "651754fb640020a012ae8505a36f172b458f8aed63d268fadbab65fa4185c695",
+    "offer_controls.py": "be06d680e9092ce7a9ee574550baf5ca355c3d77aa011c88d7d35099c3469ab3",
+    "Paths.lean": "690600a27f58c585663ae5e94417fad2686176108b55698f311cabc9d3bc8483",
+    "ReplayExact.lean": "0df5765161c1fb0ca4b0422a82dbf755c009a280adce5ebd0058906e034cd2c9",
+    "Headers.lean": "823bb2d740038b02ad84d7fad1d56f3a1793b462dcffc63558b9e1485a8a0940",
+    "slice.py": "3168b01324b658c3362c9fb5eeee80372f8cc3c78c51e186424eb8c3bcba3e45",
+    "check.py": "2a801181dcfa65d3d583be66e72557c17e10f85e4720b8e32a03ea51a7421d8f"
+  },
+  "plan": {
+    "sha256": "a329a6a81846c8f1bcd3940751f597cdbb596abe308011ea0918b38689af9710",
+    "roots": {
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Load": 378,
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.ResonanceClosure": 73,
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.WidthProof": 605
+    },
+    "source_count": 632,
+    "external_names": 257
+  },
+  "invocation": "MATHLIB_CACHE_DIR=/tmp/mathcache bash Curvy/research/tensor-audit/verify_offer.sh",
+  "log_sha256": "5c71009eafdf44550ac2d78be28f468b19012af89da4c4cb9dc9d107de75cd31",
+  "build": "Build completed successfully (4683 jobs).",
+  "axioms": "'OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyRankIff' depends on axioms: [propext, Classical.choice, Quot.sound] 'OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyExtract' depends on axioms: [propext, Classical.choice, Quot.sound] 'OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyBeforeRoots' depends on axioms: [propext, Classical.choice, Quot.sound] 'OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyLoadPair' depends on axioms: [propext, Classical.choice, Quot.sound] 'OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyFromRank' depends on axioms: [propext, Classical.choice, Quot.sound] 'OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyIntegerRoots' depends on axioms: [propext, Classical.choice, Quot.sound] 'OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyOneLevel' depends on axioms: [propext, Classical.choice, Quot.sound] 'OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyCofinal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "replay": [
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.ScorePair.Pair",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Machine",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Reed.RealizationDefs",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Reed.RealizationBasic",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Reed.RealizationAPI",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.First.Machine.Offer",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.First.WidthAPI",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.First.Machine.Invoiced.Invoice",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.ResonanceClosure",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Hub.Foundation",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Resonate",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Load",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Price.PricingAPI",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Price.PrimeRows",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Arith.Bundle.HeightExcess",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Price.BillingMixed",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.First.Aurora",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.PriceFuse",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.WidthProof",
+    "PASS replay RootedOffer",
+    "PASS replay BeforeAssembly"
+  ],
+  "queries": {
+    "RankIff": {
+      "sha256": "8d59b81eea63c63ac97360badf1b91640fe7168b05009f825dcc53a9850f9642",
+      "summary": "Mixed.curvyRankIff declarations=48830 axioms=#[propext, Classical.choice, Quot.sound]",
+      "paths_relative_to_ArithmeticIntersections": [
+        "Mixed.curvyRankIff -body-> First.Machine.mass",
+        "Mixed.curvyRankIff -body-> ScorePair.top",
+        "Mixed.curvyRankIff -body-> ScorePair.cut.rk",
+        "unreached First.WidthTheory.upgrade",
+        "unreached First.Machine.Offer.scalar",
+        "unreached Mixed.Hub.foundation_of_sync",
+        "unreached First.Machine.Invoiced.spectrum"
+      ]
+    },
+    "Extract": {
+      "sha256": "abec80397a30d3f8d108315bff16b058a0ef166fe5263bb2af4e22d7c54f48a3",
+      "summary": "Mixed.curvyExtract declarations=65957 axioms=#[propext, Classical.choice, Quot.sound]",
+      "paths_relative_to_ArithmeticIntersections": [
+        "Mixed.curvyExtract -body-> First.Machine.Offer.scalar",
+        "Mixed.curvyExtract -body-> First.Machine.Return.resonant",
+        "Mixed.curvyExtract -body-> First.Machine.Return.ratio",
+        "Mixed.curvyExtract -body-> Mixed.curvyRankIff",
+        "unreached First.Machine.Offer.survey",
+        "unreached First.Machine.Return.blends",
+        "unreached First.Machine.Return.dense",
+        "unreached First.WidthTheory.upgrade",
+        "unreached First.Machine.Invoiced.spectrum"
+      ]
+    },
+    "BeforeRoots": {
+      "sha256": "12a8be10d93a41feeacff2ffb8eb593dce144fa15199f7f4d180bfad2e6cb561",
+      "summary": "Mixed.curvyBeforeRoots declarations=72389 axioms=#[propext, Classical.choice, Quot.sound]",
+      "paths_relative_to_ArithmeticIntersections": [
+        "Mixed.curvyBeforeRoots -body-> First.WidthTheory.upgrade",
+        "Mixed.curvyBeforeRoots -body-> First.Machine.Invoiced.spectrum",
+        "Mixed.curvyBeforeRoots -type-> IsSpectrum",
+        "Mixed.curvyBeforeRoots -body-> First.Machine.Supplied",
+        "unreached First.Machine.Offer.scalar",
+        "unreached Mixed.curvyIntegerRoots",
+        "unreached Mixed.Hub.foundation_of_sync",
+        "unreached First.WidthTheory.works",
+        "unreached Mixed.RankPair"
+      ]
+    },
+    "IntegerRoots": {
+      "sha256": "ef34e1e044be5633d2f328fd46fbbe87ad2622637c1feaf0d432ac41647ba9d4",
+      "summary": "Mixed.curvyIntegerRoots declarations=75280 axioms=#[propext, Classical.choice, Quot.sound]",
+      "paths_relative_to_ArithmeticIntersections": [
+        "Mixed.curvyIntegerRoots -body-> First.WidthTheory.upgrade",
+        "Mixed.curvyIntegerRoots -body-> Mixed.curvyFromRank",
+        "Mixed.curvyIntegerRoots -body-> Mixed.curvyFromRank -body-> Mixed.curvyRankIff",
+        "Mixed.curvyIntegerRoots -body-> Mixed.curvyFromRank -body-> Mixed.curvyLoadPair",
+        "Mixed.curvyIntegerRoots -body-> Mixed.curvyFromRank -body-> Mixed.curvyLoadPair -body-> resonanceTheory",
+        "Mixed.curvyIntegerRoots -body-> First.Machine.Invoiced -ctor-> First.Machine.Invoiced.mk -type-> IsSpectrum",
+        "Mixed.curvyIntegerRoots -body-> Mixed.curvyFromRank -body-> Mixed.curvyLoadPair -body-> Mixed.Hub.foundation_of_sync",
+        "Mixed.curvyIntegerRoots -body-> Mixed.curvyFromRank -body-> Mixed.curvyLoadPair -body-> Mixed.Hub.foundation_of_sync -body-> Mixed.Hub.foundation",
+        "Mixed.curvyIntegerRoots -body-> Mixed.curvyFromRank -body-> Mixed.curvyLoadPair -body-> Mixed.Hub.foundation_of_sync -body-> Mixed.Hub.foundation -body-> Mixed.Hub.works_zero",
+        "Mixed.curvyIntegerRoots -body-> Mixed.curvyFromRank -body-> Mixed.curvyLoadPair -body-> Mixed.Hub.foundation_of_sync -body-> Mixed.resonate",
+        "Mixed.curvyIntegerRoots -body-> Mixed.curvyFromRank -body-> Mixed.curvyLoadPair -body-> Mixed.Hub.foundation_of_sync -body-> Reed.Sync.index",
+        "Mixed.curvyIntegerRoots -body-> Mixed.curvyFromRank -body-> Mixed.curvyLoadPair -body-> Mixed.Hub.foundation_of_sync -body-> Mixed.resonate -body-> Reed.Sync.project_full",
+        "Mixed.curvyIntegerRoots -body-> Mixed.curvyFromRank -body-> Mixed.curvyLoadPair -body-> Reed.Admits.exists_sync",
+        "Mixed.curvyIntegerRoots -body-> Mixed.curvyFromRank -body-> Mixed.curvyLoadPair -body-> Mixed.Hub.foundation_of_sync -body-> First.WidthTheory.works",
+        "Mixed.curvyIntegerRoots -body-> Mixed.curvyFromRank -body-> Mixed.curvyLoadPair -body-> Mixed.Hub.foundation_of_sync -body-> Mixed.resonate -body-> ScorePair.Resonant.project -body-> ResonanceTheory.project",
+        "unreached First.Machine.Offer.survey",
+        "unreached First.Machine.Return.blends",
+        "unreached First.Machine.Return.dense",
+        "unreached First.Machine.Offer.scalar",
+        "unreached First.Machine.Invoiced.spectrum",
+        "unreached Mixed.offer_foundation",
+        "unreached Mixed.curvyBeforeRoots"
+      ]
+    },
+    "Upstream": {
+      "sha256": "25bc11ba68cd41e31faf8cacf5518e9151d8f7e26a814b355f021cc852220eae",
+      "summary": "Mixed.offer_foundation declarations=75400 axioms=#[propext, Classical.choice, Quot.sound]",
+      "paths_relative_to_ArithmeticIntersections": [
+        "Mixed.offer_foundation -body-> Mixed.load -body-> Mixed.offer_full -body-> First.WidthTheory.upgrade",
+        "Mixed.offer_foundation -body-> First.Machine.Offer.scalar",
+        "Mixed.offer_foundation -body-> Mixed.load -body-> Mixed.offer_full",
+        "Mixed.offer_foundation -body-> Mixed.load",
+        "Mixed.offer_foundation -body-> Mixed.load -body-> First.Machine.Return.resonant",
+        "Mixed.offer_foundation -body-> Mixed.load -body-> First.Machine.Return.ratio",
+        "Mixed.offer_foundation -body-> Mixed.load -body-> Mixed.Hub.foundation_of_sync",
+        "Mixed.offer_foundation -body-> Mixed.load -body-> Mixed.Hub.foundation_of_sync -body-> Mixed.Hub.foundation",
+        "Mixed.offer_foundation -body-> Mixed.load -body-> Mixed.Hub.foundation_of_sync -body-> Mixed.Hub.foundation -body-> Mixed.Hub.works_zero",
+        "Mixed.offer_foundation -body-> Mixed.load -body-> Mixed.Hub.foundation_of_sync -body-> Mixed.resonate",
+        "Mixed.offer_foundation -body-> Mixed.load -body-> Mixed.Hub.foundation_of_sync -body-> Reed.Sync.index",
+        "Mixed.offer_foundation -body-> Mixed.load -body-> Mixed.Hub.foundation_of_sync -body-> Mixed.resonate -body-> Reed.Sync.project_full",
+        "Mixed.offer_foundation -body-> Mixed.load -body-> Reed.Admits.exists_sync",
+        "Mixed.offer_foundation -body-> Mixed.load -body-> Mixed.Hub.foundation_of_sync -body-> First.WidthTheory.works",
+        "Mixed.offer_foundation -body-> Mixed.load -body-> Mixed.Hub.foundation_of_sync -body-> Mixed.resonate -body-> ScorePair.Resonant.project -body-> ResonanceTheory.project",
+        "unreached First.Machine.Offer.survey",
+        "unreached First.Machine.Return.blends",
+        "unreached First.Machine.Return.dense",
+        "unreached First.Machine.Invoiced.spectrum",
+        "unreached Mixed.curvyRankIff",
+        "unreached resonanceTheory"
+      ]
+    },
+    "Billing": {
+      "sha256": "4185344e535b624902f10ac24945732a395b33b8f3af1ac8cb0b7164365271db",
+      "summary": "Price.pricingTheory_of declarations=77555 axioms=#[propext, Classical.choice, Quot.sound]",
+      "paths_relative_to_ArithmeticIntersections": [
+        "Price.pricingTheory_of -body-> _private.Price.BillingMixed.0.Price.Preprice.gives_exact -body-> Price.Preprice.spectrum_billing",
+        "Price.pricingTheory_of -body-> _private.Price.BillingMixed.0.Price.Preprice.gives_exact -body-> Price.Preprice.spectrum_billing -body-> _private.Price.BillingMixed.0.Price.Preprice.mixed -body-> _private.Price.BillingMixed.0.Price.Preprice.profile_mixed -body-> Price.rawCross_overlap",
+        "Price.pricingTheory_of -body-> _private.Price.BillingMixed.0.Price.Preprice.gives_exact -body-> Price.Preprice.spectrum_billing -body-> _private.Price.BillingMixed.0.Price.Preprice.mixed -body-> _private.Price.BillingMixed.0.Price.Preprice.profile_mixed -body-> Price.rawCross_overlap -body-> Price.exists_symRow_sum -body-> Price.symRow_unram",
+        "Price.pricingTheory_of -body-> _private.Price.BillingMixed.0.Price.Preprice.gives_exact -body-> Price.Preprice.spectrum_billing -body-> _private.Price.BillingMixed.0.Price.Preprice.mixed -body-> _private.Price.BillingMixed.0.Price.Preprice.profile_mixed -body-> Price.rawCross_overlap -body-> Price.exists_symRow_sum -body-> Price.symRow_unram -body-> Price.primeTerm_unram",
+        "Price.pricingTheory_of -body-> _private.Price.BillingMixed.0.Price.Preprice.gives_exact -body-> Price.Preprice.spectrum_billing -body-> _private.Price.BillingMixed.0.Price.Preprice.mixed -body-> _private.Price.BillingMixed.0.Price.Preprice.profile_mixed -body-> Arith.Bundle.Neutral.height_pays",
+        "Price.pricingTheory_of -body-> _private.Price.BillingMixed.0.Price.Preprice.gives_spectrum -body-> IsSpectralEnergy.spectrum",
+        "Price.pricingTheory_of -body-> _private.Price.BillingMixed.0.Price.Preprice.gives_exact -body-> IsSpectralEnergy.eq_spectralEnergy -body-> ModesTheory.spectrum_energy",
+        "unreached Mixed.curvyOneLevel"
+      ]
+    },
+    "Cofinal": {
+      "sha256": "85d049cbf619e9c10e4407e2acd7a9bbab0a9a293e9eb77b41cd903f3608c73c",
+      "summary": "Mixed.curvyCofinal declarations=76568 axioms=#[propext, Classical.choice, Quot.sound]",
+      "paths_relative_to_ArithmeticIntersections": [
+        "Mixed.curvyCofinal -body-> Mixed.curvyOneLevel",
+        "Mixed.curvyCofinal -body-> Mixed.curvyOneLevel -body-> Price.Relay.down",
+        "Mixed.curvyCofinal -body-> Mixed.curvyOneLevel -body-> Price.Relay.active",
+        "Mixed.curvyCofinal -body-> Mixed.curvyOneLevel -body-> Price.IsActive.spectrum",
+        "Mixed.curvyCofinal -body-> Mixed.curvyOneLevel -body-> Price.IsActive.spectrum -body-> Price.Preprice.spectrum",
+        "Mixed.curvyCofinal -body-> Mixed.curvyOneLevel -body-> Price.IsActive.spectrum -body-> Price.Preprice.spectrum -body-> Price.PricingTheory.price",
+        "Mixed.curvyCofinal -body-> Mixed.curvyOneLevel -body-> First.Machine.Paired.relay",
+        "unreached First.WidthTheory.upgrade",
+        "unreached First.Machine.Invoiced.spectrum",
+        "unreached First.Machine.Supplied.spectrum",
+        "unreached First.Machine.Supplied.upgrade",
+        "unreached First.width_theory_of"
+      ]
+    },
+    "Width": {
+      "sha256": "e43b041a3dc60b950005d3757a7a939570362da2a1d10e357a7b448f3f831700",
+      "summary": "First.width_theory_of declarations=81837 axioms=#[propext, Classical.choice, Quot.sound]",
+      "paths_relative_to_ArithmeticIntersections": [
+        "First.width_theory_of -body-> First.Machine.Supplied.upgrade",
+        "First.width_theory_of -body-> First.Machine.Supplied.invoiced",
+        "First.width_theory_of -body-> First.Machine.Supplied.invoiced -body-> First.Machine.Supplied.spectrum",
+        "First.width_theory_of -body-> First.Machine.Supplied.invoiced -body-> First.Machine.Supplied.relay",
+        "First.width_theory_of -body-> Price.Relay.down",
+        "First.width_theory_of -body-> Price.Relay.active",
+        "First.width_theory_of -body-> First.Machine.Supplied.invoiced -body-> First.Machine.Supplied.spectrum -body-> Price.IsActive.spectrum",
+        "First.width_theory_of -body-> First.Machine.Supplied.invoiced -body-> First.Machine.Supplied.spectrum -body-> Price.IsActive.spectrum -body-> Price.Preprice.spectrum",
+        "First.width_theory_of -body-> Price.Relay.active -body-> Price.IsSlots.isActive -body-> Price.Preprice.priced -body-> Price.PricingTheory.price",
+        "First.width_theory_of -body-> First.Machine.Supplied.invoiced -body-> First.Machine.Supplied.relay -body-> First.Machine.Paired.relay",
+        "unreached Mixed.curvyOneLevel"
+      ]
+    }
+  },
+  "controls": [
+    "96 normalized, 192 wrong ratios, 864 child checks, 100 supply mutants",
+    "5912 permutations with cuts, 2211 descend, 3701 fail at equal ranks",
+    "PASS 34 Curvy controls and optimization refusals"
+  ],
+  "boundary": "Kernel replay from imports for the listed modules. Width and pricing constructors remain conditional. No claim of root existence from local data, independent analytic zero counts or RH. No Curvy integration change. Last clean library gate in emitter-receipt.json."
+}
