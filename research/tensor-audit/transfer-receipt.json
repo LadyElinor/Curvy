@@ -1,0 +1,194 @@
+{
+  "date": "2027-01-02",
+  "base": "5dfefb926a385d32e24c71a69c82381798eb3eba",
+  "base_tree": "fbcdd39320bd5b63dba66eb3a2c27e6f4639b20b",
+  "upstream": "a2bbc6fd79ca59f967fa6599169d1e688ca75185",
+  "upstream_main_at_check": "a2bbc6fd79ca59f967fa6599169d1e688ca75185",
+  "compiler": "5045d0056413266e57c625dcd7c365b10e377c52",
+  "lean": "4.34.1",
+  "release_sha256": "47bf4bbd78f70c2e9670598ab7124d92b6efb7330ff33e5fbb4030f6fd72e4e4",
+  "manifest_sha256": "b0848e3682e0e50761a717d4ea92a40321db8d695a22d3790b3e8b8b13814168",
+  "dependencies": {
+    "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+    "plausible": "118aa17ee84656b8bd727fef7c458ee8c833385c",
+    "LeanSearchClient": "ddf04cf3949fa556442341e87d47f9f6e6074707",
+    "importGraph": "e928b72544873815af278d38681b31c0293588e3",
+    "proofwidgets": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5",
+    "aesop": "355695d523e41d0554926416cba2a2b3544fbbc9",
+    "Qq": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259",
+    "batteries": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2",
+    "Cli": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+  },
+  "family389_source_sha256": {
+    "guide/guide.tex": "9a5f5b17b3909fff644ba2fbe19a37ac8ef55e6063d5783387d28d067074ce95",
+    "I/paper.tex": "75024a426419d06ab594ea704c799efc0fc2699840c9c6ac4eeda939b87fbd7e",
+    "II/paper.tex": "e603578c570093132890cac321358c30d726c05d6780c49896318b252b1e27a2",
+    "III/paper.tex": "b91cc953805384bdb40b88845d15b043703fe7b963bc179791292d2ce37932c0",
+    "IV/paper.tex": "7c8a2fe9c91de4f409d17ea79434ba479981a46e3814f0ab96e189df389de821"
+  },
+  "sha256": {
+    "FieldTransfer.lean": "1a2948089a7ae474988a6028ce42b744fcff9f7c81f72bfafc9660fdf4222168",
+    "transfer_controls.py": "9cf2d973efd7215c2c31660934347fe2d8f24cc303f725c5a47e2869ebb77f2b",
+    "verify_transfer.sh": "3a5e8f29c553014407b7fd41e59c44352d700704479fb0f6314121c173d272fd",
+    "Paths.lean": "690600a27f58c585663ae5e94417fad2686176108b55698f311cabc9d3bc8483",
+    "ReplayExact.lean": "0df5765161c1fb0ca4b0422a82dbf755c009a280adce5ebd0058906e034cd2c9",
+    "Headers.lean": "823bb2d740038b02ad84d7fad1d56f3a1793b462dcffc63558b9e1485a8a0940",
+    "check.py": "2a801181dcfa65d3d583be66e72557c17e10f85e4720b8e32a03ea51a7421d8f",
+    "slice.py": "3168b01324b658c3362c9fb5eeee80372f8cc3c78c51e186424eb8c3bcba3e45"
+  },
+  "source_plan": {
+    "roots": {
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Arith.HaveCanSpec.CanSpecClosure": 94,
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.AggClose": 131,
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Finish.Average": 257,
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Finish.SimultaneousTransfer": 282,
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Static": 370,
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.TransferHub": 170,
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.TransferLane": 65,
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.TransferTight": 166,
+      "OAI.NumberTheory.Langlands.Base.HaveHome": 618
+    },
+    "blobs": 870,
+    "external": 244,
+    "sha256": "942b724f69f0711df871236677f516683d76d6a1b1c007d2ece976ee87b320f3"
+  },
+  "run": "Commands in verify_transfer.sh executed by component against the isolated project. Python source plans and controls compared bytewise in ordinary and -O runs. All local imports compiled against the pinned build. Warnings treated as errors.",
+  "build": "Build completed successfully (4680 jobs).",
+  "axioms": "'OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvySlotIff' depends on axioms: [propext, Classical.choice, Quot.sound] 'OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyApproxRefines' depends on axioms: [propext, Classical.choice, Quot.sound] 'OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyPairRefines' depends on axioms: [propext, Classical.choice, Quot.sound] 'OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyHub' depends on axioms: [propext, Classical.choice, Quot.sound] 'OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyNeutrals' depends on axioms: [propext, Classical.choice, Quot.sound] 'OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyStatic' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "replay": [
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Arith.Cut",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Arith.Passage.Total",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.SimultaneousTransfer",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.TransferTight",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.TransferLane",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.TransferHub",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Finish.SimultaneousTransfer",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.FinHub",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Finish.Average",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.AggClose",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Assemble",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.ScalarAssembly.Scalar",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Static",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Arith.HaveCanSpec.CanSpecClosure",
+    "PASS replay OAI.NumberTheory.Langlands.Base.HaveHome",
+    "PASS replay FieldTransfer"
+  ],
+  "dependency_paths": {
+    "ApproxRefines": [
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyApproxRefines declarations=50171 axioms=#[propext, Classical.choice, Quot.sound]",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyApproxRefines -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvySlotIff",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyApproxRefines -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.tight_slot",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyApproxRefines -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Arith.UI.of_neutral",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyApproxRefines -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvySlotIff -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Arith.Bridge.Cut.tendsto_dist",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyApproxRefines -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvySlotIff -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Arith.Bridge.exists_Cut_of_tight",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyApproxRefines -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvySlotIff -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Arith.Passage.totalCut_spec",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyApproxRefines -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Price.Cheap",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyApproxRefines -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Price.IsSlots",
+      "unreached OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Node.Holds.refine",
+      "unreached OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Palettes.Reaches",
+      "unreached OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Lane.works",
+      "unreached OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.HubTransfer.lim"
+    ],
+    "PairRefines": [
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyPairRefines declarations=52409 axioms=#[propext, Classical.choice, Quot.sound]",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyPairRefines -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyApproxRefines",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyPairRefines -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Node.Holds.refine",
+      "unreached OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Palettes.Reaches",
+      "unreached OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Lane.works",
+      "unreached OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Finish.hubTransferAPI"
+    ],
+    "Hub": [
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyHub declarations=53995 axioms=#[propext, Classical.choice, Quot.sound]",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyHub -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.HubTransfer.lim",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyHub -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Finish.hubTransferAPI",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyHub -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Finish.hubTransferAPI -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.hubTransferAPI -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.hub_transfer",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyHub -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Finish.hubTransferAPI -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.hubTransferAPI -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.hub_transfer -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.hub_traced",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyHub -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Finish.hubTransferAPI -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.hubTransferAPI -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.hub_transfer -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.hub_controlled -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.tight_slot",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyHub -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Finish.hubTransferAPI -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.hubTransferAPI -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.hub_transfer -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Lane.works",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyHub -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Finish.hubTransferAPI -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.hubTransferAPI -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.hub_transfer -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Lane.works -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Node.Holds.refine",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyHub -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Finish.hubTransferAPI -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.hubTransferAPI -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.hub_transfer -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Palettes.Reaches.fields",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyHub -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Finish.hubTransferAPI -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.hubTransferAPI -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.hub_transfer -body-> _private.OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.TransferHub.0.OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.bridgeLane -body-> _private.OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.TransferHub.0.OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.bridgeLane._proof_6 -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Palettes.Reaches.win_sp",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyHub -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Finish.hubTransferAPI -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.windowAPI",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyHub -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Finish.hubTransferAPI -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Arith.LimitSpecAPI.proved",
+      "unreached OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyPairRefines",
+      "unreached OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Finish.avgHubAPI",
+      "unreached OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Finish.spindleTransferAPI"
+    ],
+    "Static": [
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyStatic declarations=68425 axioms=#[propext, Classical.choice, Quot.sound]",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyStatic -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyNeutrals",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyStatic -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.staticAssembly",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyStatic -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.staticAssembly -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.ScalarAssembly.splice_valid",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyStatic -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.staticAssembly -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.ScalarAssembly.cofinal'",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyStatic -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.staticAssembly -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Agg.canAssemble",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyStatic -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.staticAssembly -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Agg.CanAssemble.spindle",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyStatic -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.staticAssembly -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Agg.CanAssemble.spindle -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Agg.CanAssemble.hub",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyStatic -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.staticAssembly -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Agg.CanAssemble.spindle -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Agg.CanAssemble.steps",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyStatic -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Finish.avgHubAPI",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyStatic -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.aggAPI",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyStatic -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Finish.hubTransferAPI",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyStatic -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Finish.hubTransferAPI -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.hubTransferAPI -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.hub_transfer",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyStatic -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Finish.hubTransferAPI -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.hubTransferAPI -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.hub_transfer -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.hub_traced",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyStatic -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Finish.hubTransferAPI -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.hubTransferAPI -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.hub_transfer -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.hub_controlled -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.tight_slot",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyStatic -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.staticAssembly -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Agg.CanAssemble.spindle -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Agg.CanAssemble.hub -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.HubTransfer.lim",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyStatic -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Finish.avgHubAPI -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.avgHubAPI -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Hub.works_amp -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Lane.works",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyStatic -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Finish.avgHubAPI -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.avgHubAPI -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Hub.works_amp -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Lane.works -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Node.Holds.refine",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyStatic -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.staticAssembly -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Agg.CanAssemble.spindle -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Agg.CanAssemble.steps -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Palettes.Reaches.fields",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyStatic -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Finish.hubTransferAPI -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.windowAPI",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyStatic -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Finish.hubTransferAPI -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Arith.LimitSpecAPI.proved",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyStatic -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Arith.HaveCanSpec.proved",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyStatic -body-> OAI.NumberTheory.Langlands.Base.haveHome",
+      "unreached OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyPairRefines",
+      "unreached OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Finish.spindleTransferAPI"
+    ]
+  },
+  "finite_controls": [
+    "PASS 720 label permutations x 4 masks, histogram [36, 324, 324, 36] 128 sizes, single/repeated swaps and quantifier controls, 4096 widths"
+  ],
+  "next_header_survey": {
+    "command": "lean -DwarningAsError=true --run \"$A/Headers.lean\" math/lean \"$M.Offer\" \"$N.First.Width\" \"$N.ResonanceClosure\" \"$N.First.FirstClosureOfferAPI\" > offer.tsv",
+    "sha256": "82fcffef4e5b26d21d2c1cc17cec0ac7ffe1ccb9ceb50b992d1e7a41a10b3f41",
+    "counts": "Total local headers reachable per root and number outside current 870 using check.closure",
+    "Mixed.Offer": [
+      563,
+      172
+    ],
+    "Mixed.Load": [
+      378,
+      152
+    ],
+    "First.Width": [
+      2486,
+      2075
+    ],
+    "ResonanceClosure": [
+      73,
+      18
+    ],
+    "First.FirstClosureOfferAPI": [
+      5848,
+      5038
+    ]
+  },
+  "curvy": {
+    "status": "External audit only. The 34 control scripts were rerun with optimization refusals. The clean 4.36.0 library gate is the prior receipt at the base, not a new build.",
+    "base_receipt_sha256": "eecb7f5bd463b07e149c383431c1bac2691b6e346b50f365f45e82947e2116dc",
+    "tree_entries": {
+      "Curvy": "8d0d0cfd92d7708271f94ea04aa878223cf12402",
+      "Curvy.lean": "8ce56ef5f15f21fbe83a52ec8d791cf94e5dff11",
+      "scripts": "ac306b4fe542ea32003efd15989f5251e0556617",
+      "lake-manifest.json": "ee2cbae9f04df2e04c798da3b722314aab0056ee",
+      "lakefile.toml": "0480a49be4e138683052f6a1460e74b5520e2941",
+      "lean-toolchain": "00f848359b1cdaf7c12cd6b7acc5b4364752e154",
+      "papers/guinand-weil": "01685c037749a0a33e9bf50fe0d7f6e221ab3921"
+    },
+    "control_run": "PASS 34 Curvy controls and optimization refusals",
+    "log_sha256": "5fe9b6ea73976eb3835b3a02aeb19d144425ac1c5045c0f9421350cb54bee47b"
+  },
+  "limits": "Selected replays from compiled imports. No base or rooted hub existence, motion, spectral identification, RH or Hecke RH conclusion. The finite set models do not instantiate the arithmetic hypotheses.",
+  "repeat": {
+    "command": "MATHLIB_CACHE_DIR=/tmp/mathcache bash Curvy/research/tensor-audit/verify_transfer.sh",
+    "status": "Exit 0. Matched all four full path logs, normalized axiom reports and replay list to the component run. All 34 Curvy controls and optimization refusals passed.",
+    "log_sha256": "14bfaac6c86d6dbaf30afd8b2e5cb817b54a79558157a20ace51ac97354bba32"
+  }
+}
