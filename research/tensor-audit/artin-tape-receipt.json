@@ -1,0 +1,98 @@
+{
+  "date": "2027-01-02",
+  "base": "febc0883b923d597b5ccdecfa24631d54a0fb934",
+  "upstream": "a2bbc6fd79ca59f967fa6599169d1e688ca75185",
+  "lean": "4.34.1",
+  "compiler": "5045d0056413266e57c625dcd7c365b10e377c52",
+  "manifest_sha256": "b0848e3682e0e50761a717d4ea92a40321db8d695a22d3790b3e8b8b13814168",
+  "dependencies": {
+    "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+    "plausible": "118aa17ee84656b8bd727fef7c458ee8c833385c",
+    "LeanSearchClient": "ddf04cf3949fa556442341e87d47f9f6e6074707",
+    "importGraph": "e928b72544873815af278d38681b31c0293588e3",
+    "proofwidgets": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5",
+    "aesop": "355695d523e41d0554926416cba2a2b3544fbbc9",
+    "Qq": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259",
+    "batteries": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2",
+    "Cli": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+  },
+  "source_plan": {
+    "sha256": "540c83af0cdf27648e02e6a1455209859576fbcc257ea7d4bead5242c97956e3",
+    "source_blobs": 7232,
+    "external": 860,
+    "roots": {
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Arith.HaveCanSpec.CanSpecClosure": 94,
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Arith.HaveGroupingKit": 308,
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.DualNarrow": 211,
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.ETape.ClosureLocal": 328,
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.ETape.Turns": 178,
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.DualSpindle.Good.DualClosing": 319,
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.EmitterArtin": 121,
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Tape.Label.ArtinPhase": 231,
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Witness": 46,
+      "OAI.NumberTheory.Langlands.Base.Dual.DualArtin": 205,
+      "OAI.NumberTheory.Langlands.FundamentalCurve.ArtinProof": 328,
+      "OAI.NumberTheory.Langlands.FundamentalCurve.LevelClosureArtin": 7232
+    },
+    "source_only_root": "OAI.NumberTheory.Langlands.FundamentalCurve.LevelClosureArtin"
+  },
+  "verification": "Component commands recorded in verify_artin_tape.sh. Normal and -O outputs identical for the plan and control. Cached Lake jobs overlap.",
+  "sha256": {
+    "ArtinTape.lean": "1ceb6c66c3c1c472f3ee85c0ee859007704349fa77831a351ad52f60f40f630c",
+    "artin_tape_controls.py": "96244f647f4e7173948b771d64ddd07510103862e9c50cee016f11df2bd5396e",
+    "artin_tape_plan.py": "7dd12656f3fbd22d3e11ae7c431b732eb819ea80554c7508d0ec50d9788f3b46",
+    "verify_artin_tape.sh": "a069a96b4033a9b6d9029dcb705abb3c1c71be8d3803a60ebd1dd5e25a8d2dff",
+    "Paths.lean": "690600a27f58c585663ae5e94417fad2686176108b55698f311cabc9d3bc8483",
+    "ReplayExact.lean": "0df5765161c1fb0ca4b0422a82dbf755c009a280adce5ebd0058906e034cd2c9"
+  },
+  "lean_import_closure_OAI": 597,
+  "lake_jobs": [
+    3957,
+    4179,
+    3817
+  ],
+  "axiom_reports": "'OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyArtinTape' depends on axioms: [propext, Classical.choice, Quot.sound] 'OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyArtinFamily' depends on axioms: [propext, Classical.choice, Quot.sound] 'OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyArtinLevels' depends on axioms: [propext, Classical.choice, Quot.sound] 'OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyArtinCells' depends on axioms: [propext, Classical.choice, Quot.sound] 'OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyArtinLocal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "replayFromImports_pass": [
+    "OAI.NumberTheory.Langlands.ArithmeticIntersections.ETape.Valid.ReverseValid",
+    "OAI.NumberTheory.Langlands.ArithmeticIntersections.ETape.Turns",
+    "OAI.NumberTheory.Langlands.ArithmeticIntersections.ETape.ReversalLocalAPI.LocalTurns",
+    "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.EmitterArtin",
+    "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.DualSpindle.Good.DualClosing",
+    "OAI.NumberTheory.Langlands.ArithmeticIntersections.DualNarrow",
+    "OAI.NumberTheory.Langlands.ArithmeticIntersections.Tape.Label.ArtinPhase",
+    "OAI.NumberTheory.Langlands.FundamentalCurve.ArtinProof",
+    "ArtinTape"
+  ],
+  "graph": {
+    "artin-levels.log": [
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyArtinLevels declarations=74057 axioms=#[propext, Classical.choice, Quot.sound]",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyArtinLevels -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyArtinFamily",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyArtinLevels -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyArtinFamily -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyArtinTape",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyArtinLevels -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyArtinFamily -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyArtinTape -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.ETape.ReversalAPI.proved -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.ETape.Valid.turns_of_complete -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.ETape.Valid.rev_full",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyArtinLevels -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyArtinFamily -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyArtinTape -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.ETape.ReversalAPI.proved -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.ETape.Valid.turns_of_complete -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.ETape.Color.Valid.rev_priced",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyArtinLevels -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyArtinFamily -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyArtinTape -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.ETape.instReversalLocalAPI -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.ETape.ReversalLocalAPI.proved",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyArtinLevels -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyArtinFamily -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyArtinTape -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.emitter_artin",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyArtinLevels -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyArtinFamily -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Tape.Label.Artin.back",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyArtinLevels -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyArtinFamily -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Tape.Label.narrow_qdeg",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyArtinLevels -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyArtinFamily -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Tape.Label.artinAPI_of -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Tape.Label.Priced.separation",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyArtinLevels -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyArtinFamily -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Tape.Label.artinAPI_of -body-> OAI.NumberTheory.Langlands.Base.horizon_artin",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyArtinLevels -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Tape.Label.Phase.isLevel",
+      "unreached OAI.NumberTheory.Langlands.ArithmeticIntersections.PrimeMotion.IsLevel.exists_witness",
+      "unreached OAI.NumberTheory.Langlands.Base.HaveArtinLabel.exists_tape"
+    ],
+    "artin-local-path.log": [
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyArtinLocal declarations=76628 axioms=#[propext, Classical.choice, Quot.sound]",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyArtinLocal -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyArtinTape",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyArtinLocal -body-> OAI.NumberTheory.Langlands.Base.res_artin",
+      "unreached OAI.NumberTheory.Langlands.ArithmeticIntersections.HaveHorizonFrob",
+      "unreached OAI.NumberTheory.Langlands.ArithmeticIntersections.PrimeMotion.IsLevel.exists_witness"
+    ]
+  },
+  "controls": "PASS 4 masks, complement mutants, inversion blindness, primes {1: 339, 0: 222, 3: 107, 'ramified': 1}",
+  "curvy_gate": {
+    "command": "cd Curvy && python scripts/verify.py",
+    "python": "34 controls and their optimization refusals passed",
+    "status": "Blocked before Lean compilation. First attempt inherited upstream PATH and failed on TLS during dependency fetch. Discarded and reran isolated. No Lake for pinned Lean 4.36.0. No clean integration result."
+  },
+  "limits": "Conditional on spindle and emitter data. Global phase uses HaveHorizonFrob. No replay of full level closure, RH or Hecke RH. No ramified factor transfer."
+}
