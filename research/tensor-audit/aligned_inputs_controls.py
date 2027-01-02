@@ -1,4 +1,5 @@
 """Independent static controls for the aligned-stage input checkpoint."""
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -37,17 +38,37 @@ required = {
     "ModesClosure.lean": ["modesTheory", "Spectral energy theorem", "resolverTheory"],
 }
 
-for path in roots:
-    text = path.read_text()
-    for needle in required[path.name]:
-        assert needle in text, (path.name, needle)
+required["TransferProof.lean"].append("HaveTapeSource.proved")
+required["ModesClosure.lean"].extend(["theorem modesTheory : ModesTheory", "let := signedTheory"])
 
-transfer = BASE / "Tape/Label/Phase/TransferProof.lean"
-transfer_text = transfer.read_text()
-assert "aligned_stage" in transfer_text
-assert "HaveTapeSource.proved" in transfer_text
-assert "Packet.energization" in transfer_text
 
-# The full aligned-stage root is included in this checkpoint.
-assert any("TransferProof.lean" == p.name for p in roots)
-print(f"PASS aligned-input controls roots={len(roots)}")
+def check(sources):
+    if set(sources) != set(required):
+        raise ValueError("root mismatch")
+    for name, needles in required.items():
+        for needle in needles:
+            if needle not in sources[name]:
+                raise ValueError((name, needle))
+
+
+here = Path(__file__).parent
+receipt = json.loads((here / "aligned-input-receipt.json").read_text())
+probe = (here / "AlignedInputsAxioms.lean").read_text().splitlines()
+imports = [line.split()[-1] for line in probe if line.startswith("public import ")]
+modules = [".".join(p.relative_to(MATH / "lean").with_suffix("").parts) for p in roots]
+if len(set(modules)) != 13 or modules != receipt["roots"] or modules != imports:
+    raise ValueError("probe, receipt and source roots disagree")
+
+sources = {p.name: p.read_text() for p in roots}
+check(sources)
+count = 0
+for name, needles in required.items():
+    for needle in needles:
+        mutant = sources | {name: sources[name].replace(needle, " ")}
+        try:
+            check(mutant)
+        except ValueError:
+            count += 1
+        else:
+            raise RuntimeError(("accepted missing marker", name, needle))
+print(f"PASS aligned-input controls roots={len(roots)} rejected={count}")

@@ -55,21 +55,81 @@
     "modes_closure": "passed in a resource-aware isolated build"
   },
   "axioms": {
-    "HaveTapeSource.proved": ["propext", "Classical.choice", "Quot.sound"],
-    "HaveTapeWire.proved": ["propext", "Classical.choice", "Quot.sound"],
-    "HaveReversePlaces.proved": ["propext", "Classical.choice", "Quot.sound"],
-    "Arith.ReversalAPI.proved": ["propext", "Classical.choice", "Quot.sound"],
-    "PrimeMotion.ReverseOf.horizon": ["propext", "Classical.choice", "Quot.sound"],
-    "Recovery.trim": ["propext", "Classical.choice", "Quot.sound"],
-    "KernelAPI.proved": ["propext", "Classical.choice", "Quot.sound"],
-    "epochTheoryPlus": ["propext", "Classical.choice", "Quot.sound"],
-    "Packet.certification": ["propext", "Classical.choice", "Quot.sound"],
-    "Packet.energization": ["propext", "Classical.choice", "Quot.sound"],
-    "Tape.Label.Phase.aligned_stage": ["propext", "Classical.choice", "Quot.sound"],
-    "HaveTapeTransfer.proved": ["propext", "Classical.choice", "Quot.sound"],
-    "Tape.Label.Phase.transfer_height_aligned": ["propext", "Classical.choice", "Quot.sound"],
-    "Tape.Label.Phase.transfer_height": ["propext", "Classical.choice", "Quot.sound"],
-    "modesTheory": ["propext", "Classical.choice", "Quot.sound"]
+    "HaveTapeSource.proved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HaveTapeWire.proved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HaveReversePlaces.proved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Arith.ReversalAPI.proved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeMotion.ReverseOf.horizon": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Recovery.trim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KernelAPI.proved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "epochTheoryPlus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packet.certification": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packet.energization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tape.Label.Phase.aligned_stage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HaveTapeTransfer.proved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tape.Label.Phase.transfer_height_aligned": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tape.Label.Phase.transfer_height": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "modesTheory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   "replay": {
     "method": "LeanChecker.replayFromImports via ReplayExact.lean",
@@ -102,13 +162,27 @@
       "Tape.Label.Phase.aligned_stage -> Packet.energization, epochTheoryPlus",
       "HaveTapeTransfer.proved -> Tape.Label.Phase.aligned_stage",
       "Tape.Label.Phase.transfer_height_aligned -> HaveTapeTransfer.proved",
-      "modesTheory -> signedTheory, resolverTheory, spectral-energy hypotheses"
+      "modesTheory root axiom scan. Named edges verified below via curvyPhaseSpectrum."
     ],
     "all_allowed_axioms": true
   },
   "controls": {
-    "normal": "PASS aligned-input controls roots=13",
-    "optimized": "PASS aligned-input controls roots=13"
+    "normal": "PASS aligned-input controls roots=13 rejected=45",
+    "optimized": "PASS aligned-input controls roots=13 rejected=45"
   },
-  "boundary": "This is a compiled and replayed aligned-stage, transfer, height-transfer, and modes-closure checkpoint. modesTheory is checked under its declared spectral hypotheses; it does not construct an independent global spectrum or identify the upstream structures with Curvy arithmetic. No all-prime reciprocity, RH, GRH, positivity, Hecke completion, or finite-cutoff transport follows."
+  "boundary": "The previous optimized marker check skipped assertions. Replacement checks run in both modes. modesTheory uses signedTheory and resolverTheory internally. The joint theorem assumes an ambient arithmetic structure and a compatible phase. No identification with Curvy, zero counts, RH, GRH, positivity or cutoff transport follows.",
+  "phase": {
+    "base": "a1a006147903c434dce9fa64d0be2a5bb977c949",
+    "source_sha256": "5043bc72a9911a28619a3cd59daafcb5c51e6de3576218f70185e4f5e32b1342",
+    "replay": "PASS replay PhaseSpectrum",
+    "graph": [
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.curvyPhaseSpectrum declarations=98669 axioms=#[propext, Classical.choice, Quot.sound]",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.curvyPhaseSpectrum -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.HaveTapeTransfer.proved",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.curvyPhaseSpectrum -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.modesTheory",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.curvyPhaseSpectrum -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.modesTheory -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.signedTheory",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.curvyPhaseSpectrum -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.modesTheory -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.resolverTheory",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.curvyPhaseSpectrum -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.HaveTapeTransfer.proved -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Tape.Label.Phase.aligned_stage"
+    ],
+    "gate": "34 controls and optimization refusals passed, lake unavailable for Curvy 4.36.0"
+  }
 }

@@ -45,11 +45,32 @@ theorems, including `epochTheoryPlus`, `Packet.certification`, and
 path reaches the compiled energization and epoch-richness closures. No `sorryAx`
 or project-added axiom was found. `HaveTapeTransfer.proved` also replays and its
 path reaches `Tape.Label.Phase.aligned_stage`.
-The height-transfer module also replays both `transfer_height_aligned` and
-`transfer_height`, with paths through the verified transfer closure.
-`ModesClosure` also replays `modesTheory`; its path scan reaches the declared
-signed, resolver, and spectral-energy hypotheses. This is a checked closure,
-not an independent construction of a global spectrum.
+The height-transfer module replays both height theorems. The earlier
+modes root scan recorded axiom dependencies only. It did not query named targets.
+
+## From a phase to a spectrum
+
+The corrected interface matters. In ModesClosure.lean the theorem modesTheory
+has conclusion ModesTheory and takes no signed or resolver hypothesis.
+Its proof installs signedTheory and resolverTheory locally. In ModesAPI.lean
+the **method** spectrum_energy takes IsSpectralEnergy. TransferAPI.lean
+obtains this premise from a phase via HaveTapeTransfer.result.
+
+PhaseSpectrum.lean uses the same phase twice. One projection of transfer_height
+gives affine height. The other branch applies IsSpectralEnergy.spectrum to
+the phase's spectral energy. The exceptional set is the complement of retained.
+Both conclusions refer to the same label and motion. This conjunction alone
+does not show that the height determines the spectrum.
+
+In Spectrum.lean, IsSpectrum includes a lower mass bound at support points
+(2π after multiplication by representation dimension, strengthened to 4π
+at zero for real type). Neither bound gives an equality with zero multiplicity.
+The next comparison needs an actual phase for the arithmetic example and
+a measure comparison with an independently specified zero divisor.
+
+The old optimized marker run skipped Python assertions. The replacement
+compares the ordered roots with the probe and receipt, then deletes each
+marker in memory and requires rejection. These are textual controls only.
 
 ## What remains open
 
@@ -86,3 +107,28 @@ lake build OAI.NumberTheory.Langlands.ArithmeticIntersections.HaveTapeSource.Sou
   OAI.NumberTheory.Langlands.ArithmeticIntersections.Tape.Label.Phase.Height \
   OAI.NumberTheory.Langlands.ArithmeticIntersections.ModesClosure
 ```
+
+### Reproduce the conditional phase theorem
+
+From the parent of Curvy, lean434 and the isolated upstream-build with
+the thirteen dependencies already built, run the following commands.
+Inspect the graph output for every target since Paths prints unreached
+targets without failing. The receipt records the observed paths.
+
+```bash
+set -e
+cd upstream-build
+export PATH="$PWD/../lean434/bin:$PATH" LEAN_NUM_THREADS=1
+A=../Curvy/research/tensor-audit
+N=OAI.NumberTheory.Langlands.ArithmeticIntersections
+lake env lean -DautoImplicit=false -DwarningAsError=true -R $A -o .lake/build/lib/lean/PhaseSpectrum.olean $A/PhaseSpectrum.lean
+CURVY_EXACT_REPLAY=PhaseSpectrum lake env lean -DwarningAsError=true $A/ReplayExact.lean
+lake env lean -DwarningAsError=true --run $A/Paths.lean PhaseSpectrum $N.curvyPhaseSpectrum $N.HaveTapeTransfer.proved $N.modesTheory $N.signedTheory $N.resolverTheory $N.Tape.Label.Phase.aligned_stage > ../phase.log
+cat ../phase.log
+! grep '^unreached ' ../phase.log
+```
+
+The new module is external to the Curvy library. Running
+`python scripts/verify.py` from Curvy passed 34 controls and their
+optimization refusals, then stopped at lake build because the Curvy
+toolchain (4.36.0) was unavailable. No full integration pass is recorded.
