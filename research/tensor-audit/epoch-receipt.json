@@ -1,0 +1,243 @@
+{
+  "date": "2027-01-02",
+  "upstream": "a2bbc6fd79ca59f967fa6599169d1e688ca75185",
+  "upstream_main_at_check": "a2bbc6fd79ca59f967fa6599169d1e688ca75185",
+  "compiler": "5045d0056413266e57c625dcd7c365b10e377c52",
+  "lean": "4.34.1",
+  "release_sha256": "47bf4bbd78f70c2e9670598ab7124d92b6efb7330ff33e5fbb4030f6fd72e4e4",
+  "manifest_sha256": "b0848e3682e0e50761a717d4ea92a40321db8d695a22d3790b3e8b8b13814168",
+  "dependencies": {
+    "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+    "plausible": "118aa17ee84656b8bd727fef7c458ee8c833385c",
+    "LeanSearchClient": "ddf04cf3949fa556442341e87d47f9f6e6074707",
+    "importGraph": "e928b72544873815af278d38681b31c0293588e3",
+    "proofwidgets": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5",
+    "aesop": "355695d523e41d0554926416cba2a2b3544fbbc9",
+    "Qq": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259",
+    "batteries": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2",
+    "Cli": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+  },
+  "family389_source_sha256": {
+    "guide/guide.tex": "9a5f5b17b3909fff644ba2fbe19a37ac8ef55e6063d5783387d28d067074ce95",
+    "I/paper.tex": "75024a426419d06ab594ea704c799efc0fc2699840c9c6ac4eeda939b87fbd7e",
+    "II/paper.tex": "e603578c570093132890cac321358c30d726c05d6780c49896318b252b1e27a2",
+    "III/paper.tex": "b91cc953805384bdb40b88845d15b043703fe7b963bc179791292d2ce37932c0",
+    "IV/paper.tex": "7c8a2fe9c91de4f409d17ea79434ba479981a46e3814f0ab96e189df389de821"
+  },
+  "base": "e9d85f356a03b20fed632e0b7aad8c67b94de351",
+  "base_tree": "eab0fc3575bcb1d28bca537797a68c75ce7e293c",
+  "sha256": {
+    "EpochComparison.lean": "5c3474eea841f46fe28a4894e6dbc38f8391865e796c2877cf0509596f0b78f0",
+    "EpochPrice.lean": "5d4723d4d8a57d624472feb1771a33d095962de8675a5076ef9b8d6e41f66886",
+    "EpochCertified.lean": "2e642586223c1961e7431b4f087d827c2114a1504d89accc6b41fb1b84950cc6",
+    "EpochRefinement.lean": "1f704c15d7454e667de1f3a76250e0fb7f5587071ee5594c187f13bca96d56dc",
+    "verify_epoch.sh": "3488a2e322690836c3f4ce3d0e3b5a180354c874c33ff2f4f7f8ee2a8080df39",
+    "epoch_controls.py": "63776b35fb3a9d5b4d758ab32ff34b5d4f16aec1ed74320abd3fe30a947520e5",
+    "Paths.lean": "690600a27f58c585663ae5e94417fad2686176108b55698f311cabc9d3bc8483",
+    "ReplayExact.lean": "0df5765161c1fb0ca4b0422a82dbf755c009a280adce5ebd0058906e034cd2c9",
+    "Headers.lean": "823bb2d740038b02ad84d7fad1d56f3a1793b462dcffc63558b9e1485a8a0940",
+    "slice.py": "3168b01324b658c3362c9fb5eeee80372f8cc3c78c51e186424eb8c3bcba3e45",
+    "check.py": "2a801181dcfa65d3d583be66e72557c17e10f85e4720b8e32a03ea51a7421d8f",
+    "epoch-prices.md": "446662c7cff89ba358483cdeb3bbf7ddd4d08940d8df9c84dbbbd9dded018a04"
+  },
+  "plan": {
+    "sha256": "69cfb6dc711e94c5a8197102d68c26a7edee7603b6a44dbe9316c9e8143191d6",
+    "roots": {
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.EpochClosure": 578,
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Packet.EnergizationClosure": 592
+    },
+    "source_count": 1030,
+    "external_names": 213
+  },
+  "invocation": "MATHLIB_CACHE_DIR=/tmp/mathcache bash Curvy/research/tensor-audit/verify_epoch.sh > epoch-full.log 2>&1",
+  "log_sha256": "449114d768fd43538b94e1e3b684f2a239b93c0dda588c20070324f7e94ce565",
+  "build": "Build completed successfully (4269 jobs).",
+  "axioms": "'OAI.NumberTheory.Langlands.ArithmeticIntersections.Epoch.curvyLengthLimit' depends on axioms: [propext, Classical.choice, Quot.sound] 'OAI.NumberTheory.Langlands.ArithmeticIntersections.Epoch.curvyCompare' depends on axioms: [propext, Classical.choice, Quot.sound] 'OAI.NumberTheory.Langlands.ArithmeticIntersections.Epoch.curvyRealization' depends on axioms: [propext, Classical.choice, Quot.sound] 'OAI.NumberTheory.Langlands.ArithmeticIntersections.Epoch.curvyReindex' depends on axioms: [propext, Classical.choice, Quot.sound] 'OAI.NumberTheory.Langlands.ArithmeticIntersections.curvyCharge_eq' depends on axioms: [propext, Classical.choice, Quot.sound] 'OAI.NumberTheory.Langlands.ArithmeticIntersections.curvyExcess_eq' depends on axioms: [propext, Classical.choice, Quot.sound] 'OAI.NumberTheory.Langlands.ArithmeticIntersections.curvyHistory' depends on axioms: [propext, Classical.choice, Quot.sound] 'OAI.NumberTheory.Langlands.ArithmeticIntersections.curvyRelax' depends on axioms: [propext, Classical.choice, Quot.sound] 'OAI.NumberTheory.Langlands.ArithmeticIntersections.curvyIntercept' depends on axioms: [propext, Classical.choice, Quot.sound] 'OAI.NumberTheory.Langlands.ArithmeticIntersections.curvyInterceptIff' depends on axioms: [propext, Classical.choice, Quot.sound] 'OAI.NumberTheory.Langlands.ArithmeticIntersections.curvyCertified' depends on axioms: [propext, Classical.choice, Quot.sound] 'OAI.NumberTheory.Langlands.ArithmeticIntersections.curvyNominal' depends on axioms: [propext, Classical.choice, Quot.sound] 'OAI.NumberTheory.Langlands.ArithmeticIntersections.curvyObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "replay": [
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Epoch.Placement",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Epoch.Echo",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Epoch.Bonuses",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Epoch.Translation",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Epoch.Source",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Epoch.Source.SourceIndisc",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Epoch.Bands",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Epoch.Assemble",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Epoch.Seed",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Packet.Space.SpaceULClosure",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Packet.Outcome.Image",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Packet.StabilizeConstruction.StabilizeClosure",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Packet.OutcomeClosure",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.EpochTheory",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.EpochClosure",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Packet.Energization",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Packet.Slots.Triangle",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Packet.TailBasic",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Packet.SlotMap",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Packet.Slots.SeamsMap",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Packet.StageSat",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Packet.Stage.PriceAssembly",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Packet.PricingClosure",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Packet.Rows.Cost",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Packet.Rows.StageCost",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Packet.Rows.InterpolationEnd",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Packet.Rows.Alike",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Law.Relax",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Law.InterpolationClosure",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Packet.Certificate",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Packet.CertificationVia",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Packet.EnergizationClosure",
+    "PASS replay EpochComparison",
+    "PASS replay EpochPrice",
+    "PASS replay EpochCertified",
+    "PASS replay EpochRefinement"
+  ],
+  "queries": {
+    "Placement": {
+      "sha256": "91338074cd4e18b029597ca6d46d6f6d9c84057b405c7036743c26ce5d39ede4",
+      "omit_prefix": "OAI.NumberTheory.Langlands.",
+      "rows": [
+        "ArithmeticIntersections.Epoch.curvyReindex declarations=38991 axioms=#[propext, Classical.choice, Quot.sound]",
+        "ArithmeticIntersections.Epoch.curvyReindex -body-> ArithmeticIntersections.Epoch.curvyCompare",
+        "ArithmeticIntersections.Epoch.curvyReindex -body-> ArithmeticIntersections.Epoch.curvyCompare -body-> ArithmeticIntersections.Epoch.curvyLengthLimit",
+        "ArithmeticIntersections.Epoch.curvyReindex -body-> ArithmeticIntersections.Epoch.Source.indisc",
+        "ArithmeticIntersections.Epoch.curvyReindex -body-> ArithmeticIntersections.Epoch.Source.indisc -body-> ArithmeticIntersections.Epoch.reads_indisc -body-> ArithmeticIntersections.Epoch.indisc -body-> ArithmeticIntersections.Epoch.clock_indisc",
+        "unreached ArithmeticIntersections.Epoch.assemble",
+        "unreached ArithmeticIntersections.Epoch.assemble_full"
+      ]
+    },
+    "History": {
+      "sha256": "d30df90c12a788a3684008b1615065ccf5e8c82969b406ec981366b88d41a545",
+      "omit_prefix": "OAI.NumberTheory.Langlands.",
+      "rows": [
+        "ArithmeticIntersections.curvyHistory declarations=34796 axioms=#[propext, Classical.choice, Quot.sound]",
+        "ArithmeticIntersections.curvyHistory -body-> ArithmeticIntersections.curvyExcess_eq",
+        "ArithmeticIntersections.curvyHistory -body-> ArithmeticIntersections.curvyExcess_eq -body-> ArithmeticIntersections.curvyCharge_eq",
+        "ArithmeticIntersections.curvyHistory -body-> ArithmeticIntersections.Packet.Stage.Energized.cost_eq",
+        "ArithmeticIntersections.curvyHistory -body-> ArithmeticIntersections.curvyExcess_eq -body-> ArithmeticIntersections.curvyCharge_eq -body-> ArithmeticIntersections.Packet.Stage.Energized.slot_eq",
+        "unreached ArithmeticIntersections.epochTheory",
+        "unreached ArithmeticIntersections.Packet.certification",
+        "unreached ArithmeticIntersections.curvyIntercept",
+        "unreached ArithmeticIntersections.curvyRelax"
+      ]
+    },
+    "Epoch": {
+      "sha256": "bd5a38834ed894b0db956187d6181e11eedd7b102fb2271036d057530b3aeb73",
+      "omit_prefix": "OAI.NumberTheory.Langlands.",
+      "rows": [
+        "ArithmeticIntersections.epochTheory declarations=58405 axioms=#[propext, Classical.choice, Quot.sound]",
+        "ArithmeticIntersections.epochTheory -body-> ArithmeticIntersections.epochTheory_of",
+        "ArithmeticIntersections.epochTheory -body-> ArithmeticIntersections.Packet.outcomeAPI",
+        "ArithmeticIntersections.epochTheory -body-> ArithmeticIntersections.Packet.Space.ulExists",
+        "ArithmeticIntersections.epochTheory -body-> ArithmeticIntersections.epochTheory_of -body-> ArithmeticIntersections.Packet.Outcome.gauge_image",
+        "ArithmeticIntersections.epochTheory -body-> ArithmeticIntersections.epochTheory_of -body-> ArithmeticIntersections.Epoch.Seed.source_slot",
+        "ArithmeticIntersections.epochTheory -body-> ArithmeticIntersections.epochTheory_of -body-> ArithmeticIntersections.Epoch.Source.gauges_zero",
+        "ArithmeticIntersections.epochTheory -body-> ArithmeticIntersections.epochTheory_of -body-> ArithmeticIntersections.Epoch.Source.slots_zero",
+        "ArithmeticIntersections.epochTheory -body-> ArithmeticIntersections.epochTheory_of -body-> ArithmeticIntersections.Epoch.assemble",
+        "ArithmeticIntersections.epochTheory -body-> ArithmeticIntersections.epochTheory_of -body-> ArithmeticIntersections.Epoch.assemble -body-> ArithmeticIntersections.Epoch.assemble_full",
+        "ArithmeticIntersections.epochTheory -body-> ArithmeticIntersections.epochTheory_of -body-> ArithmeticIntersections.Epoch.assemble -body-> ArithmeticIntersections.Epoch.assemble_full -body-> ArithmeticIntersections.Epoch.band_scale",
+        "ArithmeticIntersections.epochTheory -body-> ArithmeticIntersections.epochTheory_of -body-> ArithmeticIntersections.Epoch.assemble -body-> ArithmeticIntersections.Epoch.assemble_full -body-> ArithmeticIntersections.Epoch.band_pays",
+        "ArithmeticIntersections.epochTheory -body-> ArithmeticIntersections.epochTheory_of -body-> ArithmeticIntersections.Epoch.assemble -body-> ArithmeticIntersections.Epoch.assemble_full -body-> ArithmeticIntersections.Epoch.Source.indisc",
+        "ArithmeticIntersections.epochTheory -body-> ArithmeticIntersections.epochTheory_of -body-> ArithmeticIntersections.Epoch.assemble -body-> ArithmeticIntersections.Epoch.assemble_full -body-> ArithmeticIntersections.Epoch.Source.indisc -body-> ArithmeticIntersections.Epoch.reads_indisc",
+        "ArithmeticIntersections.epochTheory -body-> ArithmeticIntersections.epochTheory_of -body-> ArithmeticIntersections.Epoch.assemble -body-> ArithmeticIntersections.Epoch.assemble_full -body-> ArithmeticIntersections.Epoch.Source.indisc -body-> ArithmeticIntersections.Epoch.reads_indisc -body-> ArithmeticIntersections.Epoch.echo",
+        "ArithmeticIntersections.epochTheory -body-> ArithmeticIntersections.epochTheory_of -body-> ArithmeticIntersections.Epoch.assemble -body-> ArithmeticIntersections.Epoch.assemble_full -body-> ArithmeticIntersections.Epoch.Source.indisc -body-> ArithmeticIntersections.Epoch.reads_indisc -body-> ArithmeticIntersections.Epoch.fresh_exact",
+        "ArithmeticIntersections.epochTheory -body-> ArithmeticIntersections.epochTheory_of -body-> ArithmeticIntersections.Epoch.assemble -body-> ArithmeticIntersections.Epoch.assemble_full -body-> ArithmeticIntersections.Epoch.Source.indisc -body-> ArithmeticIntersections.Epoch.reads_indisc -body-> ArithmeticIntersections.Epoch.active_exact",
+        "ArithmeticIntersections.epochTheory -body-> ArithmeticIntersections.epochTheory_of -body-> ArithmeticIntersections.Epoch.assemble -body-> ArithmeticIntersections.Epoch.assemble_full -body-> ArithmeticIntersections.Epoch.Source.indisc -body-> ArithmeticIntersections.Epoch.reads_indisc -body-> ArithmeticIntersections.Epoch.translates",
+        "ArithmeticIntersections.epochTheory -body-> ArithmeticIntersections.epochTheory_of -body-> ArithmeticIntersections.Epoch.assemble -body-> ArithmeticIntersections.Epoch.assemble_full -body-> ArithmeticIntersections.Epoch.Source.indisc -body-> ArithmeticIntersections.Epoch.reads_indisc -body-> ArithmeticIntersections.Epoch.indisc",
+        "ArithmeticIntersections.epochTheory -body-> ArithmeticIntersections.epochTheory_of -body-> ArithmeticIntersections.Epoch.assemble -body-> ArithmeticIntersections.Epoch.assemble_full -body-> ArithmeticIntersections.Epoch.Source.indisc -body-> ArithmeticIntersections.Epoch.reads_indisc -body-> ArithmeticIntersections.Epoch.indisc -body-> ArithmeticIntersections.Epoch.clock_indisc",
+        "ArithmeticIntersections.epochTheory -body-> ArithmeticIntersections.epochTheory_of -body-> ArithmeticIntersections.Epoch.assemble -body-> ArithmeticIntersections.Epoch.assemble_full -body-> ArithmeticIntersections.Epoch.band_pays -body-> _private.ArithmeticIntersections.Epoch.Bands.0.ArithmeticIntersections.Epoch.separate -body-> ArithmeticIntersections.Epoch.clock_gap",
+        "ArithmeticIntersections.epochTheory -body-> ArithmeticIntersections.epochTheory_of -body-> ArithmeticIntersections.Epoch.orderFrame",
+        "unreached ArithmeticIntersections.Packet.certification",
+        "unreached ArithmeticIntersections.Packet.energization"
+      ]
+    },
+    "Certificate": {
+      "sha256": "ec99752d2ee3d37e4987d70aeef29253c6996f57c4702e5ce3be916f3fb06bfd",
+      "omit_prefix": "OAI.NumberTheory.Langlands.",
+      "rows": [
+        "ArithmeticIntersections.Packet.certification declarations=52313 axioms=#[propext, Classical.choice, Quot.sound]",
+        "ArithmeticIntersections.Packet.certification -body-> ArithmeticIntersections.Packet.certifyVia",
+        "ArithmeticIntersections.Packet.certification -body-> ArithmeticIntersections.Packet.tailTheory",
+        "ArithmeticIntersections.Packet.certification -body-> ArithmeticIntersections.Packet.satTheory",
+        "ArithmeticIntersections.Packet.certification -body-> ArithmeticIntersections.Packet.sectionTheory",
+        "ArithmeticIntersections.Packet.certification -body-> ArithmeticIntersections.Packet.detection",
+        "ArithmeticIntersections.Packet.certification -body-> ArithmeticIntersections.Packet.stabilization",
+        "ArithmeticIntersections.Packet.certification -body-> ArithmeticIntersections.Packet.stabilization -body-> ArithmeticIntersections.Packet.matchPricing",
+        "ArithmeticIntersections.Packet.certification -body-> ArithmeticIntersections.Packet.stabilization -body-> ArithmeticIntersections.Packet.Stage.priced_seed",
+        "ArithmeticIntersections.Packet.certification -body-> ArithmeticIntersections.Packet.certifyVia -body-> ArithmeticIntersections.Packet.Stage.ul_sat",
+        "ArithmeticIntersections.Packet.certification -body-> ArithmeticIntersections.Packet.certifyVia -body-> ArithmeticIntersections.Packet.Stage.ul_indisc",
+        "ArithmeticIntersections.Packet.certification -body-> ArithmeticIntersections.Packet.certifyVia -body-> ArithmeticIntersections.Packet.Stage.ul_number",
+        "ArithmeticIntersections.Packet.certification -body-> ArithmeticIntersections.Packet.certifyVia -body-> ArithmeticIntersections.Packet.Stage.energized_ul",
+        "ArithmeticIntersections.Packet.certification -body-> ArithmeticIntersections.Packet.certifyVia -body-> ArithmeticIntersections.Packet.Space.exists_diag_omega",
+        "ArithmeticIntersections.Packet.certification -body-> ArithmeticIntersections.Packet.certifyVia -body-> ArithmeticIntersections.Packet.Rows.certify_sat",
+        "ArithmeticIntersections.Packet.certification -body-> ArithmeticIntersections.Packet.certifyVia -body-> ArithmeticIntersections.Packet.Rows.alike",
+        "ArithmeticIntersections.Packet.certification -body-> ArithmeticIntersections.Packet.certifyVia -body-> ArithmeticIntersections.Packet.Rows.certify_sat -body-> ArithmeticIntersections.Packet.Rows.results_of_rows",
+        "ArithmeticIntersections.Packet.certification -body-> ArithmeticIntersections.Packet.certifyVia -body-> ArithmeticIntersections.Packet.Rows.certify_sat -body-> ArithmeticIntersections.Packet.Rows.Results.energized",
+        "ArithmeticIntersections.Packet.certification -body-> ArithmeticIntersections.Packet.certifyVia -body-> ArithmeticIntersections.Packet.Rows.certify_sat -body-> ArithmeticIntersections.Packet.Rows.Results.energized -body-> ArithmeticIntersections.Packet.Rows.CostData.unique",
+        "ArithmeticIntersections.Packet.certification -body-> ArithmeticIntersections.Packet.certifyVia -body-> ArithmeticIntersections.Packet.Rows.certify_sat -body-> ArithmeticIntersections.Packet.Rows.Results.energized -body-> ArithmeticIntersections.Packet.Rows.restriction",
+        "ArithmeticIntersections.Packet.certification -body-> ArithmeticIntersections.Packet.certifyVia -body-> ArithmeticIntersections.Packet.Rows.certify_sat -body-> ArithmeticIntersections.Packet.Rows.Results.energized -body-> ArithmeticIntersections.Packet.Rows.cancel",
+        "ArithmeticIntersections.Packet.certification -body-> ArithmeticIntersections.Law.theory",
+        "ArithmeticIntersections.Packet.certification -body-> ArithmeticIntersections.recoveryTheory",
+        "ArithmeticIntersections.Packet.certification -body-> ArithmeticIntersections.Packet.certifyVia -body-> ArithmeticIntersections.Packet.Rows.certify_sat -body-> ArithmeticIntersections.Packet.Rows.Results.energized -body-> ArithmeticIntersections.Law.Theory.heightLaw",
+        "ArithmeticIntersections.Packet.certification -body-> ArithmeticIntersections.Law.theory -body-> ArithmeticIntersections.Law.Source.relax_affine",
+        "unreached ArithmeticIntersections.epochTheory",
+        "unreached ArithmeticIntersections.Packet.energization"
+      ]
+    },
+    "Combined": {
+      "sha256": "0c13cb6b7648c5631f1d38662ac8d7c93a6273e3bd77f3be706b0cbd1db20315",
+      "omit_prefix": "OAI.NumberTheory.Langlands.",
+      "rows": [
+        "ArithmeticIntersections.curvyCertified declarations=68178 axioms=#[propext, Classical.choice, Quot.sound]",
+        "ArithmeticIntersections.curvyCertified -body-> ArithmeticIntersections.epochTheory",
+        "ArithmeticIntersections.curvyCertified -body-> ArithmeticIntersections.EpochTheory.stage",
+        "ArithmeticIntersections.curvyCertified -body-> ArithmeticIntersections.Packet.certification",
+        "ArithmeticIntersections.curvyCertified -body-> ArithmeticIntersections.Packet.Certification.certify",
+        "ArithmeticIntersections.curvyCertified -body-> ArithmeticIntersections.curvyRelax",
+        "ArithmeticIntersections.curvyCertified -body-> ArithmeticIntersections.curvyHistory",
+        "ArithmeticIntersections.curvyCertified -body-> ArithmeticIntersections.curvyIntercept",
+        "ArithmeticIntersections.curvyCertified -body-> ArithmeticIntersections.curvyExcess_eq",
+        "ArithmeticIntersections.curvyCertified -body-> ArithmeticIntersections.epochTheory -body-> ArithmeticIntersections.epochTheory_of -body-> ArithmeticIntersections.Epoch.assemble -body-> ArithmeticIntersections.Epoch.assemble_full -body-> ArithmeticIntersections.Epoch.Source.indisc -body-> ArithmeticIntersections.Epoch.reads_indisc -body-> ArithmeticIntersections.Epoch.indisc -body-> ArithmeticIntersections.Epoch.clock_indisc",
+        "ArithmeticIntersections.curvyCertified -body-> ArithmeticIntersections.Packet.certification -body-> ArithmeticIntersections.Packet.certifyVia -body-> ArithmeticIntersections.Packet.Rows.certify_sat -body-> ArithmeticIntersections.Packet.Rows.Results.energized",
+        "ArithmeticIntersections.curvyCertified -body-> ArithmeticIntersections.Packet.certification -body-> ArithmeticIntersections.Packet.certifyVia -body-> ArithmeticIntersections.Packet.Stage.ul_number",
+        "unreached ArithmeticIntersections.Packet.energization",
+        "unreached ArithmeticIntersections.curvyInterceptIff"
+      ]
+    },
+    "Refinement": {
+      "sha256": "6eabce4bbd3244ce2431b5ade30d7d039df490487e7e3c2600bb95c5ac564f87",
+      "omit_prefix": "OAI.NumberTheory.Langlands.",
+      "rows": [
+        "ArithmeticIntersections.curvyObstruction declarations=36151 axioms=#[propext, Classical.choice, Quot.sound]",
+        "ArithmeticIntersections.curvyObstruction -body-> ArithmeticIntersections.curvyNominal",
+        "ArithmeticIntersections.curvyObstruction -body-> ArithmeticIntersections.curvyNominal -body-> ArithmeticIntersections.curvyRelax",
+        "ArithmeticIntersections.curvyObstruction -body-> ArithmeticIntersections.curvyExcess_eq",
+        "ArithmeticIntersections.curvyObstruction -body-> ArithmeticIntersections.curvyNominal -body-> ArithmeticIntersections.Packet.Slots.number_map",
+        "ArithmeticIntersections.curvyObstruction -body-> ArithmeticIntersections.curvyNominal -body-> ArithmeticIntersections.Packet.Slots.number_map -body-> ArithmeticIntersections.Packet.Slots.map_tri",
+        "ArithmeticIntersections.curvyObstruction -body-> ArithmeticIntersections.curvyNominal -body-> ArithmeticIntersections.Packet.Slots.number_map -body-> ArithmeticIntersections.Packet.Slots.map_tri -body-> ArithmeticIntersections.Packet.Slots.map_triOn",
+        "ArithmeticIntersections.curvyObstruction -body-> ArithmeticIntersections.curvyNominal -body-> ArithmeticIntersections.Packet.Slots.number_map -body-> ArithmeticIntersections.Packet.Slots.map_tri -body-> ArithmeticIntersections.Packet.Slots.map_triOn -body-> ArithmeticIntersections.Packet.Cut.map_span",
+        "unreached ArithmeticIntersections.epochTheory",
+        "unreached ArithmeticIntersections.Packet.certification",
+        "unreached ArithmeticIntersections.curvyCertified",
+        "unreached ArithmeticIntersections.curvyInterceptIff"
+      ]
+    }
+  },
+  "controls": [
+    "3375 binary rank comparisons, 420 detected collapses, 63 moving tests",
+    "5 matching and 20 conflicting wide pairs with equal narrow counts",
+    "2592 triangle counts, 18144 price comparisons, mutant failures {'rank': 12096, 'width': 18144, 'history': 12960, 'gauge': 12960, 'sign': 18144}",
+    "PASS 34 Curvy controls and optimization refusals"
+  ],
+  "curvy": "Unchanged library, verifier, pins and paper. Prior clean gate in emitter-receipt.json. No new Curvy integration build.",
+  "survey": {
+    "level": "headers only",
+    "command": "lean -DwarningAsError=true --run \"$A/Headers.lean\" math/lean \"$N.First.FirstClosureEarly\" \"$N.First.FirstClosureOfferAPI\" \"$N.First.PriceClosureEarly\" > firstNext.tsv",
+    "sha256": "c84091cb025fa3acc540c61fbad37b6749c9286bbead7febba52b78bb5f048f1",
+    "roots": {
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.First.FirstClosureEarly": 7303,
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.First.FirstClosureOfferAPI": 5848,
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.First.PriceClosureEarly": 2206
+    }
+  },
+  "boundary": "Replayed selected modules against imports. Valid motion, horizon and good wires in an ambient arithmetic structure remain hypotheses. No general refinement existence, full RH or Hecke RH replay, or spectral cutoff comparison."
+}
