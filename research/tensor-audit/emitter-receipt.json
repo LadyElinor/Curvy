@@ -1,0 +1,144 @@
+{
+  "date": "2027-01-02",
+  "base": "fa2891d02046b8d963938dde31d16d7155db120c",
+  "upstream": "a2bbc6fd79ca59f967fa6599169d1e688ca75185",
+  "lean": "4.34.1",
+  "compiler": "5045d0056413266e57c625dcd7c365b10e377c52",
+  "manifest_sha256": "b0848e3682e0e50761a717d4ea92a40321db8d695a22d3790b3e8b8b13814168",
+  "dependencies": {
+    "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+    "plausible": "118aa17ee84656b8bd727fef7c458ee8c833385c",
+    "LeanSearchClient": "ddf04cf3949fa556442341e87d47f9f6e6074707",
+    "importGraph": "e928b72544873815af278d38681b31c0293588e3",
+    "proofwidgets": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5",
+    "aesop": "355695d523e41d0554926416cba2a2b3544fbbc9",
+    "Qq": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259",
+    "batteries": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2",
+    "Cli": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+  },
+  "release_sha256": "47bf4bbd78f70c2e9670598ab7124d92b6efb7330ff33e5fbb4030f6fd72e4e4",
+  "sources": {
+    "guide/guide.tex": "9a5f5b17b3909fff644ba2fbe19a37ac8ef55e6063d5783387d28d067074ce95",
+    "I/paper.tex": "75024a426419d06ab594ea704c799efc0fc2699840c9c6ac4eeda939b87fbd7e",
+    "II/paper.tex": "e603578c570093132890cac321358c30d726c05d6780c49896318b252b1e27a2",
+    "III/paper.tex": "b91cc953805384bdb40b88845d15b043703fe7b963bc179791292d2ce37932c0",
+    "IV/paper.tex": "7c8a2fe9c91de4f409d17ea79434ba479981a46e3814f0ab96e189df389de821"
+  },
+  "source_plan": {
+    "sha256": "90a68a54868ddbc9c3c66a009d13177db4b34af3e0d7753431425fed10c48f88",
+    "source_blobs": 507,
+    "external": 210,
+    "roots": {
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.ETape.EmitterBasic": 54,
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.ColorClosure": 507,
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.ColorTheory.ClosesProof": 255
+    }
+  },
+  "header_scan_only": {
+    "command": "lean -DwarningAsError=true --run \"$A/Headers.lean\" math/lean \"$N.Mixed.ColorTheory.ColorFinal\" \"$N.Mixed.ColorClosure\" \"$N.Mixed.ColorTheory.ClosesProof\" > color-imports.tsv",
+    "sha256": "697d08017a6ba5824693829f26b27ba8aab41a1311e9dc85d399cfcaca3a4165",
+    "ColorFinal": 2323,
+    "Price.Pricing": 2222,
+    "Price.ArchPrice": 1049,
+    "Price.PriceClosureAperture": 289
+  },
+  "sha256": {
+    "EmitterClosing.lean": "efbc2a32876538ae05f55b829a4ca86c0d0127e693abdce1a9e716119e464d01",
+    "emitter_controls.py": "0857947edf1f93cf0a2db4aea49fa93d59495d931a3c7eccac31c8898c948d3a",
+    "verify_emitter.sh": "55e2e8f1e508d50c3dae97121932c749f27e24b2a99b299807726bf3b0d6ccac",
+    "Paths.lean": "690600a27f58c585663ae5e94417fad2686176108b55698f311cabc9d3bc8483",
+    "ReplayExact.lean": "0df5765161c1fb0ca4b0422a82dbf755c009a280adce5ebd0058906e034cd2c9",
+    "Headers.lean": "823bb2d740038b02ad84d7fad1d56f3a1793b462dcffc63558b9e1485a8a0940",
+    "slice.py": "3168b01324b658c3362c9fb5eeee80372f8cc3c78c51e186424eb8c3bcba3e45",
+    "check.py": "2a801181dcfa65d3d583be66e72557c17e10f85e4720b8e32a03ea51a7421d8f"
+  },
+  "upstream_runs": [
+    "Component commands in verify_emitter.sh. Both Python runs compared byte for byte including -O.",
+    "lake build +$N.Mixed.ColorTheory.ClosesProof:olean",
+    "lake build +$N.Mixed.ColorClosure:olean",
+    "Build completed successfully (4093 jobs).",
+    "Build completed successfully (4386 jobs).",
+    "Jobs overlap. The project is separate from Curvy."
+  ],
+  "axioms": "'OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyOneWidth' depends on axioms: [propext, Classical.choice, Quot.sound] 'OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyRefinesIff' depends on axioms: [propext, Classical.choice, Quot.sound] 'OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyRefinesFromNode' depends on axioms: [propext, Classical.choice, Quot.sound] 'OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyClosing' depends on axioms: [propext, Classical.choice, Quot.sound] 'OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyEmitter' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "replayFromImports": [
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.ETape.EmitterBasic",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.ETape.CutFam.Transport",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Spindle.ColorCarrier",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Spindle.BoxViaPrice",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Spindle.Seated.ColorPrice",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Spindle.Seated.ColorSector",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Spindle.Seated.ColorUnram",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Spindle.Places",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.ColorTheory.ClosesProof",
+    "PASS replay OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.ColorClosure",
+    "PASS replay EmitterClosing"
+  ],
+  "paths": {
+    "emitter-paths.log": [
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyEmitter declarations=84123 axioms=#[propext, Classical.choice, Quot.sound]",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyEmitter -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.instColorTheoryOfPricingTheoryOfArchPriceTheoryOfApertureTheory -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.ColorTheory.of_price",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyEmitter -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.instColorTheoryOfPricingTheoryOfArchPriceTheoryOfApertureTheory -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.ColorTheory.of_price -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Spindle.Valid.seated",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyEmitter -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.instColorTheoryOfPricingTheoryOfArchPriceTheoryOfApertureTheory -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.ColorTheory.of_price -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Spindle.Valid.slot_quote",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyEmitter -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.instColorTheoryOfPricingTheoryOfArchPriceTheoryOfApertureTheory -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.ColorTheory.of_price -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Spindle.Seated.color_valid",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyEmitter -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.instColorTheoryOfPricingTheoryOfArchPriceTheoryOfApertureTheory -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.ColorTheory.of_price -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Spindle.Seated.refine",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyEmitter -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.instColorTheoryOfPricingTheoryOfArchPriceTheoryOfApertureTheory -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.ColorTheory.of_price -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Spindle.Seated.clustered",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyEmitter -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.instColorTheoryOfPricingTheoryOfArchPriceTheoryOfApertureTheory -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Spindle.projKit",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyEmitter -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.instColorTheoryOfPricingTheoryOfArchPriceTheoryOfApertureTheory -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Spindle.botPlaces",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyEmitter -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.instColorTheoryOfPricingTheoryOfArchPriceTheoryOfApertureTheory -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Arith.haveGroupingKit",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyEmitter -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.instColorTheoryOfPricingTheoryOfArchPriceTheoryOfApertureTheory -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.ETape.StructureAPI.proved",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyEmitter -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.instColorTheoryOfPricingTheoryOfArchPriceTheoryOfApertureTheory -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.ScalarOffset.proved",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyEmitter -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.instColorTheoryOfPricingTheoryOfArchPriceTheoryOfApertureTheory -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.ColorTheory.of_price -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Spindle.Seated.refine -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Node.Holds.refine",
+      "unreached OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyRefinesFromNode"
+    ],
+    "refine-paths.log": [
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyRefinesFromNode declarations=48988 axioms=#[propext, Classical.choice, Quot.sound]",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyRefinesFromNode -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyRefinesIff",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyRefinesFromNode -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyRefinesIff -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyOneWidth",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyRefinesFromNode -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyRefinesIff -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyOneWidth -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.ETape.Laws.evG_monic",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyRefinesFromNode -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyRefinesIff -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyOneWidth -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.ETape.Laws.radSG_iso",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyRefinesFromNode -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Node.Holds.refine",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyRefinesFromNode -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Spindle.Seated.invariant",
+      "OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.curvyRefinesFromNode -body-> OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Spindle.Seated.cell_ev",
+      "unreached OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Spindle.Seated.refine",
+      "unreached OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.ColorTheory.of_price",
+      "unreached OAI.NumberTheory.Langlands.ArithmeticIntersections.Mixed.Spindle.Seated.color_valid"
+    ]
+  },
+  "controls": [
+    "PASS 55296 comparisons, collisions [12, 12] inclusion mutant, 8 inertia-stable masks, 2 stable sign pullbacks"
+  ],
+  "curvy": {
+    "lean": "4.36.0",
+    "compiler": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "release_sha256": "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb",
+    "manifest_sha256": "d48c9484b19b9812d2894e1c7e9ca4e1b7e3bbff74c8ea4865907e20c33cbd3e",
+    "pins": {
+      "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "plausible": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+      "LeanSearchClient": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+      "importGraph": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+      "proofwidgets": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+      "aesop": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+      "Qq": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+      "batteries": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+      "Cli": "50810f72af7618bee62fe9800dc26e806c188703"
+    },
+    "source": "Curvy library, scripts, dependency pins unchanged from #35. Fresh checkout without .lake/build.",
+    "commands": [
+      "rg --no-filename -o '^((public |meta |private |protected )*import (all )?)Mathlib[^ ]*' Curvy Curvy.lean scripts -g'*.lean' | awk '{print $NF}' | sort -u > ../c436-imports",
+      "lake exe cache get $(cat ../c436-imports)",
+      "LEAN_NUM_THREADS=4 CURVY_REPLAY_JOBS=3 python3 scripts/verify.py --replay"
+    ],
+    "imports_sha256": "f627903693caf60e1ad867d7a55c98cec67db91d9dcbcaa2c8638a17a2f27ec5",
+    "summary": [
+      "Build completed successfully (9396 jobs).",
+      "Checked axiom dependencies of 6596 declarations in 302 Curvy modules",
+      "PASS replay: 301 modules and Curvy root"
+    ],
+    "script_pass": 34,
+    "audit_commands": 46,
+    "log_sha256": "67321e54699d8b1ec5b7402ff599a125a5a4e191d78345bb543154e4127dfbf9"
+  },
+  "limits": "Conditional emitter assembly. Node refinement is an input. Replay covers selected upstream modules against their imports. No full RH or Hecke RH replay or ramified factor comparison."
+}
